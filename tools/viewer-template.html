@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>{{CSS}}section{box-sizing:border-box;width:1920px;height:1080px;overflow:hidden;position:relative}
+html,body{margin:0;height:100%;background:#111;font-family:'Noto Sans JP',sans-serif}
+#stage{position:absolute;left:0;top:0;right:0;bottom:48px;overflow:hidden}
+#stage.notes{bottom:auto}
+#wrap{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px}
+#wrap section{display:none}#wrap section.cur{display:flex}
+#wrap aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:48px;background:#1B2A41;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:15px;z-index:5}
+#bar button,#bar a{background:#2e4263;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer;text-decoration:none}
+#bar button:hover,#bar a:hover{background:#B4561A}
+#notes{display:none;position:fixed;left:0;right:0;bottom:48px;max-height:30vh;overflow:auto;background:#F7F5F0;color:#1B2A41;padding:12px 24px;font-size:16px;line-height:1.7;border-top:3px solid #B4561A;z-index:4}
+body.shownotes #notes{display:block}
+</style></head><body>
+<div id="stage"><div id="wrap">{{SLIDES}}</div></div>
+<div id="notes"></div>
+<div id="bar"><a href="../index.html">トップ</a><button id="prev">◀ 前へ</button><span id="cnt"></span><button id="next">次へ ▶</button><button id="tn">解説ノート表示</button></div>
+<script>
+const secs=[...document.querySelectorAll('#wrap section')];let i=0;
+const h=parseInt(location.hash.slice(1))-1;if(h>=0&&h<secs.length)i=h;
+function fit(){const st=document.getElementById('stage'),nb=document.body.classList.contains('shownotes');
+ const bh=innerHeight-48-(nb?Math.min(innerHeight*.3,document.getElementById('notes').offsetHeight):0);
+ const s=Math.min(innerWidth/1920,bh/1080);const w=document.getElementById('wrap');
+ w.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((bh-1080*s)/2)+'px) scale('+s+')';st.style.bottom=(innerHeight-bh)+'px';}
+function show(n){i=Math.max(0,Math.min(secs.length-1,n));secs.forEach((s,k)=>s.classList.toggle('cur',k==i));
+ document.getElementById('cnt').textContent=(i+1)+' / '+secs.length;
+ const a=secs[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent.trim():'(ノートなし)';
+ history.replaceState(null,'','#'+(i+1));fit();}
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('next').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('tn').onclick=e=>{e.stopPropagation();document.body.classList.toggle('shownotes');e.target.textContent=document.body.classList.contains('shownotes')?'解説ノート非表示':'解説ノート表示';fit()};
+document.getElementById('stage').onclick=e=>{const r=innerWidth;show(e.clientX<r*.25?i-1:i+1)};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key=='Home')show(0);else if(e.key=='End')show(secs.length-1);else if(e.key=='n')document.getElementById('tn').click()});
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1))-1;if(h!=i)show(h)});
+document.fonts&&document.fonts.ready.then(fit);show(i);
+</script></body></html>

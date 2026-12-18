@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM ロールプレイ道場</title>
+<meta name="claude:search" content="プロジェクトマネジメントの場面を、AIが演じる架空の顧客を相手に練習するロールプレイ用アプリ。案件・開発手法・場面・相手のタイプ・難易度を選ぶとシナリオが作られ、チャットで顧客とやり取りし、最後に講評と5項目の採点を受けられる。紺とオレンジの落ち着いた画面で、過去の練習履歴も見返せる。PM研修、顧客折衝トレーニング、ロープレ練習帳。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#1B2A41;--bg:light-dark(#F7F5F0,#101826);--panel:light-dark(#FFFFFF,#18243A);--soft:light-dark(#E8EDF3,#1F2D45);
+--ink:light-dark(#1B2A41,#ECE9E2);--sub:light-dark(#4D5A6E,#A9B3C2);--line:light-dark(#D5DCE5,#2C3B55);
+--acc:light-dark(#B4561A,#E8834A);--accink:#fff;--accsoft:light-dark(#F6E6DA,#3A2A20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--navy);color:#F7F5F0;padding:18px max(4vw,16px) 0}
+.hin{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px}
+header h1{font-size:clamp(28px,4.5vw,44px);font-weight:900;letter-spacing:.02em;line-height:1.05}
+header p{margin:6px 0 0;color:#C9D2DE;font-size:15px}
+nav{display:flex;gap:4px;margin-top:16px}
+nav button{background:none;border:0;color:#C9D2DE;padding:10px 18px;min-height:44px;border-radius:10px 10px 0 0;font-weight:700}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+.note{background:var(--accsoft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills label{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);font-size:15px;cursor:pointer}
+.pills input:checked+label{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] .pills input:checked+label{background:var(--acc);border-color:var(--acc)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pills input:checked+label{background:var(--acc);border-color:var(--acc)}}
+.pills input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+.help{font-size:14px;color:var(--sub);margin:6px 0 0}
+input[type=text],textarea{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}
+textarea{resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--navy);background:var(--panel);color:var(--ink);font-weight:700}
+:root[data-theme=dark] .btn{border-color:var(--line)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.side h2{font-size:20px;margin-bottom:10px}
+.side ol{margin:0;padding-left:1.3em}
+.side li{margin-bottom:8px}
+.aoba{background:var(--soft);border-radius:12px;padding:16px;margin-top:16px}
+.aoba h3{font-size:17px;margin-bottom:6px}
+.status{font-size:14px;color:var(--sub);min-height:1.5em;margin-top:8px}
+.err{color:light-dark(#A12A1A,#FF8C7A)}
+/* play */
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:start}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}
+.brief h2{font-size:20px}
+.brief dl{margin:12px 0 0}
+.brief dt{font-size:13px;color:var(--sub);margin-top:10px}
+.brief dd{margin:0}
+.tag{display:inline-block;font-size:13px;background:var(--soft);border-radius:6px;padding:2px 8px;margin:0 4px 4px 0}
+.chat{background:var(--soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:360px;max-height:62vh;overflow-y:auto}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.cust{background:var(--panel);border:1px solid var(--line);align-self:flex-start;border-top-left-radius:4px}
+.msg.pm{background:var(--navy);color:#F7F5F0;align-self:flex-end;border-top-right-radius:4px}
+.msg.coach{background:var(--accsoft);border:1.5px dashed var(--acc);align-self:stretch;max-width:100%;font-size:15px}
+.msg .who{display:block;font-size:12px;font-weight:700;opacity:.75;margin-bottom:2px}
+.composer{margin-top:12px}
+.composer .row{margin-top:8px;justify-content:space-between}
+.coachbox{margin-top:10px;display:none}
+.coachbox.open{display:block}
+/* review */
+.rv h2{font-size:clamp(24px,3.5vw,34px);margin-bottom:6px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center;background:var(--navy);color:#F7F5F0;border-radius:14px;padding:22px}
+@media(max-width:700px){.score{grid-template-columns:minmax(0,1fr)}}
+.total{font-size:56px;font-weight:900;line-height:1}
+.total small{font-size:20px;font-weight:500}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar .t{background:rgba(255,255,255,.15);border-radius:99px;height:12px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#E8834A;border-radius:99px}
+.bar small{display:block;grid-column:1/-1;color:#C9D2DE;font-size:13px;margin-top:-4px}
+.sec{margin-top:22px}
+.sec h3{font-size:19px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.q{display:block;background:var(--soft);border-radius:8px;padding:6px 10px;margin:4px 0;font-size:15px}
+.better{display:block;background:var(--accsoft);border-radius:8px;padding:6px 10px;margin:4px 0;font-size:15px}
+.lbl{font-size:13px;font-weight:700;color:var(--sub)}
+details.log summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+/* history */
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.hc{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;width:100%}
+.hc:hover{border-color:var(--acc)}
+.hc .d{font-size:13px;color:var(--sub)}
+.hc b{display:block;margin:4px 0 8px;font-size:16px}
+.mini{display:flex;gap:4px;align-items:flex-end;height:36px}
+.mini i{flex:1;background:var(--acc);border-radius:3px 3px 0 0;opacity:.85}
+.hc .sc{font-size:22px;font-weight:900;color:var(--acc)}
+.empty{text-align:center;padding:48px 16px;color:var(--sub)}
+.hidden{display:none!important}
+.dots::after{content:"…";animation:d 1.2s infinite}
+@keyframes d{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.dots::after{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div class="top">
+    <div>
+      <h1>PM ロールプレイ道場</h1>
+      <p>AI が演じる架空のお客さまを相手に、プロジェクトの「あの場面」を練習します。</p>
+    </div>
+  </div>
+  <nav>
+    <button id="navPlay" aria-current="true">練習する</button>
+    <button id="navHist" aria-current="false">練習の履歴</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- 設定 -->
+<section id="vSetup">
+  <p class="note">会社・人物はすべて架空です。実在の会社名や個人情報、勤務先の機密は入力しないでください。</p>
+  <div class="grid">
+    <form id="setupForm" class="card">
+      <fieldset><legend>業界・案件</legend><div class="pills" id="gCase"></div>
+        <input type="text" id="caseFree" class="hidden" placeholder="例：地域の図書館の蔵書検索と予約" style="margin-top:8px"></fieldset>
+      <fieldset><legend>開発の進め方（開発手法）</legend><div class="pills" id="gMethod"></div><p class="help" id="hMethod"></p></fieldset>
+      <fieldset><legend>練習したい場面</legend><div class="pills" id="gScene"></div><p class="help" id="hScene"></p></fieldset>
+      <fieldset><legend>お客さまのタイプ</legend><div class="pills" id="gType"></div><p class="help" id="hType"></p></fieldset>
+      <fieldset><legend>難易度</legend><div class="pills" id="gLevel"></div><p class="help" id="hLevel"></p></fieldset>
+      <fieldset><legend>こんな状況を練習したい（自由記述・なくてもOK）</legend>
+        <textarea id="wish" rows="3" placeholder="例：予算は増やせないと言われた状態で、機能を減らす提案をしたい"></textarea></fieldset>
+      <div class="row">
+        <button type="submit" class="btn main" id="genBtn">シナリオを作って始める</button>
+      </div>
+      <div class="status" id="genStatus" role="status"></div>
+    </form>
+    <aside class="card side">
+      <h2>練習の流れ</h2>
+      <ol>
+        <li>左で条件を選び、シナリオを作ります（30秒ほど）。</li>
+        <li>お客さまとチャットで話します。相手は<b>聞かれていないことは話しません</b>。</li>
+        <li>迷ったら「講師に質問」。答えではなく、考えるヒントがもらえます。</li>
+        <li>「場面を終える」で講評。聞き逃した事情も、ここで明かされます。</li>
+      </ol>
+      <div class="aoba">
+        <h3>すぐ試すなら：サンプルシナリオ</h3>
+        <p style="margin:0 0 10px;font-size:15px">架空の「株式会社あおばスポーツ」。フィットネスクラブ12店舗・会員約2万人。電話と紙の予約をスマホ予約にしたい、という相談の初回ヒアリングです。窓口は営業企画部の大川課長。</p>
+        <button type="button" class="btn" id="sampleBtn">サンプルで始める</button>
+      </div>
+      <p class="help" id="storeNote" style="margin-top:14px"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ロールプレイ -->
+<section id="vPlay" class="hidden">
+  <div class="play">
+    <aside class="card brief" id="brief"></aside>
+    <div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="composer">
+        <label for="msg" class="lbl">あなた（PM）の発言</label>
+        <textarea id="msg" rows="3" placeholder="お客さまに話しかけましょう（Ctrl＋Enter でも送信）"></textarea>
+        <div class="row">
+          <div class="row">
+            <button class="btn main" id="sendBtn">送信</button>
+            <button class="btn" id="coachBtn" type="button">講師に質問</button>
+          </div>
+          <button class="btn" id="endBtn" type="button">場面を終える</button>
+        </div>
+        <div class="coachbox card" id="coachBox">
+          <label for="coachQ" class="lbl">講師に聞きたいこと（空欄なら「次にどうすればいい？」として答えます）</label>
+          <input type="text" id="coachQ" placeholder="例：予算を聞くタイミングは今でいい？">
+          <div class="row" style="margin-top:8px"><button class="btn main" id="coachAsk" type="button">ヒントをもらう</button><button class="btn" id="coachClose" type="button">閉じる</button></div>
+        </div>
+        <div class="status" id="playStatus" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 講評 -->
+<section id="vReview" class="hidden rv"></section>
+
+<!-- 履歴 -->
+<section id="vHist" class="hidden">
+  <div class="row" style="justify-content:space-between;margin-bottom:14px">
+    <h2 style="font-size:26px">練習の履歴</h2>
+    <span class="help" id="histNote"></span>
+  </div>
+  <div id="histList"></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const OPT={
+  case:["ECサイト","病院・クリニックの予約","社内業務システム刷新","SaaSの新機能","自治体の窓口システム","自由入力"],
+  method:["ウォーターフォール","アジャイル","AI駆動","組み合わせ"],
+  scene:["キックオフ・ヒアリング","手法とスコープの合意","見積り・値引き交渉","計画の提示","定例報告","仕様変更の要求","炎上・遅延の報告","クレーム対応","リリース判定","運用移行・振り返り"],
+  type:["協力的","決められない","高圧的","細かい","丸投げ"],
+  level:["やさしい","ふつう","きびしい"]
+};
+const HELP={
+  method:{"ウォーターフォール":"要件→設計→開発→テストと工程を順に進める方法。最初に範囲と金額を固めるのが基本。","アジャイル":"短い期間（スプリント）ごとに作って見せ、優先順位を見直しながら進める方法。","AI駆動":"生成AIを設計・実装・テストに組み込んで速く作る方法。品質の確かめ方と責任の線引きが論点。","組み合わせ":"要件定義はしっかり固め、開発はスプリントで回す、など複数の方法を混ぜる進め方。"},
+  scene:{"キックオフ・ヒアリング":"依頼の背景・目的・関係者・期限を聞き出す最初の打ち合わせ。","手法とスコープの合意":"どの進め方で、どこまで作るか（スコープ＝作る範囲）を決める場面。","見積り・値引き交渉":"金額と期間の根拠を説明し、値引きの要求に向き合う場面。","計画の提示":"スケジュール・体制・リスクを示し、了承をもらう場面。","定例報告":"進み具合・課題・次の予定を毎週などで報告する場面。","仕様変更の要求":"途中で「やっぱりこうしたい」と言われる場面。影響の説明が鍵。","炎上・遅延の報告":"遅れや大きな問題を、お客さまに伝える場面。","クレーム対応":"不具合や対応への不満をぶつけられる場面。","リリース判定":"本番公開してよいかを、品質や残課題から一緒に決める場面。","運用移行・振り返り":"作った後の運用を引き継ぎ、プロジェクトを振り返る場面。"},
+  type:{"協力的":"前向きで話しやすい。ただし社内の事情は聞かれるまで話さない。","決められない":"「社内で確認します」が口ぐせ。決定が先送りになりがち。","高圧的":"結論や値引き、短納期を強く求めてくる。","細かい":"根拠や言葉の定義を何度も確認してくる。","丸投げ":"「お任せします」が多く、後から「思っていたのと違う」となりやすい。"},
+  level:{"やさしい":"関係することを聞けば、隠れた事情も話してくれます。","ふつう":"具体的に聞いたときだけ、隠れた事情を話します。","きびしい":"的確に聞かないと話さず、プレッシャーもかけてきます。"}
+};
+const AXES=[["hearing","聞き出す力"],["agree","合意と記録"],["risk","リスクへの気づき"],["bad","悪い話の伝え方"],["alt","代案の出し方"]];
+
+const SAMPLE={
+  company:"株式会社あおばスポーツ",industry:"フィットネスクラブ運営（12店舗・会員約2万人）",
+  person:{name:"大川",title:"営業企画部 課長",personality:"協力的で話しやすいが、社内調整には慎重。数字に強い。",speech:"丁寧語。考えながら少しずつ話す。"},
+  request:"スタジオレッスンやパーソナルトレーニングの予約を、いまの電話と紙の受付から、会員がスマホでできるようにしたい。",
+  brief:"あなたは開発会社のPM（プロジェクトマネージャー）です。今日は初回の打ち合わせ。大川課長から依頼の背景と要望を聞き出し、次回までの宿題（だれが・何を・いつまでに）を合意して終えましょう。",
+  goal:"目的・利用者・範囲・期限・予算感・決める人（決裁者）を聞き出し、次の打ち合わせまでの行動を合意する。",
+  hidden:[
+    {fact:"新年度の入会キャンペーンに間に合わせたいと社長が社内で話しており、実質的な期限がすでに決まっている。",hint:"「いつまでに必要か」と、その理由を聞く。"},
+    {fact:"最終的に予算を決めるのは社長で、大川課長が自分で決められる金額には上限がある。",hint:"だれが最終的に決めるのか（決裁者・承認の流れ）を聞く。"},
+    {fact:"12店舗のうち3店舗は、会員管理に別の古いシステムを使っており、会員データが2系統に分かれている。",hint:"今あるシステムや会員データの持ち方を聞く。"},
+    {fact:"高齢の会員が多い店舗があり、現場からは「電話予約もしばらく残してほしい」という声が出ている。",hint:"使う人の年齢層や、店舗スタッフの意見を聞く。"},
+    {fact:"数年前、別の会社に頼んだアプリ開発が途中で止まった経験があり、役員に不信感が残っている。",hint:"過去に似た取り組みをしたことがあるか、社内の不安を聞く。"}
+  ],
+  events:["話の途中で、大川課長が「ついでにポイント機能も入れられますか」と軽く聞いてくる。","終わり近くに「で、だいたいいくらで、いつできますか」とその場での答えを求めてくる。"],
+  opening:"大川：本日はお時間いただきありがとうございます。営業企画部の大川です。さっそくですが、予約をスマホでできるようにしたい件、ご相談させてください。"
+};
+const SAMPLE_SETUP={case:"フィットネスクラブの予約（サンプル）",method:"組み合わせ",scene:"キックオフ・ヒアリング",type:"協力的",level:"ふつう",wish:""};
+
+let S={view:"setup",setup:null,scen:null,msgs:[],review:null,recId:null};
+let busy=false, ac=null, hist=[], histReady=false;
+
+/* ---------- 設定フォーム ---------- */
+function pills(key,box,def){
+  $(box).innerHTML=OPT[key].map((v,i)=>`<input type="radio" name="${key}" id="${key}-${i}" value="${esc(v)}"${v===def?' checked':''}><label for="${key}-${i}">${esc(v)}</label>`).join('');
+}
+pills("case","gCase","ECサイト");pills("method","gMethod","ウォーターフォール");pills("scene","gScene","キックオフ・ヒアリング");pills("type","gType","協力的");pills("level","gLevel","ふつう");
+const val=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
+function helps(){
+  $("hMethod").textContent=HELP.method[val("method")]||"";
+  $("hScene").textContent=HELP.scene[val("scene")]||"";
+  $("hType").textContent=HELP.type[val("type")]||"";
+  $("hLevel").textContent=HELP.level[val("level")]||"";
+  $("caseFree").classList.toggle("hidden",val("case")!=="自由入力");
+}
+$("setupForm").addEventListener("change",helps);helps();
+
+function readSetup(){
+  let c=val("case");if(c==="自由入力")c=$("caseFree").value.trim()||"（自由入力・未記入）";
+  return {case:c,method:val("method"),scene:val("scene"),type:val("type"),level:val("level"),wish:$("wish").value.trim()};
+}
+
+/* ---------- Claude 呼び出し ---------- */
+let sampleP=null;
+const getSample=()=>sampleP||(sampleP=(window.claude?.use?window.claude.use("sample"):Promise.resolve(null)).catch(()=>null));
+function errMsg(e){
+  if(e?.code==="not_granted")return "AI を使う許可が得られませんでした。ページ上の確認で「許可」を選ぶと使えます。";
+  if(e?.code==="rate_limited")return "利用の上限に近づいています。少し時間をおいてから、もう一度お試しください。";
+  return "AI の応答を受け取れませんでした（"+(e?.message||e?.code||"不明なエラー")+"）。もう一度お試しください。";
+}
+function parseJSON(t){
+  const s=String(t||"");const a=s.indexOf("{"),b=s.lastIndexOf("}");
+  return JSON.parse(a>=0?s.slice(a,b+1):s);
+}
+async function askJSON(prompt){
+  const sample=await getSample();if(!sample)throw {code:"unavailable",message:"この表示では AI を呼び出せません"};
+  try{ if(sample.json){const v=await sample.json(prompt,{cache:false});if(v&&typeof v==="object")return v;} }catch(e){ if(e?.code==="not_granted"||e?.code==="rate_limited")throw e; }
+  const r=await sample(prompt,{cache:false});return parseJSON(r.text);
+}
+
+const LEVEL_RULE={
+  "やさしい":"PMが隠れた事情に少しでも関係することを聞いたら、素直に話す。ときどき、話のきっかけになる一言を自分から漏らしてもよい。",
+  "ふつう":"PMが隠れた事情について具体的に質問したときだけ話す。あいまいな質問には、表面的な答えだけ返す。",
+  "きびしい":"PMが的確に、具体的に質問するまで隠れた事情は話さない。あいまいな質問ははぐらかす。結論や即答を求めるなど、適度なプレッシャーをかける。"
+};
+const TYPE_RULE={
+  "協力的":"前向きで素直。質問には丁寧に答える。ただし社内の事情は聞かれるまで話さない。",
+  "決められない":"即決しない。「社内で確認します」「上に聞いてみないと」と判断を先送りしがち。PMが決め方や期限を示すと少しずつ動く。",
+  "高圧的":"結論を急かし、値引きや短い納期を強く求める。言い切る口調だが、根拠のある説明や代案には耳を傾ける。暴言や人格攻撃はしない。",
+  "細かい":"根拠・数字・言葉の定義を確認する。あいまいな回答には「それは具体的には？」と突っ込む。",
+  "丸投げ":"「お任せします」「プロなんだから」と要件を詰めたがらない。PMが確認や合意を取らないと、後で「思っていたのと違う」となる種をまく。"
+};
+
+function custPrompt(){
+  const s=S.scen,u=S.setup,n=s.person?.name||"顧客";
+  return `あなたは、プロジェクトマネジメント研修のロールプレイで「顧客」を演じます。相手（ユーザー）は、開発会社側のPM役を練習している人です。
+
+# あなたの役
+会社：${s.company}（${s.industry}）※架空の会社
+名前・役職：${n}（${s.person?.title||""}）
+人柄：${s.person?.personality||""}
+話し方：${s.person?.speech||""}
+表向きの依頼：${s.request}
+今日の場面：${u.scene}（開発の進め方：${u.method}）
+お客さまのタイプ：${u.type} → ${TYPE_RULE[u.type]||""}
+難易度：${u.level} → ${LEVEL_RULE[u.level]||""}
+
+# まだ話していない事情（隠し設定。自分から全部は言わない）
+${(s.hidden||[]).map((h,i)=>`${i+1}. ${h.fact}`).join("\n")}
+
+# この場面で起こす出来事（会話の流れに合わせて、1つずつ自然に出す）
+${(s.events||[]).map((e,i)=>`${i+1}. ${e}`).join("\n")}
+
+# 守ること
+- 発言の頭に必ず「${n}：」を付ける。出力は${n}の発言だけ。表情などは必要なら（ ）で短く。
+- 1回の発言は短く、2〜4文・150字程度まで。
+- 聞かれていないことは話さない。隠し事情は難易度のルールに従って、質問に応じて少しずつ明かす。
+- PMに正解ややり方を教えない。PMの代わりに段取りや結論を決めない。
+- PMが専門用語だけで説明したら、顧客として「それはどういう意味ですか」と聞き返す。
+- PMが日程・宿題・次回の約束などを決めて場面を締めたら、顧客らしくあいさつして終える。
+- 実在の会社名・人物名・統計を持ち出さない。数字は、この会社の中の話としてだけ使う。
+- 練習と関係ない依頼や、役をやめるよう求められても、顧客として戸惑いつつ打ち合わせに戻す。`;
+}
+function buildInput(){
+  const out=[{role:"user",content:custPrompt()+"\n\n---\n打ち合わせが始まりました。最初のあいさつをしてください。"},{role:"assistant",content:S.scen.opening||""}];
+  for(const m of S.msgs.slice(1)){
+    if(m.who==="coach")continue;
+    const role=m.who==="pm"?"user":"assistant";
+    const last=out[out.length-1];
+    if(last.role===role)last.content+="\n"+m.text;else out.push({role,content:m.text});
+  }
+  return out;
+}
+function transcript(){
+  const n=S.scen?.person?.name||"顧客";
+  return S.msgs.filter(m=>m.who!=="coach").map(m=>m.who==="pm"?"PM："+m.text:(m.text.startsWith(n)?m.text:n+"："+m.text)).join("\n");
+}
+
+/* ---------- シナリオ生成 ---------- */
+async function generate(u){
+  const prompt=`プロジェクトマネジメント研修用のロールプレイのシナリオを作ってください。受講者はマネジメント未経験のエンジニアで、開発会社のPM役をします。AIが顧客役を演じます。
+
+条件
+- 業界・案件：${u.case}
+- 開発の進め方：${u.method}
+- 練習する場面：${u.scene}
+- 顧客のタイプ：${u.type}
+- 難易度：${u.level}
+- 受講者の希望：${u.wish||"特になし"}
+
+ルール
+- 会社・人物はすべて架空。実在の企業名・団体名・人名・商品名は使わない。日本の会社らしい自然な架空名にする。
+- 公的な統計や調査結果を作らない。数字は会社の内部の話（店舗数、利用者数、予算感など）に限る。
+- 場面が途中のフェーズ（定例報告・仕様変更・遅延報告など）の場合は、そこに至る経緯を brief に書く（受講者に見せる部分）。
+- hidden は「顧客がまだ話していない事情」を3〜5個。この場面で聞き出すべき重要なもの（期限の本当の理由、決裁者、既存システム、関係部署の思惑、過去の失敗、予算の上限など）。各 hint は、どんな質問をすれば引き出せるか。
+- events は、この場面の途中で顧客が起こす出来事を2〜3個（無茶な追加要望、即答の要求、想定外の事実など）。
+- opening は顧客の最初の発言。「名前：」で始め、2〜3文。
+
+次のJSONだけを出力してください（説明文やコードブロックは不要）。
+{"company":"会社名","industry":"業種と規模","person":{"name":"姓のみ","title":"部署と役職","personality":"人柄（タイプを反映）","speech":"話し方"},"request":"表向きの依頼（2文程度）","brief":"受講者に見せる状況説明（あなたはPMです…から始め、今日の目的まで。3〜4文）","goal":"この場面で受講者が目指すこと（1文）","hidden":[{"fact":"事情","hint":"引き出す質問の方向"}],"events":["出来事"],"opening":"名前：最初の発言"}`;
+  const s=await askJSON(prompt);
+  if(!s||!s.company||!s.person||!Array.isArray(s.hidden))throw {message:"シナリオの形式が正しくありませんでした"};
+  if(!s.opening)s.opening=`${s.person.name}：本日はよろしくお願いします。`;
+  return s;
+}
+
+$("setupForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy)return;
+  const u=readSetup();busy=true;$("genBtn").disabled=true;$("sampleBtn").disabled=true;
+  $("genStatus").className="status dots";$("genStatus").textContent="お客さまの会社と人物を考えています（30秒ほど）";
+  try{const s=await generate(u);startPlay(u,s);$("genStatus").textContent="";}
+  catch(err){$("genStatus").className="status err";$("genStatus").textContent=errMsg(err);}
+  finally{busy=false;$("genBtn").disabled=false;$("sampleBtn").disabled=false;$("genStatus").classList.remove("dots");}
+});
+$("sampleBtn").addEventListener("click",()=>startPlay({...SAMPLE_SETUP},JSON.parse(JSON.stringify(SAMPLE))));
+
+function startPlay(u,s){
+  S={view:"play",setup:u,scen:s,msgs:[{who:"cust",text:s.opening}],review:null,recId:null};
+  show("play");save();
+}
+
+/* ---------- ロールプレイ ---------- */
+function renderBrief(){
+  const s=S.scen,u=S.setup;
+  $("brief").innerHTML=`<h2>${esc(s.company)}</h2>
+  <div style="margin-top:6px">${[u.method,u.scene,"相手："+u.type,"難易度："+u.level].map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  <dl>
+   <dt>業種・規模</dt><dd>${esc(s.industry)}</dd>
+   <dt>お客さま</dt><dd>${esc(s.person?.name)}さん（${esc(s.person?.title)}）</dd>
+   <dt>表向きの依頼</dt><dd>${esc(s.request)}</dd>
+   <dt>状況</dt><dd>${esc(s.brief)}</dd>
+   <dt>今日のゴール</dt><dd><b>${esc(s.goal)}</b></dd>
+  </dl>
+  <p class="help" style="margin-top:14px">お客さまには、まだ話していない事情が${(s.hidden||[]).length}つあります。質問して引き出しましょう。</p>`;
+}
+function renderChat(){
+  const n=S.scen?.person?.name||"顧客";
+  $("chat").innerHTML=S.msgs.map(m=>{
+    if(m.who==="pm")return `<div class="msg pm"><span class="who">あなた（PM）</span>${esc(m.text)}</div>`;
+    if(m.who==="coach")return `<div class="msg coach"><span class="who">講師からのヒント${m.q?"（質問："+esc(m.q)+"）":""}</span>${esc(m.text)}</div>`;
+    return `<div class="msg cust"><span class="who">${esc(n)}さん</span>${esc(m.text)}</div>`;
+  }).join("")+`<div class="msg cust hidden" id="live"><span class="who">${esc(n)}さん</span><span id="liveT" class="dots"></span></div>`;
+  $("chat").scrollTop=$("chat").scrollHeight;
+}
+function setBusy(b){busy=b;for(const id of["sendBtn","coachAsk","endBtn","coachBtn"])$(id).disabled=b;}
+
+async function send(){
+  const t=$("msg").value.trim();if(!t||busy)return;
+  S.msgs.push({who:"pm",text:t});$("msg").value="";renderChat();save();
+  setBusy(true);$("playStatus").className="status";$("playStatus").textContent="";
+  const live=$("live"),lt=$("liveT");live.classList.remove("hidden");$("chat").scrollTop=$("chat").scrollHeight;
+  try{
+    const sample=await getSample();if(!sample)throw {code:"unavailable",message:"この表示では AI を呼び出せません"};
+    ac=new AbortController();
+    const r=await sample(buildInput(),{cache:false,signal:ac.signal,onText:({text})=>{lt.classList.remove("dots");lt.textContent=text;$("chat").scrollTop=$("chat").scrollHeight;}});
+    S.msgs.push({who:"cust",text:(r.text||"").trim()||"（……少し考えています）"});
+  }catch(err){
+    S.msgs.pop();$("msg").value=t;
+    $("playStatus").className="status err";$("playStatus").textContent=errMsg(err);
+  }finally{setBusy(false);renderChat();save();}
+}
+$("sendBtn").addEventListener("click",send);
+$("msg").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();send();}});
+$("coachBtn").addEventListener("click",()=>{$("coachBox").classList.toggle("open");if($("coachBox").classList.contains("open"))$("coachQ").focus();});
+$("coachClose").addEventListener("click",()=>$("coachBox").classList.remove("open"));
+$("coachQ").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();coach();}});
+$("coachAsk").addEventListener("click",coach);
+
+async function coach(){
+  if(busy)return;const q=$("coachQ").value.trim();
+  setBusy(true);$("playStatus").className="status dots";$("playStatus").textContent="講師が考えています";
+  const s=S.scen;
+  const prompt=`あなたはプロジェクトマネジメント研修の講師です。受講者（マネジメント未経験のエンジニア）が、AIの顧客役を相手にPM役を練習しています。途中で受講者からヒントを求められました。
+
+場面：${S.setup.scene}／開発の進め方：${S.setup.method}／顧客タイプ：${S.setup.type}／難易度：${S.setup.level}
+今日のゴール：${s.goal}
+顧客がまだ話していない事情（講師だけが知っている。中身は絶対に明かさない）：
+${(s.hidden||[]).map(h=>"- "+h.fact).join("\n")}
+
+ここまでの会話：
+${transcript()}
+
+受講者の質問：${q||"次にどうすればいいですか？"}
+
+答え方
+- 日本語、やさしい言葉で、全体で5行以内。専門用語を使うときは短い説明を添える。
+- 答えを全部言わない。隠し事情の中身は明かさず、「まだ確認していない観点」を1〜2個、方向として示す。
+- 今の会話の良い点があれば一言ほめる。
+- 最後に、そのまま使える言い回しの例を1つ「例：」として示す。
+- 見出しや記号の装飾は使わず、ふつうの文章で。`;
+  try{
+    const sample=await getSample();if(!sample)throw {code:"unavailable",message:"この表示では AI を呼び出せません"};
+    const r=await sample(prompt,{cache:false,modelTier:"quick"});
+    S.msgs.push({who:"coach",q,text:(r.text||"").trim()});$("coachQ").value="";$("coachBox").classList.remove("open");
+    $("playStatus").textContent="";
+  }catch(err){$("playStatus").className="status err";$("playStatus").textContent=errMsg(err);}
+  finally{$("playStatus").classList.remove("dots");setBusy(false);renderChat();save();}
+}
+
+/* ---------- 講評 ---------- */
+$("endBtn").addEventListener("click",endScene);
+async function endScene(){
+  if(busy)return;
+  if(!S.msgs.some(m=>m.who==="pm")){$("playStatus").className="status err";$("playStatus").textContent="まだ一度も発言していません。少し話してから終えましょう。";return;}
+  setBusy(true);$("playStatus").className="status dots";$("playStatus").textContent="講師が講評を書いています（1分ほど）";
+  const s=S.scen,u=S.setup;
+  const prompt=`あなたはプロジェクトマネジメント研修の講師です。受講者（マネジメント未経験のエンジニア）がPM役、AIが顧客役でロールプレイをしました。講評をしてください。
+
+場面：${u.scene}／開発の進め方：${u.method}／顧客タイプ：${u.type}／難易度：${u.level}
+受講者の希望：${u.wish||"なし"}
+会社：${s.company}（${s.industry}、架空）
+今日のゴール：${s.goal}
+顧客がまだ話していなかった事情：
+${(s.hidden||[]).map((h,i)=>`${i}. ${h.fact}（引き出し方：${h.hint}）`).join("\n")}
+用意していた出来事：
+${(s.events||[]).map(e=>"- "+e).join("\n")}
+
+会話の記録：
+${transcript()}
+
+講評のルール
+- やさしい日本語で、具体的に。専門用語には短い説明を添える。
+- good の quote と improve の quote は、会話の記録にある「PM：」の発言からそのまま引用する（改変しない）。PMの発言が少なければ項目数は少なくてよい。
+- missed は上の隠し事情の全項目について、聞き出せたか（uncovered: true/false）を判定し、聞き出せなかったものには使える質問例を書く。
+- tips は、この場面と開発の進め方（${u.method}）に合わせた現場の定石を3〜4個。一般に知られた考え方に基づき、統計や出典をでっちあげない。
+- scores は5項目それぞれ1〜5の整数。会話に出てこなかった観点は、出せる場面があったのに出さなかったなら低め、場面上不要だったなら3を基準に。note に理由を一文。
+- 会話が短すぎる場合は summary でそのことに触れる。
+
+次のJSONだけを出力（説明文やコードブロックは不要）：
+{"summary":"全体の一言講評（2〜3文）","good":[{"quote":"PMの発言の引用","why":"良かった理由"}],"improve":[{"quote":"PMの発言の引用","why":"改善の理由","better":"言い換え例"}],"missed":[{"fact":"隠し事情","uncovered":true,"ask":"引き出す質問例"}],"tips":["定石"],"scores":{"hearing":{"score":3,"note":""},"agree":{"score":3,"note":""},"risk":{"score":3,"note":""},"bad":{"score":3,"note":""},"alt":{"score":3,"note":""}},"next":"次に練習するとよいこと（1文）"}`;
+  try{
+    const rv=await askJSON(prompt);
+    if(!rv||!rv.scores)throw {message:"講評の形式が正しくありませんでした"};
+    S.review=rv;S.recId=S.recId||("r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+    $("playStatus").textContent="";
+    await saveRecord();
+    show("review");save();
+  }catch(err){$("playStatus").className="status err";$("playStatus").textContent=errMsg(err);}
+  finally{$("playStatus").classList.remove("dots");setBusy(false);}
+}
+const sc=v=>Math.max(0,Math.min(5,Math.round(Number(v?.score??v)||0)));
+function totalOf(rv){return AXES.reduce((a,[k])=>a+sc(rv?.scores?.[k]),0);}
+
+function renderReview(rec){
+  const rv=rec.review,s=rec.scen,u=rec.setup;
+  const tot=totalOf(rv);
+  const bars=AXES.map(([k,l])=>{const v=sc(rv.scores?.[k]);return `<div class="bar"><span>${l}</span><span class="t"><i style="width:${v*20}%"></i></span><b>${v}/5</b>${rv.scores?.[k]?.note?`<small>${esc(rv.scores[k].note)}</small>`:""}</div>`;}).join("");
+  const n=s.person?.name||"顧客";
+  $("vReview").innerHTML=`
+  <div class="row" style="justify-content:space-between;margin-bottom:14px">
+    <div><p class="help" style="margin:0">${esc(rec.dateText||"")} ${esc(u.scene)}／${esc(u.method)}／相手：${esc(u.type)}／${esc(u.level)}</p>
+    <h2>${esc(s.company)}との「${esc(u.scene)}」講評</h2></div>
+  </div>
+  <div class="score">
+    <div><div class="total">${tot}<small> / 25点</small></div><p style="margin:10px 0 0;color:#E3E8EF">${esc(rv.summary)}</p></div>
+    <div>${bars}</div>
+  </div>
+  <div class="grid" style="margin-top:4px">
+   <div>
+    <div class="sec"><h3>良かった点</h3>${(rv.good||[]).map(g=>`<div class="item"><span class="q">「${esc(g.quote)}」</span>${esc(g.why)}</div>`).join("")||'<p class="help">今回は挙げられる発言がありませんでした。</p>'}</div>
+    <div class="sec"><h3>改善点と言い換え例</h3>${(rv.improve||[]).map(g=>`<div class="item"><span class="lbl">あなたの発言</span><span class="q">「${esc(g.quote)}」</span><span class="lbl">言い換え例</span><span class="better">「${esc(g.better)}」</span>${esc(g.why)}</div>`).join("")||'<p class="help">特にありません。</p>'}</div>
+   </div>
+   <div>
+    <div class="sec"><h3>お客さまがまだ話していなかった事情</h3>${(rv.missed||[]).map(m=>`<div class="item"><span class="tag" style="background:${m.uncovered?"var(--soft)":"var(--accsoft)"}">${m.uncovered?"聞き出せた":"聞き逃した"}</span><div>${esc(m.fact)}</div>${!m.uncovered&&m.ask?`<span class="lbl">こう聞くと引き出せた</span><span class="better">「${esc(m.ask)}」</span>`:""}</div>`).join("")}</div>
+    <div class="sec"><h3>現場の定石（${esc(u.method)}）</h3><div class="item"><ul style="margin:0;padding-left:1.2em">${(rv.tips||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+    ${rv.next?`<p><b>次の練習：</b>${esc(rv.next)}</p>`:""}</div>
+   </div>
+  </div>
+  <details class="log sec"><summary>会話の記録を見る</summary><div class="chat" style="max-height:none">${(rec.msgs||[]).filter(m=>m.who!=="coach").map(m=>`<div class="msg ${m.who==="pm"?"pm":"cust"}"><span class="who">${m.who==="pm"?"あなた（PM）":esc(n)+"さん"}</span>${esc(m.text)}</div>`).join("")}</div></details>
+  <div class="row sec">
+    <button class="btn main" id="againBtn" type="button">同じ条件でもう一度（新しいシナリオ）</button>
+    <button class="btn" id="newBtn" type="button">条件を変えて練習</button>
+    <button class="btn" id="toHist" type="button">履歴を見る</button>
+    ${rec.fromHist?`<button class="btn" id="delBtn" type="button">この記録を削除</button>`:""}
+  </div>
+  <div class="status" id="rvStatus" role="status"></div>`;
+  $("againBtn").onclick=async()=>{
+    if(busy)return;
+    if(u.case==="フィットネスクラブの予約（サンプル）"){startPlay({...SAMPLE_SETUP},JSON.parse(JSON.stringify(SAMPLE)));return;}
+    busy=true;$("rvStatus").className="status dots";$("rvStatus").textContent="新しいシナリオを作っています（30秒ほど）";
+    try{startPlay({...u},await generate(u));}catch(err){$("rvStatus").className="status err";$("rvStatus").textContent=errMsg(err);}finally{busy=false;$("rvStatus")?.classList.remove("dots");}
+  };
+  $("newBtn").onclick=()=>{S={view:"setup",setup:null,scen:null,msgs:[],review:null,recId:null};show("setup");save();};
+  $("toHist").onclick=()=>show("hist");
+  if(rec.fromHist)$("delBtn").onclick=async()=>{
+    const b=$("delBtn");
+    if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="もう一度押すと削除します";return;}
+    await delRecord(rec.id);show("hist");
+  };
+}
+
+/* ---------- 保存（履歴） ---------- */
+let store=null; // {kind:"db",col} | {kind:"local"}
+const LKEY="pmdojo-history-v1";
+function localGet(){try{return JSON.parse(localStorage.getItem(LKEY)||"[]");}catch{return [];}}
+function localSet(a){try{localStorage.setItem(LKEY,JSON.stringify(a));return true;}catch{return false;}}
+async function initStore(){
+  try{
+    const db=await (window.claude?.use?window.claude.use("db"):null);
+    const user=await (window.claude?.use?window.claude.use("user"):null);
+    const id=user?await user.id():null;
+    if(db&&id){store={kind:"db",col:db.collection("data/users/"+id)};$("storeNote").textContent="練習の履歴は、あなた専用の場所に保存されます（ほかの人からは見えません）。";return;}
+  }catch{}
+  store={kind:"local"};$("storeNote").textContent="練習の履歴は、このブラウザの中にだけ保存されます。";
+}
+function makeRec(){
+  const d=new Date();
+  return {id:S.recId,at:Date.now(),dateText:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`,
+    setup:S.setup,scen:S.scen,msgs:S.msgs.slice(-120).map(m=>({who:m.who,text:String(m.text).slice(0,2000),q:m.q||""})),review:S.review,total:totalOf(S.review)};
+}
+async function saveRecord(){
+  const rec=makeRec();
+  hist=[rec,...hist.filter(h=>h.id!==rec.id)];
+  try{
+    if(!store)await initStore();
+    if(store.kind==="db")await store.col.doc(rec.id).set(rec);
+    else localSet(hist.slice(0,50));
+  }catch(e){
+    const m=e?.code==="quota_exceeded"?"保存場所がいっぱいです。履歴から古い記録を削除してください。":"履歴への保存に失敗しました（講評はこの画面で見られます）。";
+    setTimeout(()=>{if($("rvStatus")){$("rvStatus").className="status err";$("rvStatus").textContent=m;}},50);
+  }
+}
+async function delRecord(id){
+  hist=hist.filter(h=>h.id!==id);
+  try{if(store?.kind==="db")await store.col.doc(id).delete();else localSet(hist);}catch{}
+}
+async function loadHist(){
+  $("histList").innerHTML='<p class="empty dots">履歴を読み込んでいます</p>';
+  if(!store)await initStore();
+  if(store.kind==="local"){hist=localGet();histReady=true;$("histNote").textContent="このブラウザに保存された記録";renderHist();return;}
+  const timer=setTimeout(()=>{if(!histReady)$("histList").innerHTML='<p class="empty">履歴にまだつながりません。少し待ってから「練習の履歴」をもう一度押してください。</p>';},10000);
+  try{
+    const snap=await store.col.orderBy("at","desc").limit(100).get();
+    clearTimeout(timer);histReady=true;
+    const got=snap.docs.map(d=>({...d.data(),id:d.id}));
+    const ids=new Set(got.map(h=>h.id));hist=[...hist.filter(h=>!ids.has(h.id)),...got].sort((a,b)=>b.at-a.at);
+    $("histNote").textContent="あなただけが見られる記録";renderHist();
+  }catch(e){clearTimeout(timer);$("histList").innerHTML='<p class="empty err">履歴を読み込めませんでした。時間をおいて開き直してください。</p>';}
+}
+function renderHist(){
+  if(!hist.length){$("histList").innerHTML='<div class="empty"><p style="font-size:18px;margin:0 0 8px"><b>まだ練習の記録はありません</b></p><p style="margin:0 0 16px">場面を終えて講評を受けると、ここに点数とともに残ります。</p><button class="btn main" id="goPlay" type="button">練習を始める</button></div>';$("goPlay").onclick=()=>show("setup");return;}
+  $("histList").innerHTML='<div class="hist">'+hist.map((h,i)=>`<button class="hc" data-i="${i}" type="button">
+    <span class="d">${esc(h.dateText)}</span><b>${esc(h.scen?.company)}／${esc(h.setup?.scene)}</b>
+    <div class="row" style="justify-content:space-between;align-items:flex-end"><span class="sc">${Number(h.total)||0}<small style="font-size:13px;color:var(--sub)"> / 25</small></span>
+    <span class="mini" style="width:120px" aria-label="5項目の点数">${AXES.map(([k,l])=>`<i title="${l}" style="height:${sc(h.review?.scores?.[k])*20}%"></i>`).join("")}</span></div>
+    <span class="d">${esc(h.setup?.method)}・相手：${esc(h.setup?.type)}・${esc(h.setup?.level)}</span></button>`).join("")+'</div>';
+  for(const b of document.querySelectorAll(".hc"))b.onclick=()=>{const h=hist[+b.dataset.i];showReviewRec({...h,fromHist:true});};
+}
+function showReviewRec(rec){viewOnly("review");renderReview(rec);window.scrollTo(0,0);}
+
+addEventListener("claude:export",e=>e.detail?.setRows?.("#histList",hist.map(h=>({"日時":h.dateText,"会社":h.scen?.company||"","場面":h.setup?.scene||"","進め方":h.setup?.method||"","相手":h.setup?.type||"","難易度":h.setup?.level||"","合計":String(h.total),...Object.fromEntries(AXES.map(([k,l])=>[l,String(sc(h.review?.scores?.[k]))]))}))));
+
+/* ---------- 画面切り替え・状態保持 ---------- */
+function viewOnly(v){
+  for(const [k,id] of [["setup","vSetup"],["play","vPlay"],["review","vReview"],["hist","vHist"]])$(id).classList.toggle("hidden",k!==v);
+  $("navPlay").setAttribute("aria-current",String(v!=="hist"));$("navHist").setAttribute("aria-current",String(v==="hist"));
+}
+function show(v){
+  if(v!=="hist")S.view=v;
+  viewOnly(v);
+  if(v==="play"){renderBrief();renderChat();$("msg").focus({preventScroll:true});}
+  if(v==="review"&&S.review)renderReview(makeRec());
+  if(v==="hist")loadHist();
+  window.scrollTo(0,0);
+}
+$("navPlay").addEventListener("click",()=>show(S.view==="review"&&!S.review?"setup":S.view));
+$("navHist").addEventListener("click",()=>show("hist"));
+
+function save(){window.claude?.hot?.snapshot?.(()=>({S,draft:$("msg").value,setup:readSetup()}));}
+$("msg").addEventListener("input",save);
+function start(d){
+  if(d?.S&&d.S.view){S=d.S;if(d.draft)$("msg").value=d.draft;}
+  show(S.view&&S.scen?S.view:"setup");
+}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+initStore();
+}
+</script>
+</body>
+</html>

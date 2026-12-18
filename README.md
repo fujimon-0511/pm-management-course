@@ -27,6 +27,23 @@
 `roleplay-kit/` に、AIに顧客役をしてもらうための指示文が入っています。
 まず `roleplay-kit/README.md` を読み、サンプル（`prompt-sample-aoba.md`）か自分用に編集する版（`prompt-custom.md`）をAIに貼り付けて始めてください。やり取りの例は `examples.md` にあります。
 
+## ロールプレイアプリ
+
+画面上でAI相手にロールプレイができるアプリです：https://claude.ai/artifact/KsQ9jJyrV2djMg4CB3rtV3
+
+claude.ai にログインして使います（AIの利用分は自分の利用枠）。履歴は本人だけに保存されます。作者が共有を有効にすると使えるようになります。詳しくは `roleplay-app/README.md` を見てください。
+
+## 更新のしかた
+
+スライド元データ（`src/`）を直したら、次を実行して閲覧用HTMLとPDFを作り直します（Node.js が必要）。
+
+```
+node tools/build-viewer.js <デッキ名>
+node tools/build-pdf.js <デッキ名>
+```
+
+デッキ名は `lessons-00-03` など。省略か `all` で全部。PDF作成には Edge を使い、場所が違う場合は環境変数 `EDGE` で指定します。
+
 ## 免責事項
 
 - 教材に登場する会社・人物・案件はすべて架空です。実在のものとは関係ありません。
