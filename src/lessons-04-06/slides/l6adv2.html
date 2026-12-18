@@ -1,0 +1,26 @@
+<section lang="ja" id="l6adv2">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：バグ収束曲線で「出し切ったか」を見る</h2>
+<div style="display:grid;grid-template-columns:1000px 1fr;gap:48px">
+<div class="diagram" style="width:1000px;height:560px">
+<svg viewBox="0 0 1000 500" width="1000" height="500" style="position:absolute;left:0;top:0" aria-label="バグ収束曲線。累積発見数はS字に増えて後半は伸びが鈍り、累積修正数はそれを少し遅れて追いかけ、最後に近づいている">
+<line x1="70" y1="20" x2="70" y2="450" stroke="#55657A" stroke-width="3"/><line x1="70" y1="450" x2="980" y2="450" stroke="#55657A" stroke-width="3"/>
+<path d="M70,450 C300,410 420,110 980,70" fill="none" stroke="#B4561A" stroke-width="6"/>
+<path d="M70,450 C400,440 560,180 980,92" fill="none" stroke="#2E5C8A" stroke-width="6" stroke-dasharray="16 10"/>
+</svg>
+<p class="lbl o" style="left:150px;top:150px">累積発見数（実線）</p>
+<p class="lbl w" style="left:640px;top:360px">累積修正数（点線）</p>
+<p class="lbl b" style="left:740px;top:20px">伸びが鈍る＝収束</p>
+<p class="lbl" style="left:820px;top:462px">テスト日数 →</p>
+<p class="lbl" style="left:84px;top:470px">縦軸：バグの件数（累積）</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="card"><h3>良い形</h3><p class="body">発見の伸びが鈍り、修正が追いついて差（未解決）が小さい</p></div>
+<div class="card"><h3>危ない形</h3><p class="body">発見が伸び続ける／テストが進まず平らなだけ／修正が追いつかない</p></div>
+</div>
+</div>
+<aside>バグ収束曲線（信頼度成長曲線とも呼ばれます）：テスト期間中に見つかったバグの累積数をグラフにしたものです。最初はたくさん見つかり、品質が上がるにつれて新しいバグが見つかりにくくなるため、S字のような形になります。図は形のイメージで、実際のデータではありません。
+注意：曲線が平らになっても、「テストを消化していないから見つからないだけ」の場合があります。必ずテストの消化件数（何件中何件実施したか）と一緒に見ます。
+未解決の数：発見数と修正数の差です。リリース判定では「重大度の高い未解決がゼロか」「残った軽微なバグに回避策があるか」を確認します。
+他の品質指標：バグ密度（規模あたりのバグ件数。例：1000行あたり何件）、テスト密度（規模あたりのテスト件数）、レビュー指摘密度など。自社の過去案件の値と比べて、極端に少なければ「テストやレビューが甘いのでは」、多ければ「作りに問題があるのでは」と考えます。基準値は会社や案件の種類で大きく違うので、他社の数字をそのまま使わないようにします。</aside>
+</section>

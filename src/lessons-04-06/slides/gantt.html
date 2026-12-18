@@ -1,0 +1,23 @@
+<section lang="ja" id="gantt">
+<p class="eyebrow">GANTT CHART</p>
+<h2>ガントチャートの作り方</h2>
+<div style="display:grid;grid-template-columns:520px 1fr;gap:48px">
+<div class="card"><h3>作る手順</h3><ol class="ul"><li>WBSの作業を並べる</li><li>見積りから期間を置く</li><li>依存関係で順番をつなぐ</li><li>担当を入れて<b>平準化</b></li><li>マイルストーンを置く</li><li>顧客と合意し<b>ベースライン</b>に</li></ol></div>
+<div class="gantt">
+<p class="gl"></p><p class="gh">1</p><p class="gh">2</p><p class="gh">3</p><p class="gh">4</p><p class="gh">5</p><p class="gh">6</p><p class="gh">7</p><p class="gh">8</p><p class="gh">9</p><p class="gh">10</p><p class="gh">11</p><p class="gh">12</p>
+<p class="gl">要件定義</p><div class="gbar c" style="grid-column:2/4"></div>
+<p class="gl" style="grid-row:3">◆ 要件確定</p><p class="gms" style="grid-column:4/5;grid-row:3">◆</p>
+<p class="gl" style="grid-row:4">設計</p><div class="gbar c" style="grid-column:4/7;grid-row:4"></div>
+<p class="gl" style="grid-row:5">開発</p><div class="gbar c" style="grid-column:6/11;grid-row:5"></div>
+<p class="gl" style="grid-row:6">移行準備</p><div class="gbar" style="grid-column:5/9;grid-row:6"></div>
+<p class="gl" style="grid-row:7">総合テスト</p><div class="gbar c" style="grid-column:11/13;grid-row:7"></div>
+<p class="gl" style="grid-row:8">◆ リリース判定</p><p class="gms" style="grid-column:13/14;grid-row:8">◆</p>
+<p class="gl" style="grid-row:9">顧客の確認作業</p><div class="gbar" style="grid-column:3/4;grid-row:9;background:#8C9BAD"></div>
+</div>
+</div>
+<p class="note">横軸は週。<span class="hl">オレンジ＝クリティカルパス上の作業</span>、青＝余裕のある作業、灰＝顧客側の作業、◆＝マイルストーン。設計と開発は一部重ねて進めます。</p>
+<aside>ガントチャート：横軸に時間、縦軸に作業を並べ、作業の期間を横棒で表した工程表です。全体を一目で見渡せる反面、依存関係が見えにくいので、作るときは前のスライドのような依存関係の整理を先に行います。
+手順のコツ：①WBSの作業パッケージの単位で並べる（細かすぎると更新できない）。②期間は「工数÷人数」ではなく、その人が実際に使える時間で考える（会議や他案件の時間を引く）。③顧客側の作業（確認・承認・データ提供）も行として入れる。④祝日・年末年始・顧客の繁忙期を確認する。
+ベースライン：合意した計画を保存し、以後は実績と比べる物差しにします（第3回の発展で紹介）。変更するときは変更管理を通します。
+ツール：表計算ソフトでも作れます。プロジェクト管理ツールを使う場合も、顧客には印刷・PDFで渡せる形を用意すると喜ばれます。</aside>
+</section>

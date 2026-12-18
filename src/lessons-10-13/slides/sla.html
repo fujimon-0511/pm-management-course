@@ -1,0 +1,17 @@
+<section lang="ja" id="sla">
+<p class="eyebrow">SERVICE LEVELS</p>
+<h2>SLA・SLO・SLI の違い</h2>
+<div class="grid3">
+<div class="card cmc"><h3>SLI：測る指標</h3><p class="en">Service Level Indicator</p><p class="body">実際に測る値。例：予約APIのうち、1秒以内に応答できた割合</p></div>
+<div class="card agc"><h3>SLO：目標</h3><p class="en">Service Level Objective</p><p class="body">チームで目指す値。例：月間で99.9%以上</p></div>
+<div class="card wfc"><h3>SLA：顧客との約束</h3><p class="en">Service Level Agreement</p><p class="body">契約で約束する値。守れないと返金などの取り決め。例：月間稼働率99.5%</p></div>
+</div>
+<table class="tbl" style="margin-top:32px">
+<tr><th>月間稼働率（30日の月）</th><th class="ctr">99%</th><th class="ctr">99.5%</th><th class="ctr">99.9%</th><th class="ctr">99.99%</th></tr>
+<tr><td class="rowh">許される停止時間の目安</td><td class="ctr">約7.2時間</td><td class="ctr">約3.6時間</td><td class="ctr">約43分</td><td class="ctr">約4.3分</td></tr>
+</table>
+<aside>3つの関係：SLIで測り、SLOを目標にし、SLAで約束します。SLAはSLOより少し緩く設定するのが普通です。目標（SLO）をぎりぎり守れなかったときに、すぐ契約違反（SLA違反）にならないよう、余裕を持たせるためです。
+停止時間の計算：30日は720時間です。稼働率99%なら止まってよいのは1%で7.2時間、99.9%なら0.1%で0.72時間＝約43分です。「9」が1つ増えるたびに許される停止時間は10分の1になり、実現の費用は大きく上がります。顧客が「止まらないシステム」を求めたときは、この表を使って、費用と稼働率の釣り合いを話し合います。
+注意点：稼働率の計算に「計画停止（メンテナンス）を含めるか」「どこから測るか」は、SLAの中で明確に決めておかないと、もめる原因になります。
+【用語をもう一段】非機能要件のうち、可用性（止まらないこと）・性能（速さ）の目標は、要件定義の段階からSLOの形で決めておくと、運用につながりやすくなります。</aside>
+</section>

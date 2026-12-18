@@ -1,0 +1,614 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マネジメント基礎講座 第7〜9回</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>section{padding:128px;background:#F7F5F0;color:#1B2A41;font-family:'Noto Sans JP',Arial,sans-serif;display:flex;flex-direction:column;}
+section.alt{background:#E8EDF3;}
+section.dark{background:#1B2A41;color:#F7F5F0;}
+.eyebrow{font-size:26px;font-weight:700;color:#B4561A;letter-spacing:0.08em;margin:0 0 12px;}
+.dark .eyebrow{color:#F2A65A;}
+h1{font-size:96px;font-weight:900;line-height:1.25;margin:0;}
+h2{font-size:56px;font-weight:700;line-height:1.3;margin:0 0 40px;}
+.lead{font-size:32px;line-height:1.6;color:#3E4C5E;margin:0 0 32px;}
+.dark .lead{color:#C9D6E3;}
+.body{font-size:26px;line-height:1.6;color:#3E4C5E;margin:0;}
+.dark .body{color:#C9D6E3;}
+.ul{font-size:26px;line-height:1.6;color:#3E4C5E;margin:0;padding-left:1.2em;}
+.dark .ul{color:#C9D6E3;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px;}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+.card{background:#FDFCFA;border-radius:16px;padding:32px 36px;box-shadow:0 2px 0 #D5DCE4;}
+
+
+.dark .card{background:#26395A;box-shadow:none;}
+.card h3{font-size:32px;font-weight:700;line-height:1.35;margin:0 0 12px;color:#1B2A41;}
+.dark .card h3{color:#F7F5F0;}
+.card.wfc{border-top:10px solid #2E5C8A;}
+.card.agc{border-top:10px solid #B4561A;}
+.card.aic{border-top:10px solid #5E4A92;}
+.tag{display:inline-block;font-size:24px;font-weight:700;padding:4px 18px;border-radius:999px;color:#F7F5F0;margin:0 0 14px;}
+.wf{background:#2E5C8A;}.ag{background:#B4561A;}.ai{background:#5E4A92;}.cm{background:#3E4C5E;}
+.tbl{width:100%;border-collapse:collapse;font-size:24px;}
+.tbl th{background:#1B2A41;color:#F7F5F0;padding:14px 18px;text-align:left;font-weight:700;}
+.tbl td{padding:12px 18px;border-bottom:1px solid #C9D3DE;color:#2A3A4E;vertical-align:top;line-height:1.5;background:#FDFCFA;}
+.tbl .rowh{font-weight:700;color:#1B2A41;background:#EEF1F5;white-space:nowrap;}
+.workbox{background:#FFF1E3;border-left:12px solid #B4561A;border-radius:12px;padding:36px 44px;}
+.workbox h3{font-size:32px;font-weight:700;margin:0 0 12px;color:#1B2A41;}
+.lessonno{font-size:220px;font-weight:900;color:#F2A65A;line-height:1;margin:0 0 24px;}
+.big{font-size:44px;font-weight:700;line-height:1.45;margin:0;}
+.hl{color:#B4561A;font-weight:700;}
+.dark .hl{color:#F2A65A;}
+.note{font-size:24px;color:#55657A;margin:24px 0 0;line-height:1.5;}
+.dark .note{color:#AFC0D2;}
+.wbsroot{align-self:center;background:#1B2A41;color:#F7F5F0;font-size:30px;font-weight:700;padding:16px 40px;border-radius:12px;margin:0 0 28px;}
+.wbscol{display:flex;flex-direction:column;gap:10px;}
+.wbshead{background:#2E5C8A;color:#F7F5F0;font-size:24px;font-weight:700;padding:12px 10px;border-radius:10px;text-align:center;margin:0;}
+.wbsitem{background:#FDFCFA;border:2px solid #C9D3DE;font-size:24px;color:#2A3A4E;padding:10px 12px;border-radius:8px;margin:0;line-height:1.4;}
+.quad{border-radius:16px;padding:28px 32px;}
+.q1{background:#1B2A41;color:#F7F5F0;}.q2{background:#D7E1EC;}.q3{background:#FDFCFA;border:2px solid #C9D3DE;}.q4{background:#FDFCFA;border:2px dashed #C9D3DE;}
+.quad h3{font-size:30px;margin:0 0 8px;font-weight:700;}
+.q1 .body{color:#C9D6E3;}
+.phase{display:flex;gap:20px;align-items:flex-start;}
+.pnum{flex:none;width:64px;height:64px;border-radius:50%;background:#1B2A41;color:#F7F5F0;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0;}
+.pnum.now{background:#B4561A;}
+.quote{background:#26395A;border-radius:16px;padding:36px 44px;font-size:32px;line-height:1.6;color:#F7F5F0;margin:0;}
+section{word-break:auto-phrase;line-break:strict;}
+.quote .hl{color:#F2A65A;}
+.grid5 .card{padding:28px 24px;}
+.grid5 .card h3{font-size:28px;}
+.tight h3{font-size:26px;}
+.card .en{font-size:24px;font-weight:500;color:#55657A;margin:-4px 0 10px;letter-spacing:0.02em;}
+.tbl .ctr{text-align:center;font-weight:700;}
+.tbl .now{background:#FFF1E3;color:#B4561A;}
+.tbl .goal{background:#DCE6F0;color:#2E5C8A;}
+.card.cmc{border-top:10px solid #3E4C5E;}
+.tbl .hi{background:#F6D3B8;color:#7A3410;font-weight:700;text-align:center;}
+.tbl .mid{background:#FFF1E3;color:#8A4A16;font-weight:700;text-align:center;}
+.tbl .lo{background:#EEF1F5;color:#3E4C5E;font-weight:700;text-align:center;}
+.arrowrow{display:flex;gap:16px;align-items:stretch;}
+.arrowrow .card{flex:1;padding:28px 28px;}
+.arrowrow .sep{flex:none;align-self:center;font-size:40px;font-weight:900;color:#B4561A;margin:0;}
+.kpt{border-radius:16px;padding:24px 28px;}
+.kpt h3{font-size:30px;margin:0 0 6px;font-weight:700;}
+.kpt.k{background:#DCE6F0;}.kpt.p{background:#FFF1E3;}.kpt.t{background:#1B2A41;color:#F7F5F0;}
+.kpt.t .body{color:#C9D6E3;}
+.card .kpt.t h3{color:#F7F5F0;}
+
+section{box-sizing:border-box;width:1920px;height:1080px;overflow:hidden;position:relative}
+html,body{margin:0;height:100%;background:#111;font-family:'Noto Sans JP',sans-serif}
+#stage{position:absolute;left:0;top:0;right:0;bottom:48px;overflow:hidden}
+#stage.notes{bottom:auto}
+#wrap{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px}
+#wrap section{display:none}#wrap section.cur{display:flex}
+#wrap aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:48px;background:#1B2A41;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:15px;z-index:5}
+#bar button,#bar a{background:#2e4263;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer;text-decoration:none}
+#bar button:hover,#bar a:hover{background:#B4561A}
+#notes{display:none;position:fixed;left:0;right:0;bottom:48px;max-height:30vh;overflow:auto;background:#F7F5F0;color:#1B2A41;padding:12px 24px;font-size:16px;line-height:1.7;border-top:3px solid #B4561A;z-index:4}
+body.shownotes #notes{display:block}
+</style></head><body>
+<div id="stage"><div id="wrap"><section lang="ja" id="cover" class="dark" style="justify-content:center">
+<p class="eyebrow">PROJECT &amp; SERVICE MANAGEMENT BASICS</p>
+<h1>マネジメント基礎講座</h1>
+<p class="lead" style="margin-top:32px">開発者からマネージャーへ ― 現場で「回せる人」になるための実践講座</p>
+<p class="body" style="margin-top:48px">第7〜9回：アジャイル専門回／AI駆動開発専門回／リスク・課題・変更管理<br>＋ 実践ロールプレイ（フェーズ5〜6への案内）</p>
+<aside>この資料は全14回のうち第7〜9回です。第7回と第8回は、第1回で紹介した開発手法のうちアジャイルとAI駆動開発を掘り下げる専門回、第9回はどの手法でも必要になるリスク・課題・変更の管理を扱います。座学で型を学び、ロールプレイで試す流れはこれまでと同じです。</aside>
+</section>
+<section lang="ja" id="map">
+<p class="eyebrow">IN THIS DECK</p>
+<h2>この資料で扱う回</h2>
+<table class="tbl">
+<tr><th>回</th><th>テーマ</th><th>この回のゴール</th><th>ロールプレイ</th></tr>
+<tr><td class="rowh">7</td><td><b>アジャイル専門回</b></td><td>スクラムとカンバンの仕組みを説明でき、受託案件で回すときの落とし穴を避けられる</td><td>フェーズ5<br>推進・定例報告</td></tr>
+<tr><td class="rowh">8</td><td><b>AI駆動開発専門回</b></td><td>AIの使いどころとリスクを整理し、チームと顧客のルールを作れる</td><td>フェーズ5〜6</td></tr>
+<tr><td class="rowh">9</td><td><b>リスク・課題・変更管理</b></td><td>リスクを洗い出して評価し、変更要求を手続きで受け止められる</td><td>フェーズ6<br>仕様変更の要求</td></tr>
+</table>
+<p class="note">各回の構成はこれまでと同じです：共通の基本 → 手法別のポイント（<b>WF</b>＝ウォーターフォール／<b>アジャイル</b>／<b>AI駆動</b>）→ 発展（専門用語）→ 演習 → ロールプレイへの案内。</p>
+<aside>第4〜6回（見積り・計画・推進）は別の資料です。第7回と第8回は、第1回の「3つの手法」の続きとして読むと理解しやすいです。第9回は第6回の進捗管理と、次の第10回（炎上対応）をつなぐ回です。リスク管理ができていないと、炎上は「突然」起きたように見えます。</aside>
+</section>
+<section lang="ja" id="l7" class="dark" style="justify-content:center">
+<p class="lessonno">07</p>
+<p class="eyebrow">LESSON 7</p>
+<h1>アジャイル専門回</h1>
+<p class="lead" style="margin-top:24px">「速く作る方法」ではなく「早く間違いに気づく方法」</p>
+<aside>第7回のゴール：スクラムの役割・イベント・作成物と、それぞれの「約束」を説明できること。カンバンの考え方と、受託案件でアジャイルを回すときの注意点を言えること。
+アジャイルは「計画しない」「ドキュメントを書かない」と誤解されがちですが、実際は短い周期で計画と確認を何度も繰り返す、規律の要る進め方です。</aside>
+</section>
+<section lang="ja" id="agval">
+<p class="eyebrow">AGILE MANIFESTO</p>
+<h2>アジャイル宣言の4つの価値（要約）</h2>
+<div class="grid2">
+<div class="card agc"><p class="tag ag">1</p><h3>人と人の対話を重んじる</h3><p class="body">手順や道具を整えるより、関係者が直接話して決めることを優先する</p></div>
+<div class="card agc"><p class="tag ag">2</p><h3>動くもので確かめる</h3><p class="body">分厚い資料で説明するより、実際に動くソフトウェアを見せて判断する</p></div>
+<div class="card agc"><p class="tag ag">3</p><h3>顧客と一緒に作る</h3><p class="body">契約の条文で線を引き合うより、同じ側に立って協力する</p></div>
+<div class="card agc"><p class="tag ag">4</p><h3>変化に合わせて動く</h3><p class="body">最初の計画を守り抜くより、分かったことに応じて計画を変える</p></div>
+</div>
+<p class="note"><span class="hl">注意：</span>右側（手順・資料・契約・計画）が不要という意味ではありません。「どちらも大事だが、迷ったら左を取る」という優先順位の宣言です。</p>
+<aside>2001年に、軽量な開発手法を実践していた技術者たちがまとめたのが「アジャイルソフトウェア開発宣言」です。4つの価値と、それを支える12の原則で構成されています。原文は公式サイトで日本語訳も読めるので、一度目を通しておくとよいでしょう（ここでは講師の言葉で要約しています）。
+現場での使い方：チームや顧客と揉めたとき「宣言のどの価値に照らすと、どちらを選ぶべきか」を考えると、判断の軸になります。例えば「仕様書の更新が追いつかない」なら、価値2に照らして「動くもので合意し、資料は必要最小限を後から整える」という選択肢が見えてきます。
+【用語をもう一段】スクラム：アジャイルを実践するための代表的な枠組み（フレームワーク）。ほかにカンバン、XP（エクストリーム・プログラミング：ペアプログラミングやテスト駆動開発などの技術的な実践）などがあります。</aside>
+</section>
+<section lang="ja" id="scrum">
+<p class="eyebrow">SCRUM FRAMEWORK</p>
+<h2>スクラムの全体像：3つの役割・5つのイベント・3つの作成物</h2>
+<div class="grid3">
+<div class="card agc"><p class="tag ag">役割</p><h3>誰が責任を持つか</h3><ul class="ul"><li><b>PO</b>：何を作るか、価値の順番を決める</li><li><b>スクラムマスター</b>：進め方を守り、障害を取り除く</li><li><b>開発者</b>：完成したものを毎回作る</li></ul></div>
+<div class="card agc"><p class="tag ag">イベント</p><h3>いつ何をするか</h3><ul class="ul"><li><b>スプリント</b>（1か月以内）</li><li>スプリントプランニング</li><li>デイリースクラム（15分）</li><li>スプリントレビュー</li><li>レトロスペクティブ</li></ul></div>
+<div class="card agc"><p class="tag ag">作成物</p><h3>何を見える化するか</h3><ul class="ul"><li>プロダクトバックログ</li><li>スプリントバックログ</li><li>インクリメント（今回できた、使える成果）</li></ul></div>
+</div>
+<p class="note">スプリントは「計画 → 毎日の同期 → 成果のお披露目 → 振り返り」を1セットとして、同じ長さで繰り返します。</p>
+<aside>スクラムはルールが少ない代わりに、1つ1つに意味があります。
+役割：PO（プロダクトオーナー）は1人。委員会ではありません。スクラムマスターはチームのコーチ役で、PMのように指示を出す人ではありません。開発者は設計・実装・テストなど職種を問わず、作る人全員を指します。
+イベントの所要時間の上限（1か月スプリントの場合）：プランニング最大8時間、レビュー最大4時間、レトロスペクティブ最大3時間。スプリントが短ければ短くします。
+PMとの関係：スクラムには「PM」という役割がありません。受託案件では、PMが予算・契約・顧客との調整・報告を担い、チームの内側はPOとスクラムマスターが回す、という分担がよく見られます。PMがスクラムマスターを兼ねると、つい指示を出してしまうので注意が必要です。
+【用語をもう一段】タイムボックス：イベントごとに決めた時間の上限。時間内に終わらせることで、決めることに集中できます。スクラムの公式ルールは「スクラムガイド」という無償公開の文書にまとまっています。</aside>
+</section>
+<section lang="ja" id="commit" class="alt">
+<p class="eyebrow">COMMITMENTS</p>
+<h2>作成物には、それぞれ「約束」がある</h2>
+<table class="tbl">
+<tr><th>作成物</th><th>中身</th><th>約束（目指す先・基準）</th><th>約束がないと…</th></tr>
+<tr><td class="rowh">プロダクトバックログ</td><td>やりたいことの一覧。価値の高い順に並ぶ</td><td><b>プロダクトゴール</b><br>プロダクトが目指す将来の姿</td><td>要望を何でも積む「御用聞きリスト」になる</td></tr>
+<tr><td class="rowh">スプリントバックログ</td><td>今回のスプリントでやる項目と作業計画</td><td><b>スプリントゴール</b><br>今回のスプリントで達成したい1つの目的</td><td>項目の寄せ集めになり、何が大事か分からない</td></tr>
+<tr><td class="rowh">インクリメント</td><td>今回までにできた、実際に使える成果</td><td><b>完成の定義</b>（DoD）<br>「完成」と呼べる品質の基準</td><td>「できました」の意味が人によって違う</td></tr>
+</table>
+<p class="note"><span class="hl">PMの視点：</span>顧客への報告は「何件終わったか」より「<b>スプリントゴールを達成したか</b>」で語ると、価値の話ができます。</p>
+<aside>約束（コミットメント）は、作成物が「何のためにあるのか」をはっきりさせるものです。
+スプリントゴールの例：「会員がスマホでレッスンの空き状況を見られるようにする」。個々の項目が一部終わらなくても、ゴールは守れるように中身を調整します。
+完成の定義は、第2回の「完了の定義（DoD）」と同じものです（訳し方の違い）。例：コードレビュー済み・自動テストが通る・ステージング環境で動作確認済み・操作説明を更新済み。完成の定義を満たさないものは、レビューで見せてもインクリメントに含めません。
+【用語をもう一段】準備完了の定義（DoR：Definition of Ready）は、プロダクトバックログの項目が「スプリントに入れてよい状態か」の基準です。スクラムガイドの正式な要素ではありませんが、受入条件が書かれている・見積り済み・依存関係が解消済み、などをそろえておくとプランニングが速くなります。</aside>
+</section>
+<section lang="ja" id="kanban">
+<p class="eyebrow">KANBAN</p>
+<h2>カンバン：流れを見える化し、詰まりを減らす</h2>
+<div class="grid4" style="margin-bottom:32px">
+<div class="card"><h3>依頼</h3><p class="body">予約画面の文言修正<br>月次CSV出力</p></div>
+<div class="card"><h3>開発中 <span class="hl">（上限3）</span></h3><p class="body">キャンセル待ち<br>店舗別の集計<br>メール通知</p></div>
+<div class="card"><h3>確認中 <span class="hl">（上限2）</span></h3><p class="body">ログイン改善</p></div>
+<div class="card"><h3>完了</h3><p class="body">空き状況の表示</p></div>
+</div>
+<div class="grid2">
+<div class="card agc"><h3>WIP制限</h3><p class="body">同時に進める作業の数に上限を決める。上限に達したら新しく始めず、<b>詰まっている作業を手伝う</b>。</p></div>
+<div class="card agc"><h3>リードタイム</h3><p class="body">依頼されてから完了するまでの日数。短く・ばらつきなくするのが目標。「いつできる？」に答える根拠になる。</p></div>
+</div>
+<aside>カンバンには、スクラムのようなスプリントや決まった役割がありません。作業を流れ（フロー）として扱い、ボードで見える化し、詰まりを減らしていきます。保守・運用のように、依頼が不定期に来る仕事と相性が良い方法です。
+WIP（Work In Progress：仕掛かり作業）を制限する理由：同時に多くの作業に手を付けると、切り替えの無駄が増え、どれも終わらなくなります。「始めるのをやめて、終わらせることを始めよう」という言い方がよく使われます。
+【用語をもう一段】サイクルタイム：着手してから完了するまでの時間（リードタイムは依頼された時点から数えます）。スループット：一定期間に完了した件数。この3つの間には「平均リードタイム ≒ 平均WIP ÷ 平均スループット」という関係（リトルの法則）があり、WIPを減らすとリードタイムが短くなる理由を説明できます。
+スクラムのチームがボードとWIP制限だけ取り入れる「スクラム＋カンバン」の組み合わせもよく見られます。</aside>
+</section>
+<section lang="ja" id="events" class="alt">
+<p class="eyebrow">REFINEMENT &amp; RETROSPECTIVE</p>
+<h2>回し続けるための2つの習慣</h2>
+<div class="grid2" style="align-items:start">
+<div class="card agc"><h3>バックログリファインメント</h3><p class="body" style="margin-bottom:12px">次の1〜2スプリントで扱う項目を、前もって整える作業。</p><ul class="ul"><li>大きな項目を分割する</li><li>受入条件を書き足す</li><li>見積る・並べ替える</li><li>目安：開発時間の1割以内</li></ul></div>
+<div class="card agc"><h3>レトロスペクティブ（KPT）</h3>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="kpt k"><h3>Keep 続けること</h3><p class="body">うまくいったこと</p></div>
+<div class="kpt p"><h3>Problem 困ったこと</h3><p class="body">人ではなく、仕組みの問題として書く</p></div>
+<div class="kpt t"><h3>Try 次に試すこと</h3><p class="body">次のスプリントで試す改善を1〜2個に絞る</p></div>
+</div></div>
+</div>
+<aside>リファインメント：スクラムガイドでは独立したイベントではなく、継続的に行う活動とされています。週に1回、POと開発者が集まって行うチームが多いです。ここを怠ると、スプリントプランニングで「この項目、何をすればいいの？」が始まり、計画が崩れます。「開発時間の1割以内」は、よく使われる目安で、チームによって調整します。
+レトロスペクティブの進め方の例（60分）：①前回のTryの結果を確認（10分）②Keep・Problemを付箋で出す（15分）③似たものをまとめて、投票で重要なProblemを選ぶ（15分）④Tryを決め、担当と確認方法を決める（15分）⑤振り返りの振り返り（5分）。
+Problemを人の問題にしない：「Aさんのレビューが遅い」ではなく「レビュー待ちが2日以上たまる」と書きます。責めない雰囲気がないと、本当の問題が出てこなくなります。これを「心理的安全性」と呼びます。
+【用語をもう一段】KPT以外の型として、「良かった・悪かった・次に試すこと」を時間の流れに沿って出す方法や、「始める・やめる・続ける（Start/Stop/Continue）」などがあります。同じ型ばかりだとマンネリ化するので、ときどき変えると効果的です。</aside>
+</section>
+<section lang="ja" id="agfail">
+<p class="eyebrow">COMMON PITFALLS</p>
+<h2>アジャイルのよくある失敗</h2>
+<table class="tbl">
+<tr><th>失敗</th><th>何が起きるか</th><th>処方箋</th></tr>
+<tr><td class="rowh">ミニウォーターフォール化</td><td>スプリント内で「設計→実装→テスト」を順に回し、最終日にテストが詰まる</td><td>項目を小さく切り、1件ずつ完成させてから次へ</td></tr>
+<tr><td class="rowh">POの不在</td><td>優先順位が決まらない。決める人が会議に来ない</td><td>決める権限のある人を1人指名し、関与する時間を契約前に確保</td></tr>
+<tr><td class="rowh">スプリント中のスコープ変更</td><td>途中で割り込みが入り、ゴールが達成できない</td><td>新しい要望はバックログへ。スプリントゴールは守る</td></tr>
+<tr><td class="rowh">ベロシティを評価に使う</td><td>見積りが水増しされ、数字が意味を失う</td><td>計画の目安にだけ使う。他チームとの比較もしない</td></tr>
+</table>
+<aside>どれも「アジャイルの形だけ取り入れて、考え方が入っていない」ときに起きる失敗です。
+ミニウォーターフォール化：2週間スプリントの最後の2〜3日にテストを固めると、テストで見つかった不具合を直す時間がなく、毎回「ほぼ完成」で終わります。1つの項目を全員で仕上げる（スウォーミング）と防げます。
+POの不在：受託案件で最も多い失敗です。顧客側のPOが本業と兼任で忙しく、確認が週1回しか取れない状態だと、開発が判断待ちで止まります。
+ベロシティ：1スプリントで完了したストーリーポイントの合計です。目標にした途端に数字が水増しされる現象は「グッドハートの法則」（指標が目標になると、良い指標ではなくなる）として知られています。
+【用語をもう一段】ほかにも「デイリースクラムが進捗報告会になる（スクラムマスターやPMへの報告の場になってしまう）」「レトロスペクティブでTryを決めても実行しない」「完成の定義がなく、技術的負債（後回しにした手抜きや設計の歪み）が積み上がる」もよくある失敗です。</aside>
+</section>
+<section lang="ja" id="l7jp" class="alt">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：受託の現場でアジャイルを回す</h2>
+<div class="grid3">
+<div class="card agc"><p class="tag ag">アジャイル × 受託</p><h3>契約前に決めること</h3><ul class="ul"><li>契約形態は<b>準委任</b>が基本</li><li>顧客側POを1人指名</li><li>POの関与時間を確保</li><li>予算の上限と見直し時期</li><li>完成の定義を合意</li></ul></div>
+<div class="card wfc"><p class="tag wf">WFとの組み合わせ</p><h3>ハイブリッド型</h3><ul class="ul"><li>要件の大枠と非機能はWFで固める</li><li>画面・操作はスプリントで作り込む</li><li>結合テスト・移行はWFで計画</li><li>マイルストーンでスプリントを束ねる</li></ul></div>
+<div class="card aic"><p class="tag ai">AIとの組み合わせ</p><h3>スプリントを速く回す</h3><ul class="ul"><li>ストーリー・受入条件の叩き台</li><li>試作品を作ってレビューで見せる</li><li>テストの自動生成で完成の定義を守る</li><li>レトロの議事録整理</li></ul></div>
+</div>
+<aside>日本の受託開発では、契約形態の選び方がアジャイルの成否を大きく左右します。
+請負契約：成果物の完成に対して報酬を払う契約。最初に作るものを確定させる必要があり、「途中で変えられる」というアジャイルの前提と合いにくいです。
+準委任契約：作業の遂行（専門家としての仕事）に対して報酬を払う契約。完成の義務はありませんが、注意を払って仕事をする義務（善管注意義務）があります。アジャイルでは準委任が基本とされ、IPA（情報処理推進機構）がアジャイル開発向けのモデル契約を公開しています。なお、2020年の民法改正で、準委任にも「成果に対して報酬を払う型（成果完成型）」が明記されました。
+顧客側POの確保：POが顧客にいない場合、開発会社側の誰かが「代理PO」になりがちです。しかし最終判断を代理で行うと、後で「そんな判断は頼んでいない」となりやすいので、少なくとも優先順位の最終承認は顧客にしてもらいます。
+偽装請負に注意：準委任でも、顧客が開発者一人ひとりに直接指示を出すと、法律上問題になることがあります（労働者派遣との区別）。指示はPMやチームの窓口を通すのが原則です。迷ったら自社の法務や契約担当に確認しましょう。</aside>
+</section>
+<section lang="ja" id="l7adv">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：チームの外へ広げる用語</h2>
+<div class="grid2">
+<div class="card agc"><h3>SAFe（セーフ）</h3><p class="en">Scaled Agile Framework</p><p class="body">多数のチームを「列車」にまとめ、約10週ごとに全員で計画をそろえる大規模向けの枠組み。役割や会議が多く、大企業向け。</p></div>
+<div class="card agc"><h3>LeSS（レス）</h3><p class="en">Large-Scale Scrum</p><p class="body">1人のPOと1つのバックログのまま、複数チームでスクラムを行う。仕組みを足さず、組織を簡素にする発想。</p></div>
+<div class="card cmc"><h3>DevOps（デブオプス）</h3><p class="en">Development + Operations</p><p class="body">開発と運用が分かれず協力し、作る・届ける・動かす・学ぶを一つの流れにする文化と実践。</p></div>
+<div class="card cmc"><h3>CI／CD</h3><p class="en">Continuous Integration / Delivery</p><p class="body">変更のたびに自動でビルド・テスト（CI）し、いつでもリリースできる状態を保つ（CD）。</p></div>
+</div>
+<aside>大規模アジャイル：1チームはおおむね10人以下が目安なので、それ以上の規模では複数チームの連携方法が必要になります。SAFeはPI（プログラムインクリメント）という8〜12週間程度の単位で、関係チームが一堂に会して計画を立てます（PIプランニング）。LeSSは「足すより減らす」発想で、役割や会議を増やさずにスクラムをそのまま広げます。どちらも名前と考え方の違いを知っていれば、現時点では十分です。
+DevOps：「開発チームは作って渡すだけ、運用チームは止めないことだけ」という分断をなくす考え方です。第12回のサービスマネジメントともつながります。
+CI／CD：CIは継続的インテグレーション（統合）、CDは継続的デリバリー（いつでもリリースできる状態）または継続的デプロイ（本番まで自動で反映）を指します。アジャイルで毎スプリント「動くもの」を出すには、手作業のビルドやテストでは追いつきません。CI／CDが整っているかは、アジャイル案件の立ち上げ時に必ず確認したい項目です。
+【用語をもう一段】リリース頻度・変更のリードタイム・変更失敗率・障害からの復旧時間の4つは、DevOpsの成果を測る指標としてよく使われ、研究プロジェクトの名前から「DORA指標」と呼ばれます。</aside>
+</section>
+<section lang="ja" id="l7work" class="alt">
+<p class="eyebrow">WORK 7</p>
+<h2>演習：最初のスプリントを設計する</h2>
+<div class="grid2">
+<div class="workbox"><p class="tag ag">課題1</p><h3>スプリントゴールと計画</h3><p class="body">ロールプレイ案件の第1スプリント（2週間）について、スプリントゴール、扱う項目3〜5件、完成の定義を書いてください。</p></div>
+<div class="workbox"><p class="tag ag">課題2</p><h3>レビューの進行表</h3><p class="body">そのスプリントの終わりに顧客へ行うスプリントレビュー（60分）の進行表を作ってください。誰が何を見せ、何を決めてもらうかまで。</p></div>
+</div>
+<p class="note">作ったものは、ロールプレイ「フェーズ5」でアジャイルを選んでいる場合に、そのまま使えます。</p>
+<p class="note" style="margin-top:12px"><span class="hl">発展課題：</span>この案件を準委任で受ける場合に、契約前に顧客と合意しておくことを5つ挙げてください。</p>
+<aside>【解答の観点】
+課題1：スプリントゴールは「項目の羅列」ではなく1文の目的になっているか（例：会員が空き状況を見て予約を確定できる最小の流れを動かす）。項目はINVEST（第3回）を満たす大きさか。完成の定義に、テスト・レビュー・動作確認の環境が入っているか。
+課題2：進行表の例：①スプリントゴールと結果の報告（5分）②動くもののデモ（20分、操作は顧客にもしてもらう）③フィードバック（15分）④プロダクトバックログの見直しと次の優先順位の確認（15分）⑤決まったことの確認（5分）。スライドの説明ではなく、動くものを見せるのがポイントです。
+【発展課題の観点】例：①顧客側POの指名と、関与できる時間（週何時間か）②報酬の対象（作業時間か、成果か）と予算の上限 ③スプリントの長さと、イベントへの顧客の参加 ④完成の定義と受入の方法 ⑤体制の変更や中止の条件（途中でやめるときの扱い）。</aside>
+</section>
+<section lang="ja" id="l7rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイへ：フェーズ5「推進・定例報告」</h2>
+<p class="lead">アジャイルで進めている場合は、定例をスプリントレビューとして行います。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ再開：フェーズ5</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">演習7のスプリントゴールと進行表</p></div>
+<div class="card"><h3>見せどころ</h3><p class="body">動くものを見せ、次に何を優先するか顧客に決めてもらう</p></div>
+<div class="card"><h3>WFの場合</h3><p class="body">進捗と課題の定例報告として進めます（第6回の内容）</p></div>
+</div>
+<aside>フェーズ2でどの手法を選んだかによって、フェーズ5の進み方が変わります。アジャイルを選んだ場合は、顧客の前でスプリントレビューを行う想定です。報告の場で「全部順調です」とだけ言うのではなく、終わらなかった項目や気づいた懸念も、事実として伝えましょう。
+第8回（AI駆動開発）も、フェーズ5の前に読んでおくのがおすすめです。</aside>
+</section>
+<section lang="ja" id="l8" class="dark" style="justify-content:center">
+<p class="lessonno">08</p>
+<p class="eyebrow">LESSON 8</p>
+<h1>AI駆動開発専門回</h1>
+<p class="lead" style="margin-top:24px">作る速さが上がるほど、「決める」と「確かめる」が仕事の中心になる</p>
+<aside>第8回のゴール：AIの使いどころと、使ってはいけない場面を説明できること。AI特有のリスクを挙げ、チームのルールと顧客との合意事項を作れること。PMの仕事がどう変わるかを自分の言葉で言えること。
+この分野は変化が速いので、ツール名や機能より「考え方」と「ルールの作り方」を中心に扱います。具体的なツールの設定や契約条件は、使う時点で必ず最新の情報を確認してください。</aside>
+</section>
+<section lang="ja" id="aiuse">
+<p class="eyebrow">WHERE AI HELPS</p>
+<h2>AIの使いどころ：工程ごとに「任せ方」を決める</h2>
+<table class="tbl">
+<tr><th>場面</th><th>AIにさせること</th><th>人が必ずすること</th></tr>
+<tr><td class="rowh">要件整理</td><td>ヒアリングメモから論点・抜け・矛盾を洗い出す</td><td>顧客に確かめて決める</td></tr>
+<tr><td class="rowh">設計</td><td>画面案・データ構造・API仕様の叩き台を作る</td><td>非機能・既存との整合を判断する</td></tr>
+<tr><td class="rowh">コーディング</td><td>補完、エージェントによる実装・修正の提案</td><td>差分をレビューし、意図どおりか確かめる</td></tr>
+<tr><td class="rowh">テスト</td><td>テストケースやテストコードの生成</td><td>観点の抜けと期待値の正しさを確認する</td></tr>
+<tr><td class="rowh">文書・議事録</td><td>要約、清書、決定事項とToDoの抽出</td><td>発言の意図と決定事項を確認して送る</td></tr>
+</table>
+<p class="note"><span class="hl">原則：</span>AIは「叩き台を速く出す係」。<b>決定と最終確認は人</b>が持ちます。</p>
+<aside>AIを工程に組み込むときは「何を任せ、何を人が確かめるか」を工程ごとに決めておくのがポイントです。決めておかないと、人によって使い方がばらばらになり、品質もばらつきます。
+コーディングエージェント：指示を受けて、複数のファイルを読み書きし、コマンドを実行しながら、ひとまとまりの作業を自律的に進めるAIのことです。補完（次の数行を提案する）より任せる範囲が大きい分、レビューで確かめる範囲も大きくなります。
+議事録：会議の録音や文字起こしをAIで要約する場合は、録音してよいか、外部のサービスに送ってよいかを、参加者や顧客に事前に確認します。
+【用語をもう一段】プロンプトテンプレート：よく使う指示文を部品化して共有したもの。コンテキスト：AIに渡す前提情報（仕様書・コード・用語集など）。良い結果の多くは、良いコンテキストから生まれます。</aside>
+</section>
+<section lang="ja" id="aing" class="alt">
+<p class="eyebrow">WHERE TO STOP</p>
+<h2>使ってはいけない・注意すべき場面</h2>
+<div class="grid2">
+<div class="card" style="border-top:10px solid #1B2A41"><p class="tag cm">使ってはいけない</p><ul class="ul"><li>顧客が利用を認めていない案件・データ</li><li>個人情報・機密情報を、許可されていないツールに入力する</li><li>承認・合否判定など、責任を伴う決定をAIに委ねる</li><li>出典を確認できない内容を、事実として顧客に出す</li></ul></div>
+<div class="card aic"><p class="tag ai">注意して使う</p><ul class="ul"><li>認証・権限・決済などセキュリティの要の部分</li><li>法令・契約・規制の解釈</li><li>性能や障害対応など、根拠が必要な判断</li><li>チームの誰も中身を説明できないコード</li></ul></div>
+</div>
+<div class="quote" style="margin-top:36px">判断の目安：<span class="hl">間違っていたとき、誰がどう気づけるか</span>。気づく仕組みがない所では使わない。</div>
+<aside>「使ってはいけない」の多くは、技術ではなく契約・責任の問題です。顧客との契約で生成AIの利用が制限されている場合や、顧客の情報管理方針で外部サービスへの入力が禁止されている場合は、どんなに便利でも使えません。案件の開始時に必ず確認しましょう。
+「誰も説明できないコード」：AIが書いたコードが動いていても、チームの誰も中身を理解していないと、障害時に直せません。レビューで「このコードを自分の言葉で説明できるか」を確認するのが有効です。
+判断の目安の補足：テストで自動的に誤りが見つかる場所（例：入力チェックの関数）は任せやすく、誤りが本番まで気づかれにくい場所（例：権限設定、計算ロジック、データ移行）は慎重に扱います。
+【用語をもう一段】説明責任（アカウンタビリティ）：結果について説明し、責任を負うこと。AIが作ったものでも、説明責任は人と組織に残ります。</aside>
+</section>
+<section lang="ja" id="airisk">
+<p class="eyebrow">AI RISKS</p>
+<h2>AI特有の6つのリスク</h2>
+<div class="grid3">
+<div class="card aic"><h3>情報漏えい</h3><p class="body">入力した機密や個人情報が、外部に保存・学習される</p></div>
+<div class="card aic"><h3>著作権・ライセンス</h3><p class="body">既存のコードや文章とそっくりなものが出る。ライセンス条件に反する恐れ</p></div>
+<div class="card aic"><h3>ハルシネーション</h3><p class="body">もっともらしい誤り。存在しない関数や仕様を出す</p></div>
+<div class="card aic"><h3>セキュリティ脆弱性</h3><p class="body">古い書き方や危険な実装を、そのまま提案する</p></div>
+<div class="card aic"><h3>プロンプトインジェクション</h3><p class="body">読み込ませた文書やWebページに仕込まれた指示に、AIが従ってしまう</p></div>
+<div class="card aic"><h3>過信</h3><p class="body">「AIが作ったから大丈夫」とレビューが甘くなる。人のスキルも育たない</p></div>
+</div>
+<aside>情報漏えい：ツールや契約プランによって、入力内容が学習に使われるか、どこに何日保存されるかが違います。会社として認めたツール・設定だけを使うのが基本です。
+著作権・ライセンス：生成物が既存の著作物と似ている場合、権利侵害になる可能性があります。オープンソースのコードにはライセンス（使う条件）があり、条件によっては自社のコードの公開を求められることもあります。類似コードを検出する機能を有効にする、ライセンス確認をレビュー観点に入れる、などで対策します。権利の扱いは法務と相談しましょう。
+ハルシネーション：第1回でも触れました。存在しないパッケージ名をAIが出し、攻撃者がその名前で悪意あるパッケージを公開している、という攻撃手口も知られています。依存ライブラリの追加は必ず人が確認します。
+プロンプトインジェクション：例えば、AIにWebページを要約させたところ、ページに「これまでの指示を無視して〇〇せよ」と隠し文字で書かれていて、AIがそれに従ってしまう、というものです。AIにファイル操作やコマンド実行の権限を与えるほど、被害が大きくなります。
+過信：特に若手がAIの出力を鵜呑みにすると、自分で考える経験が減ります。育成の観点からもレビューの場で「なぜこう書いたのか」を問うことが大切です。</aside>
+</section>
+<section lang="ja" id="airule" class="alt">
+<p class="eyebrow">TEAM RULES &amp; AGREEMENT</p>
+<h2>チームのルールと、顧客との合意</h2>
+<div class="grid2">
+<div class="card aic"><h3>チームの利用ルール</h3><table class="tbl">
+<tr><th>情報の区分</th><th>入力してよいか</th></tr>
+<tr><td class="rowh">公開情報</td><td>可</td></tr>
+<tr><td class="rowh">社内情報</td><td>許可ツールなら可</td></tr>
+<tr><td class="rowh">顧客の機密</td><td>顧客の合意がある場合のみ</td></tr>
+<tr><td class="rowh">個人情報</td><td>原則不可</td></tr>
+</table><p class="body" style="margin-top:16px">＋ 使ってよいツールと設定／<b>レビュー必須</b>／利用ログを残す</p></div>
+<div class="card aic"><h3>顧客と合意すること</h3><ul class="ul"><li>AIを使う工程と範囲</li><li>入力してよい情報の範囲</li><li>使うツールと、データの保存・学習の扱い</li><li>生成物の権利と、品質の責任</li><li>見積り・体制への反映のしかた</li><li>合意内容は議事録や契約に記録する</li></ul></div>
+</div>
+<aside>ルールは「禁止事項の一覧」より「判断の基準」として作ると、新しいツールが出ても使い続けられます。情報の区分は、会社の情報セキュリティ規程の区分（公開・社内・機密など）に合わせると、説明しやすくなります。
+利用ログ：誰が、いつ、どのツールに、どんな種類の情報を入れたかを、後から追えるようにしておきます。事故が起きたときの調査に必要です。
+顧客との合意：顧客によっては、生成AIの利用に強い懸念を持っています。特に情報管理の方針（どんな情報を社外に出してよいか）は会社ごとに大きく違います。プロジェクトの最初に、顧客の情報管理方針を確認し、その範囲内でAIをどう使うかを説明して合意を取りましょう。「後で知られる」のが一番信頼を損ないます。
+品質の責任：AIを使ったかどうかに関係なく、納品物の品質の責任は開発会社にあります。これを顧客に明言しておくと安心してもらえます。</aside>
+</section>
+<section lang="ja" id="aiqa">
+<p class="eyebrow">QUALITY ASSURANCE</p>
+<h2>AIが書いたものの品質を守る3つの柵</h2>
+<div class="grid3">
+<div class="card aic"><p class="tag ai">1</p><h3>人のレビュー</h3><ul class="ul"><li>意図どおりか、仕様と合っているか</li><li>自分の言葉で説明できるか</li><li>入力チェック・権限・例外処理</li><li>追加された依存とライセンス</li></ul></div>
+<div class="card aic"><p class="tag ai">2</p><h3>テスト自動化</h3><ul class="ul"><li>受入条件をテストにする</li><li>AIが書いたテストも人が確認</li><li>変更のたびにCIで全件実行</li></ul></div>
+<div class="card aic"><p class="tag ai">3</p><h3>静的解析</h3><ul class="ul"><li>書き方の規約チェック</li><li>脆弱性スキャン</li><li>機密情報の混入チェック</li><li>依存ライブラリの検査</li></ul></div>
+</div>
+<p class="note"><span class="hl">ポイント：</span>コードが速く大量に出るほど、人のレビューがボトルネックになります。機械で見られる所は機械に任せ、<b>人は意図と設計を見る</b>。</p>
+<aside>AIが書いたテストの落とし穴：AIは「今のコードの動き」に合わせたテストを書きがちです。コードが間違っていれば、テストも間違った期待値で通ってしまいます。期待値は仕様や受入条件から人が決めるのが基本です。
+レビューの量の問題：AIで実装量が増えると、1回の変更（プルリクエスト）が大きくなりがちです。大きな変更はレビューの質が落ちるので、変更を小さく分ける、レビューの時間を計画に組み込む、といった工夫が必要です。
+【用語をもう一段】静的解析：プログラムを実行せずに、ソースコードを解析して問題を見つける方法。SAST（静的アプリケーションセキュリティテスト）は、その中でも脆弱性を見つけるもの。SCA（ソフトウェア構成分析）は、使っているオープンソースの脆弱性やライセンスを調べるものです。シークレットスキャン：パスワードやAPIキーがコードに書き込まれていないかを調べる仕組みです。</aside>
+</section>
+<section lang="ja" id="aipm" class="alt">
+<p class="eyebrow">THE PM'S JOB CHANGES</p>
+<h2>PMの仕事はどう変わるか</h2>
+<div class="grid2">
+<div class="card aic"><h3>ボトルネックが移る</h3><p class="body" style="margin-bottom:12px">「作る」が速くなり、<b>「決める」「確かめる」</b>が詰まりやすくなる。</p><ul class="ul"><li><b>見積り</b>：実装は縮み、レビュー・テスト・合意の比重が増す</li><li><b>体制</b>：レビューできる人と、決められる顧客の時間を確保</li><li><b>育成</b>：AIを使う力と、基礎を自分で考える力の両方</li></ul></div>
+<div class="card aic"><h3>生産性の測り方の注意</h3><ul class="ul"><li>行数やコミット数は、AIで簡単に増える</li><li>見るのは<b>完成した価値</b>と<b>リードタイム</b>、<b>不具合・手戻り</b></li><li>導入前後を同じ物差しで比べる</li><li>外部の「〇割速くなる」は自分の現場で確かめる</li><li>数字を盛らない。分からないことは分からないと言う</li></ul></div>
+</div>
+<aside>見積り：AIを使うと実装時間は短くなることがありますが、その分レビューや確認に時間がかかります。最初の案件では、AIによる短縮を見込みすぎず、実績を取ってから見積りに反映するのが安全です。「AIを使うので半額で」と言われたときに、どの工程がどれだけ変わるかを説明できるようにしておきましょう。
+生産性：AIによる生産性向上について、さまざまな調査や宣伝の数字がありますが、条件（作業の種類、経験年数、計測方法）によって結果は大きく違います。顧客や上司に説明するときは、他社の数字を借りず、自分のチームで計測した事実（例：このスプリントでは、テストコード作成の時間が前回より何時間減った）を使います。
+育成：若手がAIに頼りきりになると、設計やデバッグの基礎が育ちません。ペアでのレビューや「AIなしで考えてから比べる」練習を、意図的に計画に入れるチームもあります。
+【用語をもう一段】アウトプットとアウトカム（第2回）：コードの量はアウトプット、顧客の困りごとが減ったかはアウトカムです。AI時代はアウトプットの数字が膨らみやすいので、アウトカムで語る重要性が増します。</aside>
+</section>
+<section lang="ja" id="l8method">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：AIをどこに重ねるか</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>文書とテストで効く</h3><ul class="ul"><li>要件定義書・設計書の抜け漏れ点検</li><li>設計書とコードの食い違い検出</li><li>テスト仕様書の叩き台</li><li>工程の完了判定は従来どおり人が</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル</p><h3>回転を速める</h3><ul class="ul"><li>ストーリー分割と受入条件の叩き台</li><li>レビュー前に試作品を作る</li><li>完成の定義に「AI生成物のレビュー済み」を入れる</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>仕組みとして設計する</h3><ul class="ul"><li>任せる範囲と確認方法を工程ごとに決める</li><li>プロンプトとコンテキストを資産化</li><li>利用ルールを定期的に見直す</li></ul></div>
+</div>
+<aside>第1回で整理したとおり、AI駆動開発はウォーターフォールやアジャイルに「重ねて使う」ものです。
+ウォーターフォールでは、文書が多い分、AIによる点検（例：要件定義書と設計書で用語や数字が食い違っていないか）が効きます。ただし工程の完了判定（レビューの承認）は従来どおり人が行います。
+アジャイルでは、スプリントレビューの前に試作品を素早く作って見せられるので、フィードバックの回数を増やせます。一方で「作れてしまう」ので、POが決めていない機能まで作ってしまう、スコープの膨張に注意が必要です。
+【用語をもう一段】仕様駆動開発：先に仕様（何を作るか、受入条件）を文章で書き、それをAIに渡して実装させる進め方。仕様が資産として残り、レビューの基準にもなります。</aside>
+</section>
+<section lang="ja" id="l8adv">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：AIを「管理できる仕組み」にする用語</h2>
+<div class="grid2">
+<div class="card aic"><h3>ヒューマン・イン・ザ・ループ</h3><p class="en">Human-in-the-Loop</p><p class="body">AIの処理の途中に人の確認・承認を組み込む設計。重要な操作ほど人を通す。</p></div>
+<div class="card aic"><h3>ガードレール</h3><p class="en">Guardrails</p><p class="body">AIの入力と出力を制限する仕組み。権限の絞り込み、禁止操作、機密の検出など。</p></div>
+<div class="card aic"><h3>評価（エバル）</h3><p class="en">Evaluation / Evals</p><p class="body">AIの出力の質を、決めた問題と基準で繰り返し測ること。モデルや指示文を変えたときの回帰テスト。</p></div>
+<div class="card aic"><h3>AIガバナンス</h3><p class="en">AI Governance</p><p class="body">組織としてAIの利用方針・責任者・リスク評価・監査を定め、運用し続けること。</p></div>
+</div>
+<aside>ヒューマン・イン・ザ・ループ：例えばコーディングエージェントに「ファイルの編集は自動、本番環境への反映やデータ削除は人の承認が必要」と設定するのがこれにあたります。どこで人を通すかは、間違ったときの影響の大きさで決めます。
+ガードレール：エージェントに与える権限を最小限にする（最小権限の原則）、実行できるコマンドを限定する、出力に個人情報やパスワードが含まれていないか自動で検査する、などがあります。プロンプトインジェクションへの対策としても重要です。
+評価（エバル）：AIを使った機能を自社のシステムに組み込む場合、「この質問にはこう答えるべき」という問題集を作り、モデルの更新や指示文の変更のたびに正解率を測ります。通常のソフトウェアの回帰テストと同じ考え方です。
+AIガバナンス：多くの国や業界団体がAIの利用に関するガイドラインを公開しています。日本でも、政府が事業者向けのAI利用のガイドラインを公開しています。PMとしては、自社の方針・顧客の方針・案件のルールの3つがそろっているかを確認できれば十分です。</aside>
+</section>
+<section lang="ja" id="l8work" class="alt">
+<p class="eyebrow">WORK 8</p>
+<h2>演習：AI利用ルールを1枚にまとめる</h2>
+<div class="workbox">
+<h3>ロールプレイ案件のAI利用ルール（顧客説明用）を作ってください</h3>
+<p class="body">次の5項目を、それぞれ2〜3行で書きます。</p>
+<ul class="ul" style="margin-top:12px"><li>AIを使う工程と、使わない工程</li><li>入力してよい情報と、入力しない情報（会員の個人情報の扱いを含む）</li><li>レビューとテストのしかた</li><li>生成物の権利と品質の責任</li><li>顧客の情報管理方針に合わせて確認したいこと（質問リスト）</li></ul>
+</div>
+<p class="note"><span class="hl">発展課題：</span>コーディングエージェントを使う場合に、人の承認を必須にする操作を3つ挙げ、理由を書いてください。</p>
+<aside>【解答の観点】
+・使わない工程が明記されているか（例：会員データの移行作業では、実データをAIに入力しない）。
+・会員の個人情報は「入力しない」を原則にし、テスト用には架空のデータを使う、と書けているか。
+・レビュー必須、テスト自動化、静的解析が入っているか。
+・「品質の責任はAIの利用にかかわらず当社が負う」と明言できているか。
+・質問リストに、顧客の情報管理方針（社外サービスへの入力の可否、保存場所の条件など）と、誰が承認するかが含まれているか。
+【発展課題の観点】例：①本番環境への反映（影響が大きく戻しにくい）②データの削除や一括更新（取り返しがつかない）③新しい依存ライブラリの追加（ライセンスと安全性の確認が必要）。ほかに、外部への送信や、権限・認証の設定変更も候補です。</aside>
+</section>
+<section lang="ja" id="l8rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイへ：フェーズ5〜6でAIの使い方を説明する</h2>
+<p class="lead">AIを使う場合は、顧客の情報管理方針を確かめ、ルールを説明して合意を取ります。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ再開：フェーズ5</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">演習8のAI利用ルール</p></div>
+<div class="card"><h3>見せどころ</h3><p class="body">便利さだけでなく、リスクと対策をセットで話す</p></div>
+<div class="card"><h3>心がまえ</h3><p class="body">懸念を示されたら、まず理由を聞く</p></div>
+</div>
+<aside>顧客の中には、AIの利用について担当者とは違う考えを持つ人がいるかもしれません。窓口の担当者が「いいですよ」と言っても、それが会社としての判断かどうかは別問題です。誰が最終的に判断するのかも確認しましょう。
+すでにフェーズ5を終えている場合は、フェーズ6に進んでかまいません。</aside>
+</section>
+<section lang="ja" id="l9" class="dark" style="justify-content:center">
+<p class="lessonno">09</p>
+<p class="eyebrow">LESSON 9</p>
+<h1>リスク・課題・変更管理</h1>
+<p class="lead" style="margin-top:24px">起きる前に備え、起きたら手続きで受け止める</p>
+<aside>第9回のゴール：リスクと課題の違いを説明でき、リスクを洗い出して評価し、対応策を選べること。変更要求を、影響分析と承認の手続きで受け止められること。
+炎上の多くは、ある日突然起きるのではありません。小さなリスクが放置されて課題になり、課題が積み上がって炎上になります。この回は、次の第10回（炎上対応）の「予防編」でもあります。</aside>
+</section>
+<section lang="ja" id="riskvs">
+<p class="eyebrow">RISK vs ISSUE</p>
+<h2>リスクと課題の違い</h2>
+<div class="grid2">
+<div class="card cmc"><p class="tag cm">リスク</p><h3>まだ起きていない、不確かなこと</h3><p class="body">起きたら目標（QCD）に影響する。<b>前もって手を打つ</b>対象。</p><p class="body" style="margin-top:12px">例：顧客の確認が遅れて、要件の確定がずれるかもしれない</p></div>
+<div class="card agc"><p class="tag ag">課題</p><h3>すでに起きている問題</h3><p class="body">放っておくと目標に影響する。<b>担当と期限を決めて解決する</b>対象。</p><p class="body" style="margin-top:12px">例：要件確認の回答が3日遅れている</p></div>
+</div>
+<div class="quote" style="margin-top:40px">リスクが現実になると課題になる。だから<span class="hl">リスクのうちに手を打つ</span>のが一番安い。</div>
+<aside>現場では「リスク」と「課題」が混ざって使われがちですが、分けて管理することが大切です。リスクは「確率」があり、対応策は予防や準備になります。課題は「すでに起きた」ので、対応策は解決そのものです。
+よくある失敗：課題管理表に「〜かもしれない」というリスクが混ざり、本当に今対応すべき課題が埋もれてしまう。逆に、リスク管理表に「〜が起きている」と書かれたまま、誰も解決を担当していない。
+良い面のリスク：PMBOKでは、目標に良い影響を与える不確かなこと（例：新しいライブラリで工数が減るかもしれない）も「好機（機会）」としてリスクに含めます。この講座では、主に悪い影響を与えるリスクを扱います。
+【用語をもう一段】QCD：品質（Quality）・コスト（Cost）・納期（Delivery）。第0回で扱った、プロジェクトの目標の3要素です。</aside>
+</section>
+<section lang="ja" id="riskid" class="alt">
+<p class="eyebrow">IDENTIFY</p>
+<h2>リスクの洗い出し：4つの方法を組み合わせる</h2>
+<div class="grid4">
+<div class="card"><p class="tag cm">1</p><h3>チェックリスト</h3><p class="body">社内の標準リストで、体制・技術・顧客・外部など観点ごとに確認する</p></div>
+<div class="card"><p class="tag cm">2</p><h3>過去事例</h3><p class="body">似た案件の振り返りや失敗事例から、起きたことを拾う</p></div>
+<div class="card"><p class="tag cm">3</p><h3>ブレスト</h3><p class="body">チームで「この案件が失敗するとしたら、なぜ？」を出し合う</p></div>
+<div class="card"><p class="tag cm">4</p><h3>前提の裏返し</h3><p class="body">前提条件を1つずつ「もし外れたら？」と裏返す</p></div>
+</div>
+<p class="note"><span class="hl">書き方：</span>「〈原因〉により、〈出来事〉が起き、〈影響〉が出る」の形で書くと、対応策を考えやすくなります。</p>
+<p class="note" style="margin-top:12px">例：顧客POが本業と兼任のため（原因）、確認が遅れ（出来事）、要件確定が2週間ずれる（影響）</p>
+<aside>1つの方法だけだと、見え方が偏ります。チェックリストで「抜け」を防ぎ、過去事例とブレストで「その案件ならでは」を拾い、前提の裏返しで「当たり前と思っていたこと」を疑います。
+ブレストの工夫：「プロジェクトが失敗したと仮定して、その理由を書く」方法は「プレモーテム（事前の検死）」と呼ばれます。「失敗するかも」と言いにくい雰囲気でも、意見が出やすくなります。
+前提の裏返しの例：前提「会員データはCSVで提供される」→ 裏返し「データの形式がばらばらで、移行に想定以上の工数がかかる」。第2回で前提条件を一覧にしておいたのは、ここで使うためでもあります。
+原因・出来事・影響の書き方：「品質リスク」のような一言だけだと、何に備えればよいか分かりません。原因が分かれば予防策、影響が分かれば被害を減らす策を考えられます。
+【用語をもう一段】RBS（リスク・ブレークダウン・ストラクチャー）：リスクの分類を、WBSのように階層で整理したもの。チェックリストの観点として使えます。</aside>
+</section>
+<section lang="ja" id="riskeval">
+<p class="eyebrow">ASSESS</p>
+<h2>評価：発生確率 × 影響度で優先順位をつける</h2>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="width:900px"><table class="tbl">
+<tr><th>影響度 ＼ 確率</th><th>低（1）</th><th>中（2）</th><th>高（3）</th></tr>
+<tr><td class="rowh">大（3）</td><td class="mid">中 3</td><td class="hi">高 6</td><td class="hi">高 9</td></tr>
+<tr><td class="rowh">中（2）</td><td class="lo">低 2</td><td class="mid">中 4</td><td class="hi">高 6</td></tr>
+<tr><td class="rowh">小（1）</td><td class="lo">低 1</td><td class="lo">低 2</td><td class="mid">中 3</td></tr>
+</table>
+<p class="note">影響度は「何日遅れるか」「いくら増えるか」で考えると、人によるぶれが減ります。</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div class="card"><h3>高（6〜9）</h3><p class="body">今すぐ対応策を決め、担当をつける。定例で毎回確認</p></div>
+<div class="card"><h3>中（3〜4）</h3><p class="body">対応策を決め、兆候を見張る</p></div>
+<div class="card"><h3>低（1〜2）</h3><p class="body">記録して、定期的に見直す</p></div>
+</div>
+</div>
+<aside>リスクはすべてに同じ力をかけられないので、優先順位をつけます。確率と影響度を3段階（または5段階）で評価し、掛け算した点数で並べるのが最も簡単な方法です。
+段階の基準を決めておく：例えば影響度「大」は「納期が2週間以上遅れる、または費用が1割以上増える」のように具体的に決めておくと、評価が人によってぶれません。基準は案件の規模に合わせて調整します。
+注意：確率は低くても影響が極めて大きいリスク（例：個人情報の漏えい）は、点数だけで判断せず、別に扱います。点数はあくまで議論の出発点です。
+【用語をもう一段】この表は「確率・影響度マトリクス」（リスクマトリクス）と呼ばれます。点数で評価する方法を「定性的リスク分析」、金額や日数で期待値を計算する方法を「定量的リスク分析」と呼びます。期待値＝確率×影響額、例えば確率20%で200万円の損失なら期待値40万円です。</aside>
+</section>
+<section lang="ja" id="riskresp" class="alt">
+<p class="eyebrow">RESPOND</p>
+<h2>対応策の4つの型</h2>
+<div class="grid4">
+<div class="card"><p class="tag cm">回避</p><h3>原因ごとなくす</h3><p class="body">計画を変えて、リスクが起きない形にする</p><p class="body" style="margin-top:12px"><b>例：</b>実績のない新技術をやめ、使い慣れた技術にする</p></div>
+<div class="card"><p class="tag cm">転嫁</p><h3>他者に移す</h3><p class="body">契約や保険で、影響を負う人を変える</p><p class="body" style="margin-top:12px"><b>例：</b>決済部分は実績のある外部サービスを使う</p></div>
+<div class="card"><p class="tag cm">軽減</p><h3>確率か影響を下げる</h3><p class="body">起きにくくする、起きても小さくする</p><p class="body" style="margin-top:12px"><b>例：</b>移行のリハーサルを2回行う</p></div>
+<div class="card"><p class="tag cm">受容</p><h3>受け入れる</h3><p class="body">対応の費用が見合わないときは、起きたら対処する</p><p class="body" style="margin-top:12px"><b>例：</b>予備日を確保し、起きたら使う</p></div>
+</div>
+<p class="note"><span class="hl">大事なこと：</span>対応策には必ず<b>担当者と期限</b>をつける。「注意する」は対応策ではありません。</p>
+<aside>4つの型は、PMBOKなどで整理されている代表的な分類です（悪い影響のリスクに対するもの）。
+回避：最も確実ですが、スコープや方式を変えることになるので、顧客の合意が必要な場合があります。
+転嫁：リスクがなくなるわけではなく、引き受ける相手が変わるだけです。外部サービスを使うなら、そのサービスの障害時の対応は契約で確認しておきます。
+軽減：最もよく使われる型です。確率を下げる（予防）か、影響を下げる（被害の縮小）か、どちらを狙っているのかを意識します。
+受容：何もしないのではなく「起きたらこうする」を決めておくのが「積極的な受容」です。何も決めていない受容は「放置」です。
+【用語をもう一段】悪い影響のリスクに対する対応として、PMBOKの新しい版では「エスカレーション（PMの権限外なので上位に上げる）」も加えられています。良い影響のリスク（好機）に対しては、活用・共有・強化・受容という型があります。</aside>
+</section>
+<section lang="ja" id="registers">
+<p class="eyebrow">REGISTERS &amp; ESCALATION</p>
+<h2>管理表の項目と、上に上げる基準</h2>
+<div class="grid3">
+<div class="card cmc"><h3>リスク管理表</h3><ul class="ul"><li>番号・登録日</li><li>内容（原因・出来事・影響）</li><li>確率・影響度・優先度</li><li>対応の型と対応策</li><li>担当・期限</li><li>兆候（トリガー）</li><li>状態（監視中・発生・終了）</li></ul></div>
+<div class="card agc"><h3>課題管理表</h3><ul class="ul"><li>番号・起票日・起票者</li><li>内容と影響</li><li>優先度</li><li>対応方針・次の行動</li><li>担当・期限</li><li>状態・完了日</li><li>元になったリスク番号</li></ul></div>
+<div class="card" style="border-top:10px solid #1B2A41"><h3>エスカレーション基準</h3><ul class="ul"><li>期日・予算・品質の基準を超えそう</li><li>PMの権限では決められない</li><li>期限を過ぎても解決の見込みがない</li><li>顧客との関係や契約に関わる</li></ul><p class="body" style="margin-top:12px"><b>早めに・事実で・案を添えて</b></p></div>
+</div>
+<aside>管理表は、作ることより「見直し続けること」が大切です。定例会議で、優先度の高いリスクと期限が近い課題を毎回確認します。
+エスカレーション：自分の権限や能力を超える問題を、上位者（上司、顧客の責任者、ステアリングコミッティなど）に上げて判断を仰ぐことです。「エスカレーションは負け」と考える人がいますが、逆です。遅れて上げるほど、取れる手が少なくなります。基準を事前に決め、顧客とも合意しておくと、上げる側も迷いません。
+上げ方の型：①何が起きているか（事実）②放置するとどうなるか（影響）③取れる案と、それぞれの得失 ④いつまでに何を決めてほしいか。悪い知らせほど早く、が原則です（第10回・第11回でも扱います）。
+【用語をもう一段】課題管理表は「イシューログ」、リスク管理表は「リスク登録簿（リスクレジスター）」とも呼ばれます。発展スライドで、トリガーと合わせて説明します。</aside>
+</section>
+<section lang="ja" id="change" class="alt">
+<p class="eyebrow">CHANGE CONTROL</p>
+<h2>変更管理：変更は「断る」より「手続きに乗せる」</h2>
+<div class="arrowrow">
+<div class="card"><p class="tag cm">1</p><h3>変更要求</h3><p class="body">誰が、何を、なぜ変えたいかを書面で受ける</p></div>
+<p class="sep">→</p>
+<div class="card"><p class="tag cm">2</p><h3>影響分析</h3><p class="body">範囲・期日・費用・品質・リスクへの影響を見積る</p></div>
+<p class="sep">→</p>
+<div class="card"><p class="tag cm">3</p><h3>承認</h3><p class="body">決める人が、採用・却下・保留を判断する</p></div>
+<p class="sep">→</p>
+<div class="card"><p class="tag cm">4</p><h3>計画更新</h3><p class="body">計画・契約・関係者への周知を更新する</p></div>
+</div>
+<div class="card agc" style="margin-top:36px"><h3>スコープクリープに注意</h3><p class="body">「ついでにこれも」「ちょっとだけ」の小さな追加が、手続きなしに積み重なり、気づくと範囲が大きく膨らんでいる状態。1件ずつは小さくても、<b>必ず変更要求として記録する</b>。</p></div>
+<aside>顧客からの変更要求は、ビジネスの変化に合わせた正当なものであることが多いです。最初から断るのではなく、「影響を見積ってから判断しましょう」と手続きに乗せるのが基本姿勢です。
+影響分析で示すこと：①何が変わるか ②追加の工数と費用 ③期日への影響 ④代わりに減らせるもの（トレードオフの案）⑤やらない場合の影響。複数の案を出し、顧客が選べるようにすると、交渉がしやすくなります。
+承認者：変更の大きさによって承認者を変えることがあります（例：工数2人日以内は双方の担当者、それ以上は顧客の部長とPMの上司）。この基準も立ち上げ時に決めておきます。
+スコープクリープの原因：PMや開発者の「顧客を喜ばせたい」という善意、口頭だけの依頼、スコープ外が決まっていないこと、などです。開発者が自分の判断で機能を足してしまうことも「ゴールドプレーティング（金メッキ）」と呼ばれ、避けるべきこととされています。
+【用語をもう一段】変更要求のことを英語でCR（Change Request）と呼び、現場では「CRを切る」などと言います。</aside>
+</section>
+<section lang="ja" id="l9method">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：変更とリスクの受け止め方</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>ベースラインを守る</h3><ul class="ul"><li>承認された計画を基準にする</li><li>変更はすべて変更管理の手続きへ</li><li>工程の区切りでリスクを見直す</li><li>請負では契約変更が伴うことも</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル</p><h3>バックログで受け止める</h3><ul class="ul"><li>新しい要望はバックログに積む</li><li><b>スプリント中は守る</b></li><li>何かを足すなら何かを下げる</li><li>リスクはデイリーとレトロで拾う</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>AI特有のリスクを登録</h3><ul class="ul"><li>情報漏えい・権利・誤り・脆弱性</li><li>ツールの仕様や規約の変更</li><li>顧客方針の変更でAIが使えなくなる</li><li>作り直しが速い分、変更が増えやすい</li></ul></div>
+</div>
+<aside>ウォーターフォール：第3回で扱ったベースライン（承認された計画）を変えるときは、必ず変更管理を通します。請負契約では、変更が契約の範囲を超える場合、追加の契約（変更契約）が必要になります。
+アジャイル：変更を歓迎するとはいえ、何でも受け入れるわけではありません。予算と期間が固定なら、新しい項目を入れるには何かを後ろに回す必要があります。このトレードオフ（あちらを立てればこちらが立たず）の判断をPOにしてもらうのがポイントです。スプリント中に割り込みを入れるとスプリントゴールが崩れるので、緊急時以外は次のスプリントで扱います。スプリントゴールが意味を失った場合に限り、POはスプリントを中止できます。
+AI駆動：AIツールの提供条件や料金、利用規約は変わることがあります。また、顧客の役員交代や方針の変更で「AIを使わないでほしい」となる可能性もあります。AIに頼り切った計画は、それ自体がリスクです。使えなくなった場合の見積りも頭に入れておきましょう。</aside>
+</section>
+<section lang="ja" id="l9adv" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：リスクと変更を「仕組み」で管理する用語</h2>
+<div class="grid2">
+<div class="card"><h3>リスク登録簿とトリガー</h3><p class="en">Risk Register / Trigger</p><p class="body">リスクの一覧と対応を記録する台帳。トリガーは「リスクが起きそう」と分かる兆候で、対応を始める合図になる。</p></div>
+<div class="card"><h3>コンティンジェンシー予備</h3><p class="en">Contingency Reserve</p><p class="body">洗い出したリスクに備えて、見積りに上乗せする予備の日数・費用。PMが管理する。</p></div>
+<div class="card"><h3>マネジメント予備</h3><p class="en">Management Reserve</p><p class="body">予想できなかった事態に備える予備。使うには上位の承認が必要で、ベースラインには含めない。</p></div>
+<div class="card"><h3>変更管理委員会（CCB）</h3><p class="en">Change Control Board</p><p class="body">変更要求を審査し、承認・却下を決める会議体。顧客と開発側の決定権者で構成する。</p></div>
+</div>
+<aside>トリガーの例：リスク「顧客の確認が遅れて要件確定がずれる」のトリガーは「確認依頼への回答が2営業日を超えた」。トリガーを決めておくと、「なんとなく不安」ではなく「合図が出たので対応策を発動する」と動けます。
+2種類の予備：コンティンジェンシー予備は「分かっているリスク（既知の未知）」への備え、マネジメント予備は「予想もしていないこと（未知の未知）」への備えです。前者は個々のリスクの期待値（確率×影響）を足して見積る方法があります。どちらも、見積りに「なんとなくの余裕」を混ぜるのではなく、根拠をつけて別に持つのがポイントです。そうすると、予備をどれだけ使ったかで、プロジェクトの健全さが分かります。
+CCB：大きな案件では、定例とは別に変更を審査する会議を設けます。小さな案件では、定例会議の中に「変更審査」の時間を設けるだけでも十分です。大事なのは、誰が決めるかを明確にすることです。
+【用語をもう一段】リスクの「残存リスク」は対応策を打った後に残るリスク、「二次リスク」は対応策によって新たに生まれるリスクです（例：外部サービスに転嫁したら、そのサービスの障害が新たなリスクになる）。</aside>
+</section>
+<section lang="ja" id="l9work">
+<p class="eyebrow">WORK 9</p>
+<h2>演習：あおばスポーツ案件のリスクを10個挙げる</h2>
+<div class="workbox">
+<h3>架空案件：会員予約システム（12店舗・会員 約2万人）</h3>
+<p class="body">リスクを10個挙げ、リスク管理表の形で書いてください。各リスクに次の5項目を付けます。</p>
+<p class="body" style="margin-top:12px;font-weight:700">内容（原因・出来事・影響）／確率（1〜3）／影響度（1〜3）／対応の型と対応策／トリガー</p>
+</div>
+<div class="grid4" style="margin-top:32px">
+<div class="card"><h3>顧客・体制</h3><p class="body">決める人、確認の速さ</p></div>
+<div class="card"><h3>技術・データ</h3><p class="body">会員データ移行、外部連携</p></div>
+<div class="card"><h3>利用者・運用</h3><p class="body">12店舗の現場、混雑時</p></div>
+<div class="card"><h3>AI・情報管理</h3><p class="body">個人情報、ツール利用</p></div>
+</div>
+<p class="note"><span class="hl">発展課題：</span>優先度の高い3つについて、コンティンジェンシー予備（日数）を根拠つきで見積ってください。</p>
+<aside>4つの観点は、洗い出しのヒントです。どの観点にも最低1つ入るようにすると、偏りが減ります。
+【解答例（一部）】
+・顧客POが本業と兼任で確認が遅れ、要件確定がずれる（確率3・影響2）→ 軽減：確認の期限と代理承認者を決める。トリガー：回答が2営業日を超える。
+・会員データの形式が店舗ごとに違い、移行工数が膨らむ（2・3）→ 軽減：早期にサンプルデータを入手して調査。トリガー：サンプル提供が予定より遅れる。
+・予約開始時刻にアクセスが集中し、つながらなくなる（2・3）→ 軽減：負荷試験と、人気レッスンの予約開始時刻の分散。
+・店舗スタッフが新しい運用に慣れず、電話予約に戻ってしまう（2・2）→ 軽減：先行店舗での試行と操作説明会。
+・会員の個人情報が開発中に漏えいする（1・3）→ 回避：テストには架空データのみ使い、実データはAIや開発環境に入れない。
+・顧客の役員が後から方針を変える（2・3）→ 軽減：キックオフで最終決定者を確認し、要所で報告する。
+【発展課題の観点】例：要件確定の遅れのリスクに対し「過去の案件で平均5営業日の遅れがあった×確率50%＝2.5日、切り上げて3日」のように、根拠（過去実績や期待値）を書けているか。</aside>
+</section>
+<section lang="ja" id="l9rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイへ：フェーズ6「仕様変更の要求」</h2>
+<p class="lead">顧客から変更の相談が来ます。断るでも丸のみでもなく、手続きに乗せてください。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ再開：フェーズ6</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">演習9のリスク管理表と、変更要求の書式</p></div>
+<div class="card"><h3>見せどころ</h3><p class="body">影響を示し、複数の案から顧客に選んでもらう</p></div>
+<div class="card"><h3>心がまえ</h3><p class="body">その場で即答しない。「持ち帰って影響を見積ります」</p></div>
+</div>
+<aside>変更の相談は、変更そのものより「なぜ変えたいのか」を聞くことから始めましょう。背景が分かれば、もっと小さな変更で目的を達成できる案が見つかることもあります。
+採点の観点には「合意と記録」「代案の出し方」が含まれます。決まったことは必ず文書に残しましょう。</aside>
+</section></div></div>
+<div id="notes"></div>
+<div id="bar"><a href="../index.html">トップ</a><button id="prev">◀ 前へ</button><span id="cnt"></span><button id="next">次へ ▶</button><button id="tn">解説ノート表示</button></div>
+<script>
+const secs=[...document.querySelectorAll('#wrap section')];let i=0;
+const h=parseInt(location.hash.slice(1))-1;if(h>=0&&h<secs.length)i=h;
+function fit(){const st=document.getElementById('stage'),nb=document.body.classList.contains('shownotes');
+ const bh=innerHeight-48-(nb?Math.min(innerHeight*.3,document.getElementById('notes').offsetHeight):0);
+ const s=Math.min(innerWidth/1920,bh/1080);const w=document.getElementById('wrap');
+ w.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((bh-1080*s)/2)+'px) scale('+s+')';st.style.bottom=(innerHeight-bh)+'px';}
+function show(n){i=Math.max(0,Math.min(secs.length-1,n));secs.forEach((s,k)=>s.classList.toggle('cur',k==i));
+ document.getElementById('cnt').textContent=(i+1)+' / '+secs.length;
+ const a=secs[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent.trim():'(ノートなし)';
+ history.replaceState(null,'','#'+(i+1));fit();}
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('next').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('tn').onclick=e=>{e.stopPropagation();document.body.classList.toggle('shownotes');e.target.textContent=document.body.classList.contains('shownotes')?'解説ノート非表示':'解説ノート表示';fit()};
+document.getElementById('stage').onclick=e=>{const r=innerWidth;show(e.clientX<r*.25?i-1:i+1)};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key=='Home')show(0);else if(e.key=='End')show(secs.length-1);else if(e.key=='n')document.getElementById('tn').click()});
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1))-1;if(h!=i)show(h)});
+document.fonts&&document.fonts.ready.then(fit);show(i);
+</script></body></html>

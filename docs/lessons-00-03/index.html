@@ -1,0 +1,601 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マネジメント基礎講座 第0〜3回</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>section{padding:128px;background:#F7F5F0;color:#1B2A41;font-family:'Noto Sans JP',Arial,sans-serif;display:flex;flex-direction:column;}
+section.alt{background:#E8EDF3;}
+section.dark{background:#1B2A41;color:#F7F5F0;}
+.eyebrow{font-size:26px;font-weight:700;color:#B4561A;letter-spacing:0.08em;margin:0 0 12px;}
+.dark .eyebrow{color:#F2A65A;}
+h1{font-size:96px;font-weight:900;line-height:1.25;margin:0;}
+h2{font-size:56px;font-weight:700;line-height:1.3;margin:0 0 40px;}
+.lead{font-size:32px;line-height:1.6;color:#3E4C5E;margin:0 0 32px;}
+.dark .lead{color:#C9D6E3;}
+.body{font-size:26px;line-height:1.6;color:#3E4C5E;margin:0;}
+.dark .body{color:#C9D6E3;}
+.ul{font-size:26px;line-height:1.6;color:#3E4C5E;margin:0;padding-left:1.2em;}
+.dark .ul{color:#C9D6E3;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px;}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+.card{background:#FDFCFA;border-radius:16px;padding:32px 36px;box-shadow:0 2px 0 #D5DCE4;}
+
+
+.dark .card{background:#26395A;box-shadow:none;}
+.card h3{font-size:32px;font-weight:700;line-height:1.35;margin:0 0 12px;color:#1B2A41;}
+.dark .card h3{color:#F7F5F0;}
+.card.wfc{border-top:10px solid #2E5C8A;}
+.card.agc{border-top:10px solid #B4561A;}
+.card.aic{border-top:10px solid #5E4A92;}
+.tag{display:inline-block;font-size:24px;font-weight:700;padding:4px 18px;border-radius:999px;color:#F7F5F0;margin:0 0 14px;}
+.wf{background:#2E5C8A;}.ag{background:#B4561A;}.ai{background:#5E4A92;}.cm{background:#3E4C5E;}
+.tbl{width:100%;border-collapse:collapse;font-size:24px;}
+.tbl th{background:#1B2A41;color:#F7F5F0;padding:14px 18px;text-align:left;font-weight:700;}
+.tbl td{padding:12px 18px;border-bottom:1px solid #C9D3DE;color:#2A3A4E;vertical-align:top;line-height:1.5;background:#FDFCFA;}
+.tbl .rowh{font-weight:700;color:#1B2A41;background:#EEF1F5;white-space:nowrap;}
+.workbox{background:#FFF1E3;border-left:12px solid #B4561A;border-radius:12px;padding:36px 44px;}
+.workbox h3{font-size:32px;font-weight:700;margin:0 0 12px;color:#1B2A41;}
+.lessonno{font-size:220px;font-weight:900;color:#F2A65A;line-height:1;margin:0 0 24px;}
+.big{font-size:44px;font-weight:700;line-height:1.45;margin:0;}
+.hl{color:#B4561A;font-weight:700;}
+.dark .hl{color:#F2A65A;}
+.note{font-size:24px;color:#55657A;margin:24px 0 0;line-height:1.5;}
+.dark .note{color:#AFC0D2;}
+.wbsroot{align-self:center;background:#1B2A41;color:#F7F5F0;font-size:30px;font-weight:700;padding:16px 40px;border-radius:12px;margin:0 0 28px;}
+.wbscol{display:flex;flex-direction:column;gap:10px;}
+.wbshead{background:#2E5C8A;color:#F7F5F0;font-size:24px;font-weight:700;padding:12px 10px;border-radius:10px;text-align:center;margin:0;}
+.wbsitem{background:#FDFCFA;border:2px solid #C9D3DE;font-size:24px;color:#2A3A4E;padding:10px 12px;border-radius:8px;margin:0;line-height:1.4;}
+.quad{border-radius:16px;padding:28px 32px;}
+.q1{background:#1B2A41;color:#F7F5F0;}.q2{background:#D7E1EC;}.q3{background:#FDFCFA;border:2px solid #C9D3DE;}.q4{background:#FDFCFA;border:2px dashed #C9D3DE;}
+.quad h3{font-size:30px;margin:0 0 8px;font-weight:700;}
+.q1 .body{color:#C9D6E3;}
+.phase{display:flex;gap:20px;align-items:flex-start;}
+.pnum{flex:none;width:64px;height:64px;border-radius:50%;background:#1B2A41;color:#F7F5F0;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0;}
+.pnum.now{background:#B4561A;}
+.quote{background:#26395A;border-radius:16px;padding:36px 44px;font-size:32px;line-height:1.6;color:#F7F5F0;margin:0;}
+section{word-break:auto-phrase;line-break:strict;}
+.quote .hl{color:#F2A65A;}
+.grid5 .card{padding:28px 24px;}
+.grid5 .card h3{font-size:28px;}
+.tight h3{font-size:26px;}
+.card .en{font-size:24px;font-weight:500;color:#55657A;margin:-4px 0 10px;letter-spacing:0.02em;}
+.tbl .ctr{text-align:center;font-weight:700;}
+.tbl .now{background:#FFF1E3;color:#B4561A;}
+.tbl .goal{background:#DCE6F0;color:#2E5C8A;}
+.card.cmc{border-top:10px solid #3E4C5E;}
+
+section{box-sizing:border-box;width:1920px;height:1080px;overflow:hidden;position:relative}
+html,body{margin:0;height:100%;background:#111;font-family:'Noto Sans JP',sans-serif}
+#stage{position:absolute;left:0;top:0;right:0;bottom:48px;overflow:hidden}
+#stage.notes{bottom:auto}
+#wrap{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px}
+#wrap section{display:none}#wrap section.cur{display:flex}
+#wrap aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:48px;background:#1B2A41;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:15px;z-index:5}
+#bar button,#bar a{background:#2e4263;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer;text-decoration:none}
+#bar button:hover,#bar a:hover{background:#B4561A}
+#notes{display:none;position:fixed;left:0;right:0;bottom:48px;max-height:30vh;overflow:auto;background:#F7F5F0;color:#1B2A41;padding:12px 24px;font-size:16px;line-height:1.7;border-top:3px solid #B4561A;z-index:4}
+body.shownotes #notes{display:block}
+</style></head><body>
+<div id="stage"><div id="wrap"><section lang="ja" id="cover" class="dark" style="justify-content:center">
+<p class="eyebrow">PROJECT &amp; SERVICE MANAGEMENT BASICS</p>
+<h1>マネジメント基礎講座</h1>
+<p class="lead" style="margin-top:32px">開発者からマネージャーへ ― 現場で「回せる人」になるための実践講座</p>
+<p class="body" style="margin-top:48px">第0〜3回：オリエンテーション／開発手法／立ち上げ／タスクの洗い出し<br>＋ 実践ロールプレイ（Claudeが顧客役）</p>
+<aside>この講座は、開発経験はあるがマネジメント経験はまだ少ない人向けです。座学で「型」を学び、ロールプレイで実際に使ってみる、の繰り返しで進めます。</aside>
+</section>
+<section lang="ja" id="map">
+<p class="eyebrow">COURSE MAP</p>
+<h2>講座の全体像（全14回）</h2>
+<table class="tbl">
+<tr><th>回</th><th>テーマ</th><th>回</th><th>テーマ</th></tr>
+<tr><td class="rowh">0</td><td><b>オリエンテーション</b>（今回）</td><td class="rowh">7</td><td>アジャイル専門回</td></tr>
+<tr><td class="rowh">1</td><td><b>開発手法の全体像</b>（今回）</td><td class="rowh">8</td><td>AI駆動開発専門回</td></tr>
+<tr><td class="rowh">2</td><td><b>立ち上げ</b>（今回）</td><td class="rowh">9</td><td>リスク・課題・変更管理</td></tr>
+<tr><td class="rowh">3</td><td><b>タスクの洗い出し</b>（今回）</td><td class="rowh">10</td><td>炎上対応</td></tr>
+<tr><td class="rowh">4</td><td>見積り</td><td class="rowh">11</td><td>顧客折衝・クレーム・もめごと</td></tr>
+<tr><td class="rowh">5</td><td>計画・スケジュール</td><td class="rowh">12</td><td>サービスマネジメント</td></tr>
+<tr><td class="rowh">6</td><td>各工程の推進・進捗管理</td><td class="rowh">13</td><td>まとめ・総合演習</td></tr>
+</table>
+<p class="note">各回は「共通の基本」＋「手法別のポイント（<b>WF</b>＝ウォーターフォール／<b>アジャイル</b>／<b>AI駆動</b>）」の2段構成です。</p>
+<aside>今回の資料は第0〜3回と、全回を通して使うロールプレイの説明です。第4回以降は別の資料で追加します。</aside>
+</section>
+<section lang="ja" id="howto" class="alt">
+<p class="eyebrow">HOW TO LEARN</p>
+<h2>学び方：「型を知る → 使う → 振り返る」</h2>
+<div class="grid3">
+<div class="card"><p class="tag cm">STEP 1</p><h3>座学で型を知る</h3><p class="body">各回のスライドで、考え方と道具（テンプレート・手順）を学びます。</p></div>
+<div class="card"><p class="tag ag">STEP 2</p><h3>ロールプレイで使う</h3><p class="body">Claudeが顧客役になり、架空プロジェクトを開始から終了まで一緒に進めます。</p></div>
+<div class="card"><p class="tag wf">STEP 3</p><h3>講評で振り返る</h3><p class="body">フェーズの区切りごとに講師に戻り、良かった点・改善点・現場での定石を解説します。</p></div>
+</div>
+<p class="note">マネジメントは知識より「場数」で身につきます。失敗してよい場所で、たくさん失敗しておくのが一番の近道です。</p>
+<aside>座学だけでは、実際に顧客を前にしたときに言葉が出てきません。ロールプレイで「言ってみる・書いてみる」ことを重視します。</aside>
+</section>
+<section lang="ja" id="l0" class="dark" style="justify-content:center">
+<p class="lessonno">00</p>
+<p class="eyebrow">LESSON 0</p>
+<h1>オリエンテーション</h1>
+<p class="lead" style="margin-top:24px">マネジメントの「役割」と「全体像」をつかむ</p>
+<aside>第0回のゴール：PM・PL・PMOなどの役割の違いを説明できること、自分の得意・苦手を把握すること。</aside>
+</section>
+<section lang="ja" id="roles">
+<p class="eyebrow">ROLES</p>
+<h2>よく出てくる役割と、それぞれの責任</h2>
+<table class="tbl">
+<tr><th>役割</th><th>ひとことで言うと</th><th>主な仕事</th></tr>
+<tr><td class="rowh">PM（プロジェクトマネージャー）</td><td>プロジェクト全体の最終責任者</td><td>品質・コスト・納期（QCD）の責任、体制づくり、顧客・経営層との合意</td></tr>
+<tr><td class="rowh">PL（プロジェクトリーダー）</td><td>現場チームのまとめ役</td><td>チームの進捗・品質の管理、課題の吸い上げ、PMへの報告</td></tr>
+<tr><td class="rowh">PMO</td><td>プロジェクトを支える事務局</td><td>管理ルールや資料の標準化、複数案件の横断管理、PMの補佐</td></tr>
+<tr><td class="rowh">テックリード</td><td>技術面の責任者</td><td>技術選定、設計方針、レビュー、技術的なリスクの判断</td></tr>
+<tr><td class="rowh">PO（プロダクトオーナー）</td><td>アジャイルで「何を作るか」の責任者</td><td>プロダクトの価値を最大化、バックログの優先順位を決める</td></tr>
+<tr><td class="rowh">SM（スクラムマスター）</td><td>アジャイルの進め方の支援役</td><td>スクラムが機能するよう支援、チームの障害を取り除く</td></tr>
+</table>
+<aside>会社によって呼び方や範囲は違います。大事なのは「誰が何を決める権限を持っているか」をプロジェクトの最初にはっきりさせることです。あなたが今やっている進捗管理の補佐は、PLやPMOの仕事の一部にあたります。
+【用語をもう一段】PMOには、1つの案件を支える型と、会社全体の標準や複数案件を横断して見る型があります。PO・SMはスクラムでの役割名で、スクラムチームはPO・SM・開発者の3つの責任で構成されます。大きな案件では、顧客と自社の役員が集まって重要事項を判断する「ステアリングコミッティ」という会議体が置かれることもよくあります。</aside>
+</section>
+<section lang="ja" id="pmbok" class="alt">
+<p class="eyebrow">THE BIG PICTURE</p>
+<h2>マネジメントで扱う10の領域</h2>
+<div class="grid5 tight">
+<div class="card"><h3>統合</h3><p class="body">全体をまとめ、判断する</p></div>
+<div class="card"><h3>スコープ</h3><p class="body">やること・やらないこと</p></div>
+<div class="card"><h3>スケジュール</h3><p class="body">いつまでに、どの順で</p></div>
+<div class="card"><h3>コスト</h3><p class="body">お金と工数</p></div>
+<div class="card"><h3>品質</h3><p class="body">基準を決めて守る</p></div>
+<div class="card"><h3>資源</h3><p class="body">人・チーム・設備</p></div>
+<div class="card"><h3>コミュニケーション</h3><p class="body">報告・会議・情報共有</p></div>
+<div class="card"><h3>リスク</h3><p class="body">起きる前に備える</p></div>
+<div class="card"><h3>調達</h3><p class="body">外注・契約・購買</p></div>
+<div class="card"><h3>ステークホルダー</h3><p class="body">関係者を巻き込む</p></div>
+</div>
+<p class="note">米国PMIの知識体系「PMBOKガイド」の第6版で使われている整理です。新しい版では「原則」や「パフォーマンス領域」という形に変わっていますが、覚える入口としてはこの10個が分かりやすいです。</p>
+<aside>開発者の経験で一番なじみがあるのはスケジュールと品質です。マネジメントでは、スコープ・ステークホルダー・リスク・コミュニケーションの比重が一気に大きくなります。この講座でも特にそこを重点的に扱います。
+【用語をもう一段】PMBOK（Project Management Body of Knowledge）は、米国の団体PMIがまとめたプロジェクトマネジメントの知識体系です。第6版までの「10の知識エリア」と「5つのプロセス群（立ち上げ・計画・実行・監視コントロール・終結）」の組み合わせは、今も現場や資格試験の教材でよく使われます。似た位置づけの国際規格としてISO 21500もあります。</aside>
+</section>
+<section lang="ja" id="l0adv" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：現場で飛び交う6つの用語</h2>
+<div class="grid3">
+<div class="card"><h3>QCD</h3><p class="en">Quality / Cost / Delivery</p><p class="body">品質・費用・納期。互いに引っ張り合うので、どれを優先するかを先に決める。</p></div>
+<div class="card"><h3>テーラリング</h3><p class="en">Tailoring</p><p class="body">標準の進め方や文書を、案件の規模やリスクに合わせて足し引きすること。</p></div>
+<div class="card"><h3>プロジェクトとプロダクト</h3><p class="en">Project / Product</p><p class="body">プロジェクトは終わりがある取り組み。プロダクトは作った後も育て続けるもの。</p></div>
+<div class="card"><h3>プログラム</h3><p class="en">Program</p><p class="body">関連する複数のプロジェクトを束ね、単体では出せない効果を狙う管理の単位。</p></div>
+<div class="card"><h3>ポートフォリオ</h3><p class="en">Portfolio</p><p class="body">会社の戦略に沿って、どの案件に投資するかを選び、配分する単位。</p></div>
+<div class="card"><h3>原則とパフォーマンス領域</h3><p class="en">Principles / Performance Domains</p><p class="body">PMBOK第7版からの整理。手順の暗記より「何を大事にし、どう成果を出すか」を重視。</p></div>
+</div>
+<aside>QCD：見積りや炎上対応では「Qは落とせない、Dも動かせない、ならCを足すかスコープを削るか」という議論になります。優先順位を顧客と最初に合意しておくと、後の判断が速くなります。
+テーラリング：100人月の案件と2人月の案件で同じ文書を全部作るのは無駄です。逆に小さくても規制の厳しい案件では承認手続きを省けません。「何を省き、何を残すか」を理由つきで決めるのがテーラリングです。
+プロジェクトとプロダクト：SIの受託はプロジェクト型、SaaSやメガベンチャーの自社サービスはプロダクト型の色が強くなります。プロダクト型では「納品したら終わり」ではなく、成果（利用者の行動や売上の変化）で評価されます。
+プログラム／ポートフォリオ：例えば「基幹刷新」の下に会計・販売・物流の各プロジェクトがあれば、それらを束ねるのがプログラムです。ポートフォリオはさらに上の、会社としての投資判断の単位です。PMOが関わるのはプログラムやポートフォリオの層が多くなります。
+原則とパフォーマンス領域：PMBOKガイドは第7版で、プロセス中心の書き方から「原則」と「パフォーマンス領域」中心の書き方に大きく変わりました。版ごとに数や名称が見直されることがあるので、資格試験などで使う場合は最新版の原典で確認してください。</aside>
+</section>
+<section lang="ja" id="l0work">
+<p class="eyebrow">WORK 0</p>
+<h2>演習：自分の現在地をチェックする</h2>
+<div class="workbox">
+<h3>次の10項目を、1（できない）〜5（自信あり）で採点してください</h3>
+<div class="grid2" style="gap:8px 48px">
+<ol class="ul">
+<li>プロジェクトの目的を一文で説明できる</li>
+<li>やらないこと（スコープ外）を顧客と合意できる</li>
+<li>作業を漏れなく洗い出せる</li>
+<li>根拠を示して見積りを説明できる</li>
+<li>遅れの兆候に早めに気づける</li>
+</ol>
+<ol class="ul" start="6">
+<li>悪いニュースをすぐ上司・顧客に伝えられる</li>
+<li>顧客の無理な要望に代案を出せる</li>
+<li>メンバーに仕事を任せ切れる</li>
+<li>会議を時間内に結論まで導ける</li>
+<li>決まったことを記録し、共有できる</li>
+</ol>
+</div>
+</div>
+<p class="note">結果をチャットで教えてもらえれば、点が低い項目を重点的に扱うようロールプレイを調整します。</p>
+<p class="note" style="margin-top:12px"><span class="hl">発展課題：</span>点が低い2項目について、できない理由をQCD・ステークホルダーなどの用語を使って説明してみてください。</p>
+<aside>点数そのものより、「どこが弱いか」を自覚することが目的です。講座の最後にもう一度同じチェックをして、変化を見ます。
+【発展課題の観点】例えば「スコープ外を合意できない」は、QCDの優先順位が顧客と合っていないことや、決める人（ステークホルダー）が分かっていないことが原因のことが多いです。用語を使って原因を言葉にできると、対策も立てやすくなります。</aside>
+</section>
+<section lang="ja" id="l1" class="dark" style="justify-content:center">
+<p class="lessonno">01</p>
+<p class="eyebrow">LESSON 1</p>
+<h1>開発手法の全体像</h1>
+<p class="lead" style="margin-top:24px">ウォーターフォール・アジャイル・AI駆動開発を、案件に合わせて選ぶ</p>
+<aside>第1回のゴール：3つの手法の違いを説明でき、案件の特徴から手法を選べるようになること。</aside>
+</section>
+<section lang="ja" id="methods">
+<p class="eyebrow">THREE APPROACHES</p>
+<h2>3つの手法を比べる</h2>
+<table class="tbl">
+<tr><th></th><th>ウォーターフォール</th><th>アジャイル（スクラムなど）</th><th>AI駆動開発</th></tr>
+<tr><td class="rowh">考え方</td><td>最初に全部決めて、工程順に進める</td><td>小さく作って見せ、直しながら進める</td><td>生成AIを設計・実装・テストに組み込み、速く回す</td></tr>
+<tr><td class="rowh">計画</td><td>最初に詳細まで立てる</td><td>大まかに立て、1〜4週ごとに詳細化</td><td>WF／アジャイルどちらにも乗せられる</td></tr>
+<tr><td class="rowh">変更</td><td>手続きを通して慎重に</td><td>歓迎する（優先順位で調整）</td><td>作り直しが安くなり、試作しやすい</td></tr>
+<tr><td class="rowh">顧客の関わり</td><td>要件定義と受入に集中</td><td>毎スプリント参加が必要</td><td>AI利用ルールの合意が必要</td></tr>
+<tr><td class="rowh">向いている案件</td><td>要件が固い・期日固定・規制が多い</td><td>要件が不確か・新規サービス</td><td>ほぼ全案件（使い方の設計次第）</td></tr>
+<tr><td class="rowh">起きやすい失敗</td><td>後半で「思っていたのと違う」</td><td>ゴールが曖昧なまま続く</td><td>レビュー不足・情報漏えい</td></tr>
+</table>
+<p class="note"><span class="hl">ポイント：</span>AI駆動開発は「3つ目の進め方」というより、WFやアジャイルに<b>重ねて使う</b>ものと考えると整理しやすいです。</p>
+<aside>現場では純粋なウォーターフォールや教科書通りのスクラムはむしろ少数です。違いを知った上で「この案件ではどこを固く、どこを柔らかく進めるか」を決めるのがPMの仕事です。
+【用語をもう一段】スプリント：1〜4週間の決まった期間で、その中で計画・開発・レビュー・振り返りを行う単位。ベロシティ：1スプリントで完了できた見積りポイントの量で、次の計画の目安にする（他チームとの比較には使わない）。生成AI：文章やコードを作り出すAIで、LLM（大規模言語モデル）がその中心技術です。</aside>
+</section>
+<section lang="ja" id="choose" class="alt">
+<p class="eyebrow">HOW TO CHOOSE</p>
+<h2>手法を選ぶ6つの質問</h2>
+<div class="grid3">
+<div class="card"><h3>① 要件は固まっている？</h3><p class="body">固い → WF寄り<br>不確か → アジャイル寄り</p></div>
+<div class="card"><h3>② 顧客は頻繁に関われる？</h3><p class="body">毎週レビューできない顧客とのアジャイルは失敗しやすい</p></div>
+<div class="card"><h3>③ 契約形態は？</h3><p class="body">請負（完成責任）→ WF寄り<br>準委任（作業責任）→ アジャイル向き</p></div>
+<div class="card"><h3>④ 期日・予算は動かせる？</h3><p class="body">全部固定なら、動かせるのは「スコープ」だけ</p></div>
+<div class="card"><h3>⑤ 規制・監査は厳しい？</h3><p class="body">金融・医療・公共などは文書と承認の手続きが重く、WFの要素が残る</p></div>
+<div class="card"><h3>⑥ AIを使ってよい？</h3><p class="body">顧客の情報管理ルール、契約、社内規程で使える範囲を確認する</p></div>
+</div>
+<aside>③の契約形態は日本のSIでは特に重要です。請負契約でアジャイルをやると「完成の定義」で揉めやすいので、第11回の顧客折衝でも詳しく扱います。
+【用語をもう一段】請負・準委任のくわしい違いは、このあとの「発展」スライドで扱います。④の「全部固定なら動かせるのはスコープだけ」は、スコープ・期間・コストの関係を三角形で表す「鉄の三角形（トリプル制約）」という考え方です。</aside>
+</section>
+<section lang="ja" id="aidev">
+<p class="eyebrow">AI-DRIVEN DEVELOPMENT</p>
+<h2>AI駆動開発で、PMが気をつけること</h2>
+<div class="grid2">
+<div class="card aic"><h3>速くなるところ・ならないところ</h3><ul class="ul"><li>速くなる：コードの下書き、テストコード、資料の叩き台、調査</li><li>速くならない：要件の合意、レビュー、受入テスト、顧客の意思決定</li><li>→ ボトルネックが「作る」から「<b>決める・確かめる</b>」へ移る</li></ul></div>
+<div class="card aic"><h3>最初に決めるべきルール</h3><ul class="ul"><li>AIに入力してよい情報（顧客コード・個人情報・機密は？）</li><li>使ってよいツールと契約・設定</li><li>生成物のレビュー責任は人間が持つ</li><li>ライセンス・権利の確認方法</li></ul></div>
+</div>
+<p class="note">見積りも変わります。「実装は短く、レビューと確認は厚く」が基本です。詳しくは第4回（見積り）と第8回（AI駆動開発専門回）で扱います。</p>
+<aside>よくある失敗は、AIで実装が早く終わったのに、レビューや受入が追いつかずに結局遅れるパターンです。また、顧客との契約でAI利用が禁止・制限されている場合もあるので、必ず最初に確認します。
+【用語をもう一段】ハルシネーション：AIがもっともらしい誤りを出すこと。存在しないライブラリやAPIを提案することもあります。プロンプト：AIへの指示文。良い指示文をテンプレートにしてチームで共有すると品質がそろいます。学習利用の設定：入力した内容がAIの学習に使われない設定かどうかは、ツールと契約ごとに確認します。</aside>
+</section>
+<section lang="ja" id="hybrid" class="alt">
+<p class="eyebrow">HYBRID</p>
+<h2>現場で多いのは「組み合わせ」</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">WFで固く</p><h3>要件定義・基盤・移行</h3><p class="body">契約範囲、全体の期日、インフラ、データ移行、本番切替は計画どおり確実に進める</p></div>
+<div class="card agc"><p class="tag ag">アジャイルで柔らかく</p><h3>画面・機能の開発</h3><p class="body">2週間ごとに動くものを見せ、使い勝手を顧客と一緒に磨く</p></div>
+<div class="card aic"><p class="tag ai">全体でAI活用</p><h3>各工程の作業</h3><p class="body">議事録・設計書の叩き台、コード、テストケースの作成をAIで加速し、人が確認する</p></div>
+</div>
+<p class="note">どこを固く、どこを柔らかくするかを決めて、顧客と合意しておくことが大切です。</p>
+<aside>例えば「全体スケジュールとリリース日はWFで固定。その中の開発期間は2週間スプリントを繰り返す」という形は非常によく見かけます。
+【用語をもう一段】このような組み合わせを「ハイブリッド型」と呼びます。WF側の大きな区切り（マイルストーン）と、アジャイル側の短い区切り（スプリント）をどう対応させるかを、計画の段階で決めておくのがポイントです。</aside>
+</section>
+<section lang="ja" id="l1adv1" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：進め方を語るための用語</h2>
+<div class="grid2">
+<div class="card agc"><h3>インクリメンタルとイテレーティブ</h3><p class="en">Incremental / Iterative</p><p class="body">インクリメンタル＝機能を少しずつ<b>足していく</b>。イテレーティブ＝同じものを何度も<b>作り直して磨く</b>。アジャイルは両方を組み合わせる。</p></div>
+<div class="card agc"><h3>MVP</h3><p class="en">Minimum Viable Product</p><p class="body">仮説を確かめられる最小限の製品。「手抜き版」ではなく、<b>学ぶための最小単位</b>。何を確かめたいかを先に決める。</p></div>
+<div class="card wfc"><h3>V字モデル</h3><p class="en">V-Model</p><p class="body">左の工程（要件定義→設計→実装）と、右のテスト（単体→結合→総合→受入）を対応させる考え方。テスト観点を早く決められる。</p></div>
+<div class="card agc"><h3>スクラムとカンバン</h3><p class="en">Scrum / Kanban</p><p class="body">スクラム＝決まった長さのスプリントで計画・レビュー・振り返りを回す。カンバン＝作業の流れを見える化し、<b>仕掛り数（WIP）</b>に上限を置く。</p></div>
+</div>
+<aside>インクリメンタルとイテレーティブ：例えば予約システムなら「まず予約だけ→次に変更→次にキャンセル」と足していくのがインクリメンタル、「予約画面を作って見せ、意見をもとに作り直す」のがイテレーティブです。顧客に進め方を説明するとき、この区別ができると話が通じやすくなります。
+MVP：顧客が「最初のリリースはMVPで」と言うとき、人によって「最低限の機能をそろえた本番版」の意味で使っていることがあります。言葉の意味を合わせてから計画を立てましょう。
+V字モデル：どの設計工程とどのテスト工程を対応させるかは会社ごとに少しずつ違います。大事なのは「要件定義の時点で受入テストの観点を決めておく」ことで、これが後半の「思っていたのと違う」を減らします。
+WIP（Work In Progress）：同時に手をつけている作業の数です。上限を置くと「始めたけど終わっていない作業」が減り、流れが速くなります。カンバンでは、作業が1件の着手から完了までにかかる時間（リードタイム）を見て改善します。</aside>
+</section>
+<section lang="ja" id="l1adv2">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：契約とAIガバナンスの用語</h2>
+<div class="grid2">
+<div class="card wfc"><h3>請負契約</h3><p class="body">仕事の<b>完成</b>に対して報酬が払われる契約。完成責任を負うため、範囲と完成の基準を最初に固める必要がある。</p></div>
+<div class="card agc"><h3>準委任契約</h3><p class="body">作業の<b>遂行</b>に対して報酬が払われる契約が基本。完成義務はないが、専門家として注意を尽くす義務（善管注意義務）を負う。</p></div>
+<div class="card cmc"><h3>契約不適合責任</h3><p class="body">納めたものが契約の内容に合わないとき、修補・代金減額・損害賠償などを求められる責任。2020年の民法改正で「瑕疵担保責任」から変わった。</p></div>
+<div class="card aic"><h3>Human-in-the-Loop／ガードレール</h3><p class="body">HITL＝AIの出力を<b>人が確認・承認する工程</b>を必ず挟むこと。ガードレール＝入力・出力してはいけない範囲を<b>仕組みで制限</b>すること。</p></div>
+</div>
+<p class="note">契約の細かい解釈は、実際の契約書と自社の法務部門で必ず確認してください。</p>
+<aside>請負と準委任：アジャイルを請負で受けると「何をもって完成か」が後から変わり続け、揉めやすくなります。そのため、アジャイルでは準委任で契約する例が多く見られます。準委任にも、作業時間に対して払う形と、成果に対して払う形があるので、契約書でどちらかを確認します。
+契約不適合責任：責任を問える期間や範囲は、契約書の条項で調整されることがほとんどです。「受入テストでどこまで確認したか」が後の争いを左右するので、受入の記録をきちんと残しましょう。
+HITL：例えば「AIが書いたコードは必ず人がレビューし、承認者を記録する」「AIが作った議事録は担当者が確認してから送る」といった運用です。
+ガードレール：ルールを文書で決めるだけでなく、「顧客データを扱う環境ではAIツールを使えない設定にする」「機密情報を検知したら送信を止める」など、仕組みで守るものを指すことが多いです。ルールは忘れられますが、仕組みは忘れません。</aside>
+</section>
+<section lang="ja" id="l1work">
+<p class="eyebrow">WORK 1</p>
+<h2>演習：この案件、どの手法で進める？</h2>
+<div class="grid3">
+<div class="card"><h3>案件A</h3><p class="body">法律改正に対応する、銀行の既存システム改修。施行日が決まっており、要件は法律で明確。監査対応が必要。</p></div>
+<div class="card"><h3>案件B</h3><p class="body">新しいスマホアプリの立ち上げ。ターゲット利用者の反応を見ながら機能を決めたい。顧客の企画担当は毎週時間を取れる。</p></div>
+<div class="card"><h3>案件C</h3><p class="body">社内システムの小さな改修依頼が月に20件ほど来る。1件は数日で終わる規模。優先順位は毎月変わる。</p></div>
+</div>
+<div class="workbox" style="margin-top:32px"><p class="body">それぞれ「手法」と「選んだ理由」、そして「AIをどこで使うか」をチャットに書いてください。講評します。<br><span class="hl">発展課題：</span>案件Aを請負、案件Bを準委任で受けるとき、契約上で注意することを1つずつ挙げてください。</p></div>
+<aside>解答例：A はウォーターフォール中心（要件が固く期日固定、監査があるため）。AIはテストケース作成や影響調査に使うが、顧客の情報管理ルールの確認が先。B はアジャイル（要件が不確かで顧客が頻繁に関われる）。AIで試作を高速化。C はカンバン（作業の流れを管理するアジャイル手法の一つ）が向いている。AIで定型的な改修や調査を効率化。
+【発展課題の観点】案件A（請負）：完成の基準を要件定義書と受入基準で明確にし、変更の手続きを契約に入れておく。案件B（準委任）：完成義務がない分、何に対して払うのか（時間か成果か）と、PO役を顧客側の誰が担うかを契約や体制図で明確にする。</aside>
+</section>
+<section lang="ja" id="l2" class="dark" style="justify-content:center">
+<p class="lessonno">02</p>
+<p class="eyebrow">LESSON 2</p>
+<h1>立ち上げ</h1>
+<p class="lead" style="margin-top:24px">プロジェクトの成否の半分は、始まる前に決まる</p>
+<aside>第2回のゴール：立ち上げで決めるべき5つのことを言えること。関係者を整理し、手法に合った立ち上げ資料を作れること。</aside>
+</section>
+<section lang="ja" id="start">
+<p class="eyebrow">KICK-OFF ESSENTIALS</p>
+<h2>立ち上げで決める5つのこと</h2>
+<div class="grid5">
+<div class="card"><p class="tag cm">1</p><h3>目的</h3><p class="body">なぜやるのか。何の困りごとを解決するのか</p></div>
+<div class="card"><p class="tag cm">2</p><h3>成功基準</h3><p class="body">何をもって成功とするか。できれば数字で</p></div>
+<div class="card"><p class="tag ag">3</p><h3>スコープ</h3><p class="body">やること、そして<b>やらないこと</b></p></div>
+<div class="card"><p class="tag cm">4</p><h3>体制・関係者</h3><p class="body">誰が決め、誰が作り、誰が承認するか</p></div>
+<div class="card"><p class="tag cm">5</p><h3>制約・前提</h3><p class="body">期日、予算、技術、使えるAIなどの条件</p></div>
+</div>
+<div class="quote" style="margin-top:40px">炎上案件を振り返ると、原因の多くは「<span class="hl">やらないこと</span>を決めていなかった」「<span class="hl">決める人</span>が曖昧だった」に行き着きます。</div>
+<aside>顧客が言う「目的」は手段であることが多いです。「予約システムを作りたい」の裏には「電話対応を減らしたい」「会員の離脱を防ぎたい」などの本当の目的があります。「なぜですか？」を繰り返して掘り下げましょう。
+【用語をもう一段】成功基準を数字で表すとき、最終的な目標をKGI（重要目標達成指標）、途中経過を測る指標をKPI（重要業績評価指標）と呼ぶことがあります。例：KGI＝電話予約の件数を半分に、KPI＝ネット予約の利用率。「作ったもの（アウトプット）」と「それで起きた変化（アウトカム）」を分けて考えるのが一段上の視点です。</aside>
+</section>
+<section lang="ja" id="stake" class="alt">
+<p class="eyebrow">STAKEHOLDERS</p>
+<h2>関係者を「影響力 × 関心」で整理する</h2>
+<div style="display:flex;gap:28px;flex:1">
+<div style="display:flex;flex-direction:column;justify-content:space-between;width:60px"><p class="body" style="writing-mode:vertical-rl;font-weight:700">影響力 高い</p><p class="body" style="writing-mode:vertical-rl">低い</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div class="grid2" style="gap:20px;flex:1">
+<div class="quad q2"><h3>満足を保つ</h3><p class="body">例：顧客の役員。要所で報告し、判断を仰ぐ</p></div>
+<div class="quad q1"><h3>しっかり巻き込む</h3><p class="body">例：顧客の担当課長。定例で密に合意する</p></div>
+<div class="quad q4"><h3>様子を見る</h3><p class="body">例：関係の薄い他部署。必要な時に連絡</p></div>
+<div class="quad q3"><h3>情報を届ける</h3><p class="body">例：実際に使う現場の社員。説明会・デモで声を聞く</p></div>
+</div>
+<p class="body" style="text-align:right;font-weight:700">関心 低い ← → 高い</p>
+</div>
+</div>
+<aside>注意したいのは「影響力は高いのに、まだ登場していない人」です。例えば最後に出てきて全部ひっくり返す役員や、運用を担当する別部署。キックオフの時点で「この件で最終的に判断するのはどなたですか」「他に意見を聞くべき部署はありますか」と必ず確認しましょう。
+【用語をもう一段】この図は「権力・関心度グリッド」などと呼ばれる整理の代表例です。ステークホルダーとは、プロジェクトに影響を与える人や、影響を受ける人すべてを指します。関与度を「現在」と「望ましい状態」で比べる方法は、このあとの「発展」スライドで紹介します。</aside>
+</section>
+<section lang="ja" id="l2method">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：立ち上げで作るもの</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>プロジェクト憲章</h3><ul class="ul"><li>目的・成功基準</li><li>スコープ（対象外も）</li><li>主要マイルストーン</li><li>予算・体制・承認者</li><li>前提条件・主なリスク</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル</p><h3>プロダクトビジョン</h3><ul class="ul"><li>誰の、どんな困りごとか</li><li>プロダクトゴール</li><li>POを1人に決める</li><li>完了の定義（DoD）</li><li>最初のバックログ</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>AI利用ルール</h3><ul class="ul"><li>入力してよい情報の範囲</li><li>使うツールと設定</li><li>レビューと責任の所在</li><li>生成物の権利の扱い</li><li>顧客との合意の記録</li></ul></div>
+</div>
+<aside>完了の定義（Definition of Done）とは「どこまでやれば完了と呼ぶか」の共通ルールです。例えば「コードレビュー済み・テスト自動化済み・ステージング環境で動作確認済み」など。これが曖昧だと「終わった」の意味が人によって変わり、揉めます。
+【用語をもう一段】プロダクトゴール：プロダクトが目指す将来の状態で、スクラムではバックログをこのゴールに向けて並べます。プロダクトビジョンはそれより長期の「なぜこのプロダクトがあるのか」を表すことが多いです。着手前の状態を決める「準備完了の定義（DoR）」も、発展スライドで紹介します。</aside>
+</section>
+<section lang="ja" id="l2adv1">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：決める人と前提をはっきりさせる</h2>
+<div class="grid3">
+<div class="card"><h3>憲章の承認</h3><p class="body">スポンサー（予算を出す責任者）が憲章を承認して、初めてPMに正式な権限が渡る。</p></div>
+<div class="card"><h3>前提条件</h3><p class="en">Assumption</p><p class="body">確かめていないが「正しい」と置いたこと。外れたらリスクになる。</p></div>
+<div class="card"><h3>制約条件</h3><p class="en">Constraint</p><p class="body">動かせない枠。期日、予算、使える技術、法規制など。</p></div>
+</div>
+<table class="tbl" style="margin-top:32px">
+<tr><th>RACIの例</th><th>顧客 部長</th><th>顧客 課長</th><th>PM</th><th>開発チーム</th></tr>
+<tr><td class="rowh">要件定義書を作る</td><td class="ctr">I</td><td class="ctr">C</td><td class="ctr">A</td><td class="ctr">R</td></tr>
+<tr><td class="rowh">要件定義書を承認する</td><td class="ctr">A</td><td class="ctr">R</td><td class="ctr">C</td><td class="ctr">I</td></tr>
+<tr><td class="rowh">リリースを判定する</td><td class="ctr">A</td><td class="ctr">C</td><td class="ctr">R</td><td class="ctr">C</td></tr>
+</table>
+<p class="note"><b>R</b>＝実際に行う　<b>A</b>＝最終責任（1つの作業に1人だけ）　<b>C</b>＝事前に相談する　<b>I</b>＝結果を知らせる</p>
+<aside>憲章の承認：プロジェクト憲章は「このプロジェクトを正式に始め、PMに権限を与える」ための文書です。承認者が曖昧なまま始めると、後で「そんな話は聞いていない」と言われたときに立ち返る場所がありません。日本のSIでは、キックオフ資料や提案書・契約書がこの役割を兼ねることもあります。
+前提条件と制約条件：例えば「顧客側の会員データは移行しやすい形式で提供される」は前提条件、「来年4月1日に稼働」は制約条件です。前提条件は一覧にして顧客と合意し、定期的に「まだ正しいか」を確かめます。外れたときに見積りや期日を見直す根拠になります。
+RACI：責任分担表（責任分担マトリクス）の代表的な書き方です。一番大事なのは「A（最終責任者）は1つの作業に1人だけ」というルールで、Aが2人いる作業は、実際には誰も決めない作業になりがちです。逆にAがいない作業は、誰も責任を持っていない作業です。</aside>
+</section>
+<section lang="ja" id="l2adv2" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：関与度の差・DoR／DoD・キックオフ</h2>
+<table class="tbl">
+<tr><th>関与度の評価</th><th>不認識</th><th>抵抗</th><th>中立</th><th>支援</th><th>主導</th></tr>
+<tr><td class="rowh">顧客 部長</td><td></td><td></td><td class="ctr now">現在</td><td class="ctr goal">目標</td><td></td></tr>
+<tr><td class="rowh">店舗スタッフ代表</td><td class="ctr now">現在</td><td></td><td></td><td class="ctr goal">目標</td><td></td></tr>
+<tr><td class="rowh">情報システム部</td><td></td><td class="ctr now">現在</td><td class="ctr goal">目標</td><td></td><td></td></tr>
+</table>
+<div class="grid2" style="margin-top:32px">
+<div class="card agc"><h3>DoR と DoD</h3><p class="body"><b>DoR</b>（準備完了の定義）：着手してよい状態か。受入条件・見積り・依存関係がそろっている。<br><b>DoD</b>（完了の定義）：終わったと言える状態か。レビュー済み・テスト済みなど。</p></div>
+<div class="card cmc"><h3>キックオフ会議の定番の流れ</h3><p class="body">① 目的と背景 → ② スコープ（対象外も） → ③ 体制と役割 → ④ スケジュール → ⑤ 会議体と報告ルール → ⑥ 主なリスク → ⑦ 質疑と確認事項</p></div>
+</div>
+<aside>ステークホルダー・エンゲージメント：関係者ごとに「今どのくらい関わっているか」と「どこまで関わってほしいか」を並べ、その差を埋める手を考えます。上の例なら、情報システム部は今は抵抗気味なので、まず中立にすること（懸念を聞き、セキュリティや運用の負担を説明する）が目標です。全員を「主導」にする必要はありません。
+DoR（Definition of Ready）：準備ができていないストーリーをスプリントに入れると、途中で止まって質問待ちになります。DoRを決めると「顧客の回答待ち」で手が止まる事故が減ります。ただしチームによっては使わないこともあります。
+キックオフ会議：一番の目的は、顧客と自社の全員が「同じ目的・同じ範囲・同じルール」を聞いたという事実を作ることです。会議体（定例・ステアリングコミッティなど）と、課題をどこまで上げたら誰が判断するか（エスカレーションのルール）は、この場で決めておくと炎上時に効きます。</aside>
+</section>
+<section lang="ja" id="l2work" class="alt">
+<p class="eyebrow">WORK 2</p>
+<h2>演習：ヒアリングの質問リストを作る</h2>
+<div class="workbox">
+<h3>初回打ち合わせで、顧客に何を聞きますか？</h3>
+<p class="body">「5つのこと（目的・成功基準・スコープ・体制・制約）」がすべて埋まるように、質問を10個以上書き出してください。</p>
+</div>
+<div class="grid2" style="margin-top:32px">
+<div class="card"><h3>良い質問の例</h3><p class="body">「このシステムが入ったら、半年後にどんな状態になっていれば成功ですか？」</p></div>
+<div class="card"><h3>避けたい質問の例</h3><p class="body">「要件を全部教えてください」（顧客も分かっていないことが多い）</p></div>
+</div>
+<p class="note">作った質問リストは、このあとのロールプレイ「フェーズ1：キックオフ」でそのまま使います。</p>
+<p class="note" style="margin-top:12px"><span class="hl">発展課題：</span>聞いた内容を「前提条件」「制約条件」「RACI（承認のAは誰か）」に整理してください。</p>
+<aside>質問は「はい・いいえ」で終わるものより、相手が自分の言葉で話せる形にしましょう。また、聞いたことはその場で復唱して認識を合わせ、後で議事録として送ります。
+【発展課題の観点】顧客の答えを「確かめた事実」「まだ確かめていない前提」「動かせない制約」に分けて書き出すと、次回の打ち合わせで確認すべきことがはっきりします。RACIでは、承認のAが顧客側の誰になるかを特に確認しましょう。</aside>
+</section>
+<section lang="ja" id="l3" class="dark" style="justify-content:center">
+<p class="lessonno">03</p>
+<p class="eyebrow">LESSON 3</p>
+<h1>タスクの洗い出し</h1>
+<p class="lead" style="margin-top:24px">見積りも計画も、洗い出しの質で決まる</p>
+<aside>第3回のゴール：WBSとバックログの作り方を理解し、抜け漏れの少ない洗い出しができるようになること。</aside>
+</section>
+<section lang="ja" id="wbs">
+<p class="eyebrow">WBS BASICS</p>
+<h2>WBS（作業分解構成図）の3つのルール</h2>
+<div class="grid3">
+<div class="card wfc"><h3>① 成果物から分解する</h3><p class="body">「何を作るか（設計書・画面・テスト結果など）」を先に並べ、それぞれを作る作業に分ける。作業から考えると抜けやすい。</p></div>
+<div class="card wfc"><h3>② 100%ルール</h3><p class="body">下の階層を全部足すと、上の階層とぴったり同じ範囲になる。多すぎても少なすぎてもダメ。</p></div>
+<div class="card wfc"><h3>③ ちょうどいい大きさ</h3><p class="body">一番下の作業は「1人が数日〜2週間で終わる」「完了がはっきり判定できる」大きさにする。</p></div>
+</div>
+<p class="note">作業名は「〇〇を作成する」「〇〇をレビューする」のように動詞で終えると、何をすれば完了かが分かりやすくなります。</p>
+<aside>③の目安としてよく言われるのが「8〜80時間ルール」です。小さすぎると管理が大変になり、大きすぎると進捗が見えなくなります。週次で進捗を見るなら、1週間以内に終わる大きさにしておくと遅れに早く気づけます。
+【用語をもう一段】WBS（Work Breakdown Structure）の各要素に「1.2.3」のような番号（WBSコード）を振ると、見積り・進捗・費用を同じ番号でひもづけられます。一番下の単位を「作業パッケージ」と呼びます（発展スライドでくわしく）。</aside>
+</section>
+<section lang="ja" id="wbsex" class="alt">
+<p class="eyebrow">EXAMPLE</p>
+<h2 style="margin-bottom:24px">例：予約システム刷新のWBS（第2階層まで）</h2>
+<p class="wbsroot">会員予約システム導入プロジェクト</p>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:14px">
+<div class="wbscol"><p class="wbshead">1 管理</p><p class="wbsitem">計画書作成</p><p class="wbsitem">定例・報告</p><p class="wbsitem">課題・リスク管理</p></div>
+<div class="wbscol"><p class="wbshead">2 要件定義</p><p class="wbsitem">現状調査</p><p class="wbsitem">業務フロー</p><p class="wbsitem">要件定義書</p></div>
+<div class="wbscol"><p class="wbshead">3 設計</p><p class="wbsitem">基本設計</p><p class="wbsitem">詳細設計</p><p class="wbsitem">設計レビュー</p></div>
+<div class="wbscol"><p class="wbshead">4 開発</p><p class="wbsitem">環境構築</p><p class="wbsitem">画面・API実装</p><p class="wbsitem">外部連携</p></div>
+<div class="wbscol"><p class="wbshead">5 テスト</p><p class="wbsitem">単体・結合</p><p class="wbsitem">総合テスト</p><p class="wbsitem">受入支援</p></div>
+<div class="wbscol"><p class="wbshead">6 移行</p><p class="wbsitem">会員データ移行</p><p class="wbsitem">切替手順</p><p class="wbsitem">リハーサル</p></div>
+<div class="wbscol"><p class="wbshead">7 運用準備</p><p class="wbsitem">マニュアル</p><p class="wbsitem">店舗向け説明会</p><p class="wbsitem">運用引き継ぎ</p></div>
+</div>
+<p class="note">開発者目線だと「3〜5」は自然に出てきますが、「1・6・7」が抜けやすいのが典型です。</p>
+<aside>アジャイルで進める場合も、1・6・7のような「スプリントの外側の仕事」は必ず残ります。そこをバックログに入れるか、別で管理するかを決めておきましょう。
+【用語をもう一段】「1 管理」のようなプロジェクト管理そのものの作業を忘れずに入れるのがコツです。全体工数の一定割合を管理工数として見込むやり方がよく使われますが、割合は会社や案件で違うので、自社の過去の実績を参考にします。</aside>
+</section>
+<section lang="ja" id="backlog">
+<p class="eyebrow">AGILE BACKLOG</p>
+<h2>アジャイル版の洗い出し：バックログ</h2>
+<div class="grid2">
+<div class="card agc"><h3>ユーザーストーリーの書き方</h3><p class="body" style="font-size:28px;margin-bottom:16px">「<b>〈利用者〉</b>として、<b>〈やりたいこと〉</b>がしたい。なぜなら<b>〈目的〉</b>だから」</p><p class="body">例：会員として、スマホから空いているレッスンを予約したい。なぜなら電話がつながりにくいから。</p><p class="body" style="margin-top:12px">＋ <b>受入条件</b>（どうなれば完了か）を必ず添える</p></div>
+<div class="card agc"><h3>大きさの階層</h3><ul class="ul"><li><b>エピック</b>：大きな機能のかたまり（例：予約機能）</li><li><b>ストーリー</b>：1スプリントで終わる単位（例：空き状況を見る）</li><li><b>タスク</b>：チーム内の作業（例：API作成）</li></ul><p class="body" style="margin-top:12px">良いストーリーは「独立している・交渉できる・価値がある・見積れる・小さい・テストできる」（頭文字でINVEST）</p></div>
+</div>
+<aside>WBSとの一番の違いは、最初から全部を細かく分解しないことです。優先度の高い上の方だけを細かくし、下の方は大まかなままにしておきます。並び順（優先順位）を決めるのはPOです。
+【用語をもう一段】受入条件は「〜という状況で（Given）、〜すると（When）、〜になる（Then）」の形で書くと、テストケースに変換しやすくなります。INVESTは Independent・Negotiable・Valuable・Estimable・Small・Testable の頭文字です。ストーリーの大きさは時間ではなく「ストーリーポイント」という相対的な数字で見積ることが多く、第4回で扱います。</aside>
+</section>
+<section lang="ja" id="aibreak" class="alt">
+<p class="eyebrow">WITH AI</p>
+<h2>AIで洗い出しを速くする ― ただし確認は人が</h2>
+<div class="grid3">
+<div class="card aic"><p class="tag ai">AIに頼めること</p><ul class="ul"><li>WBSやストーリーの叩き台</li><li>「抜けている作業はない？」の確認</li><li>大きいストーリーの分割案</li><li>テスト観点の列挙</li></ul></div>
+<div class="card"><p class="tag cm">人が確かめること</p><ul class="ul"><li>顧客固有の事情が入っているか</li><li>契約の範囲を超えていないか</li><li>前提の思い込みがないか</li><li>粒度がそろっているか</li></ul></div>
+<div class="card"><p class="tag ag">入力しないもの</p><ul class="ul"><li>顧客名・社名</li><li>個人情報</li><li>顧客の機密資料そのもの</li><li>→ 伏せ字や一般化をしてから使う</li></ul></div>
+</div>
+<p class="note">AIの叩き台は「60点の下書き」と考えるのがちょうどよいです。0から考えるより速く、でもそのまま出すと事故になります。</p>
+<aside>使ってよいAIツールや入力してよい情報は、会社と顧客の規程で決まります。第2回で決めた「AI利用ルール」に従いましょう。
+【用語をもう一段】AIに渡す前に、固有名詞や個人を特定できる情報を置き換えることを「マスキング」や「匿名化」と呼びます。完全に特定できなくするのは意外と難しいので、迷ったら入力しないのが原則です。</aside>
+</section>
+<section lang="ja" id="misses">
+<p class="eyebrow">CHECKLIST</p>
+<h2>抜けやすい作業チェックリスト</h2>
+<div class="grid2" style="gap:24px 64px">
+<ul class="ul" style="font-size:28px">
+<li>会議・報告・議事録の時間</li>
+<li>レビューと、その後の手戻り</li>
+<li>開発・テスト環境の構築と保守</li>
+<li>データ移行（調査・変換・検証）</li>
+<li>性能・セキュリティなどの非機能の確認</li>
+</ul>
+<ul class="ul" style="font-size:28px">
+<li>外部システム・他社との調整</li>
+<li>マニュアル作成・利用者への説明</li>
+<li>運用設計と運用チームへの引き継ぎ</li>
+<li>本番切替のリハーサル</li>
+<li>顧客の承認・回答を<b>待つ時間</b></li>
+</ul>
+</div>
+<div class="quote" style="margin-top:40px">開発者の見積りが外れる理由の多くは「作る時間」ではなく、<span class="hl">作る以外の時間</span>を数えていないことです。</div>
+<aside>このリストは手法に関係なく使えます。洗い出しが終わったら、このリストと突き合わせる習慣をつけましょう。自分の現場で抜けたことがあるものを、どんどん追加していくと自分専用のチェックリストになります。
+【用語をもう一段】非機能要件：機能以外の要件で、性能・可用性（止まらないこと）・セキュリティ・運用保守性などを指します。日本ではIPAが公開している「非機能要求グレード」が、項目の洗い出しによく使われます。</aside>
+</section>
+<section lang="ja" id="l3adv1" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：WBSを「管理できる計画」にする用語</h2>
+<div class="grid2">
+<div class="card wfc"><h3>作業パッケージ</h3><p class="en">Work Package</p><p class="body">WBSの一番下の単位。ここで見積り・担当・進捗を管理する。</p></div>
+<div class="card wfc"><h3>WBS辞書</h3><p class="en">WBS Dictionary</p><p class="body">作業パッケージごとの説明書。作業内容・完了条件・担当・前提・見積りを書き、解釈のぶれを防ぐ。</p></div>
+<div class="card wfc"><h3>ローリングウェーブ計画</h3><p class="en">Rolling Wave Planning</p><p class="body">近い作業は細かく、遠い作業は粗く計画し、時期が近づいたら詳しくする。</p></div>
+<div class="card wfc"><h3>ベースライン</h3><p class="en">Baseline</p><p class="body">承認された計画（範囲・日程・費用）。実績と比べる物差しで、変えるときは<b>変更管理</b>を通す。</p></div>
+</div>
+<aside>作業パッケージ：「画面・API実装」のような名前だけでは、どこまでが含まれるか人によって解釈が違います。そこでWBS辞書を作り、「対象画面は10本、単体テストとコードレビューまで含む、完了条件はレビュー指摘ゼロ」のように書きます。全部に書くのは大変なので、金額が大きい・揉めやすい作業から優先して書くのが現実的です。
+ローリングウェーブ計画：ウォーターフォールでも、要件定義の段階で開発の細部まで決め切るのは無理があります。「要件定義は日単位、開発は月単位で計画し、設計が終わったら詳しくする」のように段階的に詳しくします。アジャイルのバックログの考え方とも共通しています。
+ベースライン：一度承認した計画を勝手に書き換えると、遅れているのか計画が変わったのかが分からなくなります。変更するときは、影響（費用・期日）を示して承認を取り、新しいベースラインとして記録します。これが第6回で扱う進捗管理（予定と実績の差を見る手法）の前提になります。</aside>
+</section>
+<section lang="ja" id="l3adv2">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：バックログを上手に分ける用語</h2>
+<div class="grid2">
+<div class="card agc"><h3>エピック分割のパターン</h3><ul class="ul"><li><b>流れの段階</b>：予約する／変更する／キャンセルする</li><li><b>業務ルール</b>：一般会員と法人会員で料金が違う</li><li><b>データの種類</b>：グループレッスン／個別指導</li><li><b>操作</b>：登録・参照・更新・削除</li><li><b>正常と例外</b>：まず正常、満席やキャンセル待ちは後で</li></ul><p class="body" style="margin-top:16px">分けたあとも、1本ずつが<b>単独で利用者の役に立つか</b>を確かめる。</p></div>
+<div style="display:flex;flex-direction:column;gap:32px">
+<div class="card agc"><h3>ストーリーマッピング</h3><p class="body">利用者の行動の流れを横に、細かいストーリーを縦に並べた地図。横一列を切り取ると、最初のリリースの範囲が見える。</p></div>
+<div class="card agc"><h3>スパイク</h3><p class="body">見積れないほど分からないことを、期限を決めて調べる作業。成果物は動く機能ではなく<b>「分かったこと」</b>。</p></div>
+</div>
+</div>
+<p class="note"><span class="hl">コツ：</span>技術の層（画面・API・DB）で分けると、全部そろうまで誰も使えない。利用者にとって価値のある単位で分ける。</p>
+<aside>エピック分割：大きすぎるストーリーは見積りも完了判定もできません。分けるときは「画面」「API」「DB」のような技術の層で分けるのではなく、利用者にとって価値のある単位で分けるのがコツです。層で分けると、全部そろうまで誰も使えないからです。
+ストーリーマッピング：横軸に「探す→選ぶ→予約する→来店する」のような利用者の行動を並べ、縦に優先度の高いものから細かいストーリーを並べます。一番上の一列だけで最低限の一連の流れが成り立てば、それが最初のリリース（MVP）の候補になります。全体像と優先順位を顧客と一緒に見られるのが利点です。
+スパイク：例えば「外部の決済サービスとつなげるか分からない」ときに「2日間で検証して、可否と工数の目安を出す」という作業です。期限を区切ることが大事で、区切らないと調査が終わらなくなります。ウォーターフォールでいう「技術検証」に近いものです。</aside>
+</section>
+<section lang="ja" id="l3work" class="alt">
+<p class="eyebrow">WORK 3</p>
+<h2>演習：同じ案件を2通りで洗い出す</h2>
+<div class="grid2">
+<div class="workbox"><p class="tag wf">ウォーターフォール版</p><h3>WBSを第3階層まで</h3><p class="body">例のWBSをもとに、ロールプレイの案件で必要な作業を第3階層まで分解してください。抜けやすい作業チェックリストとの突き合わせも行います。</p></div>
+<div class="workbox"><p class="tag ag">アジャイル版</p><h3>ユーザーストーリーを8本</h3><p class="body">会員・店舗スタッフ・本部の3つの立場から、ユーザーストーリーを受入条件つきで書き、優先順位をつけてください。</p></div>
+</div>
+<p class="note">表計算ソフトやメモ帳で作ってチャットに貼り付けてください。ロールプレイ「フェーズ3」で、顧客に説明する資料として使います。</p>
+<p class="note" style="margin-top:12px"><span class="hl">発展課題：</span>作業パッケージ3つにWBS辞書を書き、ストーリー1本をエピック分割のパターンで分けてください。</p>
+<aside>2通り作ってみると、WBSは「全体を漏れなく」、バックログは「価値の高い順に」という考え方の違いが体感できます。
+【発展課題の観点】WBS辞書は、揉めやすい作業（移行・外部連携など）から書くと効果が大きいです。エピック分割では、技術の層（画面・API・DB）ではなく、利用者にとって価値がある単位で分けられているかを確認します。</aside>
+</section>
+<section lang="ja" id="rp" style="background:#B4561A;color:#FDF6EE;justify-content:center">
+<p class="eyebrow" style="color:#FDF6EE">ROLE PLAY</p>
+<h1>ここからは実践です</h1>
+<p class="big" style="margin-top:32px;color:#FDF6EE">Claudeが「顧客」になります。<br>あなたはPMとして、プロジェクトを開始から終了まで進めてください。</p>
+<aside>ロールプレイは講座の各回と並行して進めます。座学で学んだ型を、すぐに顧客とのやり取りで試してください。</aside>
+</section>
+<section lang="ja" id="rpcase">
+<p class="eyebrow">THE CASE</p>
+<h2>案件設定（すべて架空です）</h2>
+<div class="grid2">
+<div class="card"><h3>顧客</h3><ul class="ul"><li>株式会社あおばスポーツ（架空）</li><li>フィットネスクラブを12店舗運営</li><li>会員 約2万人、レッスン予約は電話と店頭の紙</li><li>窓口：営業企画部の課長「大川さん」（架空の人物）</li></ul></div>
+<div class="card"><h3>あなた</h3><ul class="ul"><li>システム開発会社のPM（初めてのPM案件）</li><li>依頼内容：「会員がスマホでレッスンを予約できる仕組みを作りたい」</li><li>チーム：開発者4名＋テスター1名を想定</li><li>手法・期間・見積りは、これから決める</li></ul></div>
+</div>
+<p class="note">登場人物・会社・数字はロールプレイ用の創作です。実在の組織や人物とは関係ありません。顧客には、まだあなたに話していない事情があるかもしれません。</p>
+<aside>依頼の言葉をそのまま受け取らず、第2回で学んだ「5つのこと」を聞き出すところから始めましょう。</aside>
+</section>
+<section lang="ja" id="rprules" class="alt">
+<p class="eyebrow">RULES</p>
+<h2>ロールプレイの進め方</h2>
+<div class="grid4">
+<div class="card"><p class="tag cm">1</p><h3>開始する</h3><p class="body">チャットで「ロールプレイ開始：フェーズ1」と送ります。</p></div>
+<div class="card"><p class="tag ag">2</p><h3>PMとして対応</h3><p class="body">顧客の発言に返答し、必要なら議事録・資料も作って送ります。</p></div>
+<div class="card"><p class="tag wf">3</p><h3>困ったら</h3><p class="body">「講師に質問」と書くと、一時的に講師に戻ってヒントを出します。</p></div>
+<div class="card"><p class="tag ai">4</p><h3>講評を受ける</h3><p class="body">フェーズの終わりに、良かった点・改善点・現場の定石を解説します。</p></div>
+</div>
+<div class="grid2" style="margin-top:32px">
+<div class="card"><h3>顧客役のClaudeは…</h3><p class="body">答えを教えません。聞かれていないことは話しません。ときどき無理も言います。</p></div>
+<div class="card"><h3>講評で見るポイント</h3><p class="body">聞き出す力／合意と記録／リスクへの気づき／悪い話の伝え方／代案の出し方</p></div>
+</div>
+<aside>実際の顧客と同じく、こちらが確認しなかったことは、後で問題になって返ってきます。遠慮せずに質問し、決まったことは文字にして確認しましょう。</aside>
+</section>
+<section lang="ja" id="rpphases">
+<p class="eyebrow">PHASES</p>
+<h2>ロールプレイの9つのフェーズ</h2>
+<div class="grid3" style="gap:28px 40px">
+<div class="phase"><p class="pnum now">1</p><div><h3 style="font-size:30px;margin:0">キックオフ・ヒアリング</h3><p class="body">関連：第2回 ／ 今すぐ挑戦可</p></div></div>
+<div class="phase"><p class="pnum now">2</p><div><h3 style="font-size:30px;margin:0">進め方とスコープの合意</h3><p class="body">関連：第1・2回 ／ 今すぐ挑戦可</p></div></div>
+<div class="phase"><p class="pnum now">3</p><div><h3 style="font-size:30px;margin:0">作業の洗い出しの説明</h3><p class="body">関連：第3回 ／ 今すぐ挑戦可</p></div></div>
+<div class="phase"><p class="pnum">4</p><div><h3 style="font-size:30px;margin:0">見積り・計画の提示</h3><p class="body">関連：第4・5回</p></div></div>
+<div class="phase"><p class="pnum">5</p><div><h3 style="font-size:30px;margin:0">推進・定例報告</h3><p class="body">関連：第6・7・8回</p></div></div>
+<div class="phase"><p class="pnum">6</p><div><h3 style="font-size:30px;margin:0">仕様変更の要求</h3><p class="body">関連：第9回</p></div></div>
+<div class="phase"><p class="pnum">7</p><div><h3 style="font-size:30px;margin:0">炎上・クレーム対応</h3><p class="body">関連：第10・11回</p></div></div>
+<div class="phase"><p class="pnum">8</p><div><h3 style="font-size:30px;margin:0">リリース判定</h3><p class="body">関連：第6・9回</p></div></div>
+<div class="phase"><p class="pnum">9</p><div><h3 style="font-size:30px;margin:0">運用移行・振り返り</h3><p class="body">関連：第12・13回</p></div></div>
+</div>
+<p class="note">オレンジのフェーズ1〜3は、今回の講義内容だけで挑戦できます。4以降は該当する回の講義を終えてから進めるのがおすすめです。</p>
+<aside>フェーズ5〜7では、途中で新しい登場人物が現れたり、予定外の出来事が起きたりします。どう起きるかはお楽しみです。</aside>
+</section>
+<section lang="ja" id="rpstart" class="dark">
+<p class="eyebrow">LET'S START</p>
+<h2>さっそく始めましょう</h2>
+<p class="lead">準備ができたら、チャットに次のように送ってください。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ開始：フェーズ1</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">演習2で作ったヒアリングの質問リスト</p></div>
+<div class="card"><h3>目安の時間</h3><p class="body">1フェーズ 20〜40分ほど。途中で中断して後日再開もできます</p></div>
+<div class="card"><h3>大事な心がまえ</h3><p class="body">完璧を目指さず、思い切って言ってみる。失敗は講評の材料です</p></div>
+</div>
+<aside>ロールプレイの経過は記録しておき、別の日に続きから再開できるようにします。</aside>
+</section></div></div>
+<div id="notes"></div>
+<div id="bar"><a href="../index.html">トップ</a><button id="prev">◀ 前へ</button><span id="cnt"></span><button id="next">次へ ▶</button><button id="tn">解説ノート表示</button></div>
+<script>
+const secs=[...document.querySelectorAll('#wrap section')];let i=0;
+const h=parseInt(location.hash.slice(1))-1;if(h>=0&&h<secs.length)i=h;
+function fit(){const st=document.getElementById('stage'),nb=document.body.classList.contains('shownotes');
+ const bh=innerHeight-48-(nb?Math.min(innerHeight*.3,document.getElementById('notes').offsetHeight):0);
+ const s=Math.min(innerWidth/1920,bh/1080);const w=document.getElementById('wrap');
+ w.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((bh-1080*s)/2)+'px) scale('+s+')';st.style.bottom=(innerHeight-bh)+'px';}
+function show(n){i=Math.max(0,Math.min(secs.length-1,n));secs.forEach((s,k)=>s.classList.toggle('cur',k==i));
+ document.getElementById('cnt').textContent=(i+1)+' / '+secs.length;
+ const a=secs[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent.trim():'(ノートなし)';
+ history.replaceState(null,'','#'+(i+1));fit();}
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('next').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('tn').onclick=e=>{e.stopPropagation();document.body.classList.toggle('shownotes');e.target.textContent=document.body.classList.contains('shownotes')?'解説ノート非表示':'解説ノート表示';fit()};
+document.getElementById('stage').onclick=e=>{const r=innerWidth;show(e.clientX<r*.25?i-1:i+1)};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key=='Home')show(0);else if(e.key=='End')show(secs.length-1);else if(e.key=='n')document.getElementById('tn').click()});
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1))-1;if(h!=i)show(h)});
+document.fonts&&document.fonts.ready.then(fit);show(i);
+</script></body></html>

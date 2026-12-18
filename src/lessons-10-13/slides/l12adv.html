@@ -1,0 +1,14 @@
+<section lang="ja" id="l12adv" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：信頼性を数字で扱う</h2>
+<div class="grid2">
+<div class="card"><h3>MTBF と MTTR</h3><p class="en">Mean Time Between Failures / To Recovery</p><p class="body">MTBF：故障から次の故障までの平均時間（長いほど良い）。MTTR：復旧までの平均時間（短いほど良い）。</p></div>
+<div class="card"><h3>エラーバジェット</h3><p class="en">Error Budget</p><p class="body">SLOが許す失敗の量。99.9%なら月に約43分。使い切ったら、新機能より安定化を優先する。</p></div>
+<div class="card"><h3>ポストモーテム</h3><p class="en">Postmortem</p><p class="body">大きな障害の後の、責めない振り返り。時系列・原因・学び・アクションを文書にして共有する。</p></div>
+<div class="card"><h3>ナレッジ管理</h3><p class="en">Knowledge Management</p><p class="body">既知の不具合・回避策・よくある質問を記録し、誰でも探せるようにする。同じ調査を繰り返さない。</p></div>
+</div>
+<aside>MTBFとMTTR：可用性（稼働率）は MTBF ÷（MTBF＋MTTR）で表せます。つまり稼働率を上げるには、壊れにくくする（MTBFを延ばす）か、早く直す（MTTRを縮める）かの2つの道があります。現代のサービス運用では、障害をゼロにするのは難しいので、MTTRを縮める（早く気づき、早く戻す）ことが重視されています。
+エラーバジェット：SLOが99.9%なら、残りの0.1%は「失敗してもよい予算」です。予算が残っていれば新機能のリリースを積極的に進め、使い切りそうなら変更を控えて安定化に力を注ぎます。開発チーム（速く出したい）と運用チーム（止めたくない）の対立を、数字で調整する仕組みです。
+ポストモーテム：第10回の「責めない振り返り」と同じ考え方です。サービスの障害では、検知・初動・連絡・復旧の各段階で何分かかったかを時系列で並べると、MTTRを縮める改善点が見つかります。
+ナレッジ管理：ITILでは、原因は分かっているがまだ直していない不具合を「既知のエラー」として記録し、回避策とともにサービスデスクに共有します。問い合わせ対応が早くなります。</aside>
+</section>

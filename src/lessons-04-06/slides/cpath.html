@@ -1,0 +1,26 @@
+<section lang="ja" id="cpath" class="alt">
+<p class="eyebrow">CRITICAL PATH</p>
+<h2>例：クリティカルパスを見つける</h2>
+<div class="diagram" style="width:1664px;height:430px">
+<svg viewBox="0 0 1664 430" width="1664" height="430" style="position:absolute;left:0;top:0" aria-label="作業の依存関係図。要件定義から画面設計・外部連携設計・移行準備に分かれ、画面設計と外部連携設計は開発に、開発と移行準備は総合テストにつながる。要件定義、外部連携設計、開発、総合テストを結ぶ経路が強調されている">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#7D8EA3"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#B4561A"/></marker></defs>
+<g fill="none" stroke="#7D8EA3" stroke-width="3"><line x1="280" y1="215" x2="426" y2="70" marker-end="url(#ah)"/><line x1="280" y1="215" x2="426" y2="370" marker-end="url(#ah)"/><line x1="710" y1="70" x2="856" y2="135" marker-end="url(#ah)"/><line x1="710" y1="370" x2="1286" y2="230" marker-end="url(#ah)"/></g>
+<g fill="none" stroke="#B4561A" stroke-width="7"><line x1="280" y1="215" x2="424" y2="215" marker-end="url(#ahc)"/><line x1="710" y1="215" x2="854" y2="160" marker-end="url(#ahc)"/><line x1="1140" y1="150" x2="1284" y2="205" marker-end="url(#ahc)"/></g>
+</svg>
+<div class="node crit" style="left:0;top:160px"><h3>A 要件定義</h3><p class="body">10日</p></div>
+<div class="node" style="left:430px;top:15px"><h3>B 画面設計</h3><p class="body">8日</p></div>
+<div class="node crit" style="left:430px;top:160px"><h3>C 外部連携設計</h3><p class="body">12日</p></div>
+<div class="node" style="left:430px;top:315px"><h3>E 移行準備</h3><p class="body">15日</p></div>
+<div class="node crit" style="left:860px;top:95px"><h3>D 開発</h3><p class="body">20日</p></div>
+<div class="node crit" style="left:1290px;top:160px"><h3>F 総合テスト</h3><p class="body">10日</p></div>
+</div>
+<table class="tbl" style="margin-top:28px">
+<tr><th>経路</th><th>日数</th><th>意味</th></tr>
+<tr class="now"><td class="rowh now">A→C→D→F</td><td class="now"><b>52日</b></td><td class="now"><b>最長＝クリティカルパス</b>。1日遅れると全体が1日遅れる</td></tr>
+<tr><td class="rowh">A→B→D→F</td><td>48日</td><td>Bには4日の余裕（フロート）がある</td></tr>
+</table>
+<aside>クリティカルパス：開始から終了までの経路のうち、最も長い経路です。この経路上の作業には余裕がないため、1日遅れるとプロジェクト全体が1日遅れます。PMが毎週真っ先に見るべき場所です。
+計算のしかた：各経路の日数を足すだけです。A→C→D→F＝10＋12＋20＋10＝52日、A→B→D→F＝10＋8＋20＋10＝48日、A→E→F＝10＋15＋10＝35日。最長の52日が全体の期間になります。
+フロート（余裕）：Bは4日遅れても全体に影響しません。Eは、Fが始まる42日目までに終わればよいので、52−35＝17日の余裕があります。ただし余裕は「使ってよい時間」ではなく「何かあったときの吸収分」です。余裕のある作業から人を借りて、クリティカルパスの作業を助けるのが定石です。
+実務の注意：クリティカルパスは途中で変わります。例えば移行準備（E）が20日遅れたら、A→E→Fが最長になります。週次で見直しましょう。また、この例では人の割り当てを考えていません。同じ人がCとDを担当するなど、人の制約を入れると実際の最長経路は変わります（発展で扱うクリティカルチェーンの考え方）。</aside>
+</section>

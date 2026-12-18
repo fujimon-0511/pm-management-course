@@ -1,0 +1,22 @@
+<section lang="ja" id="riskeval">
+<p class="eyebrow">ASSESS</p>
+<h2>評価：発生確率 × 影響度で優先順位をつける</h2>
+<div style="display:flex;gap:48px;align-items:flex-start">
+<div style="width:900px"><table class="tbl">
+<tr><th>影響度 ＼ 確率</th><th>低（1）</th><th>中（2）</th><th>高（3）</th></tr>
+<tr><td class="rowh">大（3）</td><td class="mid">中 3</td><td class="hi">高 6</td><td class="hi">高 9</td></tr>
+<tr><td class="rowh">中（2）</td><td class="lo">低 2</td><td class="mid">中 4</td><td class="hi">高 6</td></tr>
+<tr><td class="rowh">小（1）</td><td class="lo">低 1</td><td class="lo">低 2</td><td class="mid">中 3</td></tr>
+</table>
+<p class="note">影響度は「何日遅れるか」「いくら増えるか」で考えると、人によるぶれが減ります。</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div class="card"><h3>高（6〜9）</h3><p class="body">今すぐ対応策を決め、担当をつける。定例で毎回確認</p></div>
+<div class="card"><h3>中（3〜4）</h3><p class="body">対応策を決め、兆候を見張る</p></div>
+<div class="card"><h3>低（1〜2）</h3><p class="body">記録して、定期的に見直す</p></div>
+</div>
+</div>
+<aside>リスクはすべてに同じ力をかけられないので、優先順位をつけます。確率と影響度を3段階（または5段階）で評価し、掛け算した点数で並べるのが最も簡単な方法です。
+段階の基準を決めておく：例えば影響度「大」は「納期が2週間以上遅れる、または費用が1割以上増える」のように具体的に決めておくと、評価が人によってぶれません。基準は案件の規模に合わせて調整します。
+注意：確率は低くても影響が極めて大きいリスク（例：個人情報の漏えい）は、点数だけで判断せず、別に扱います。点数はあくまで議論の出発点です。
+【用語をもう一段】この表は「確率・影響度マトリクス」（リスクマトリクス）と呼ばれます。点数で評価する方法を「定性的リスク分析」、金額や日数で期待値を計算する方法を「定量的リスク分析」と呼びます。期待値＝確率×影響額、例えば確率20%で200万円の損失なら期待値40万円です。</aside>
+</section>

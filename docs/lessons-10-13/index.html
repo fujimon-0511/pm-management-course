@@ -1,0 +1,725 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マネジメント基礎講座 第10〜13回</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>section{padding:128px;background:#F7F5F0;color:#1B2A41;font-family:'Noto Sans JP',Arial,sans-serif;display:flex;flex-direction:column;}
+section.alt{background:#E8EDF3;}
+section.dark{background:#1B2A41;color:#F7F5F0;}
+.eyebrow{font-size:26px;font-weight:700;color:#B4561A;letter-spacing:0.08em;margin:0 0 12px;}
+.dark .eyebrow{color:#F2A65A;}
+h1{font-size:96px;font-weight:900;line-height:1.25;margin:0;}
+h2{font-size:56px;font-weight:700;line-height:1.3;margin:0 0 40px;}
+.lead{font-size:32px;line-height:1.6;color:#3E4C5E;margin:0 0 32px;}
+.dark .lead{color:#C9D6E3;}
+.body{font-size:26px;line-height:1.6;color:#3E4C5E;margin:0;}
+.dark .body{color:#C9D6E3;}
+.ul{font-size:26px;line-height:1.6;color:#3E4C5E;margin:0;padding-left:1.2em;}
+.dark .ul{color:#C9D6E3;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px;}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+.card{background:#FDFCFA;border-radius:16px;padding:32px 36px;box-shadow:0 2px 0 #D5DCE4;}
+
+
+.dark .card{background:#26395A;box-shadow:none;}
+.card h3{font-size:32px;font-weight:700;line-height:1.35;margin:0 0 12px;color:#1B2A41;}
+.dark .card h3{color:#F7F5F0;}
+.card.wfc{border-top:10px solid #2E5C8A;}
+.card.agc{border-top:10px solid #B4561A;}
+.card.aic{border-top:10px solid #5E4A92;}
+.tag{display:inline-block;font-size:24px;font-weight:700;padding:4px 18px;border-radius:999px;color:#F7F5F0;margin:0 0 14px;}
+.wf{background:#2E5C8A;}.ag{background:#B4561A;}.ai{background:#5E4A92;}.cm{background:#3E4C5E;}
+.tbl{width:100%;border-collapse:collapse;font-size:24px;}
+.tbl th{background:#1B2A41;color:#F7F5F0;padding:14px 18px;text-align:left;font-weight:700;}
+.tbl td{padding:12px 18px;border-bottom:1px solid #C9D3DE;color:#2A3A4E;vertical-align:top;line-height:1.5;background:#FDFCFA;}
+.tbl .rowh{font-weight:700;color:#1B2A41;background:#EEF1F5;white-space:nowrap;}
+.workbox{background:#FFF1E3;border-left:12px solid #B4561A;border-radius:12px;padding:36px 44px;}
+.workbox h3{font-size:32px;font-weight:700;margin:0 0 12px;color:#1B2A41;}
+.lessonno{font-size:220px;font-weight:900;color:#F2A65A;line-height:1;margin:0 0 24px;}
+.big{font-size:44px;font-weight:700;line-height:1.45;margin:0;}
+.hl{color:#B4561A;font-weight:700;}
+.dark .hl{color:#F2A65A;}
+.note{font-size:24px;color:#55657A;margin:24px 0 0;line-height:1.5;}
+.dark .note{color:#AFC0D2;}
+.wbsroot{align-self:center;background:#1B2A41;color:#F7F5F0;font-size:30px;font-weight:700;padding:16px 40px;border-radius:12px;margin:0 0 28px;}
+.wbscol{display:flex;flex-direction:column;gap:10px;}
+.wbshead{background:#2E5C8A;color:#F7F5F0;font-size:24px;font-weight:700;padding:12px 10px;border-radius:10px;text-align:center;margin:0;}
+.wbsitem{background:#FDFCFA;border:2px solid #C9D3DE;font-size:24px;color:#2A3A4E;padding:10px 12px;border-radius:8px;margin:0;line-height:1.4;}
+.quad{border-radius:16px;padding:28px 32px;}
+.q1{background:#1B2A41;color:#F7F5F0;}.q2{background:#D7E1EC;}.q3{background:#FDFCFA;border:2px solid #C9D3DE;}.q4{background:#FDFCFA;border:2px dashed #C9D3DE;}
+.quad h3{font-size:30px;margin:0 0 8px;font-weight:700;}
+.q1 .body{color:#C9D6E3;}
+.phase{display:flex;gap:20px;align-items:flex-start;}
+.pnum{flex:none;width:64px;height:64px;border-radius:50%;background:#1B2A41;color:#F7F5F0;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0;}
+.pnum.now{background:#B4561A;}
+.quote{background:#26395A;border-radius:16px;padding:36px 44px;font-size:32px;line-height:1.6;color:#F7F5F0;margin:0;}
+section{word-break:auto-phrase;line-break:strict;}
+.quote .hl{color:#F2A65A;}
+.grid5 .card{padding:28px 24px;}
+.grid5 .card h3{font-size:28px;}
+.tight h3{font-size:26px;}
+.card .en{font-size:24px;font-weight:500;color:#55657A;margin:-4px 0 10px;letter-spacing:0.02em;}
+.tbl .ctr{text-align:center;font-weight:700;}
+.tbl .now{background:#FFF1E3;color:#B4561A;}
+.tbl .goal{background:#DCE6F0;color:#2E5C8A;}
+.card.cmc{border-top:10px solid #3E4C5E;}
+.ph3{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 4px;}
+.mail{background:#FDFCFA;border:2px solid #C9D3DE;border-radius:12px;padding:24px 32px;font-size:26px;line-height:1.6;color:#2A3A4E;margin:0;}
+.mail .from{font-size:24px;color:#55657A;margin:0 0 8px;}
+
+section{box-sizing:border-box;width:1920px;height:1080px;overflow:hidden;position:relative}
+html,body{margin:0;height:100%;background:#111;font-family:'Noto Sans JP',sans-serif}
+#stage{position:absolute;left:0;top:0;right:0;bottom:48px;overflow:hidden}
+#stage.notes{bottom:auto}
+#wrap{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px}
+#wrap section{display:none}#wrap section.cur{display:flex}
+#wrap aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:48px;background:#1B2A41;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:15px;z-index:5}
+#bar button,#bar a{background:#2e4263;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer;text-decoration:none}
+#bar button:hover,#bar a:hover{background:#B4561A}
+#notes{display:none;position:fixed;left:0;right:0;bottom:48px;max-height:30vh;overflow:auto;background:#F7F5F0;color:#1B2A41;padding:12px 24px;font-size:16px;line-height:1.7;border-top:3px solid #B4561A;z-index:4}
+body.shownotes #notes{display:block}
+</style></head><body>
+<div id="stage"><div id="wrap"><section lang="ja" id="cover" class="dark" style="justify-content:center">
+<p class="eyebrow">PROJECT &amp; SERVICE MANAGEMENT BASICS</p>
+<h1>マネジメント基礎講座</h1>
+<p class="lead" style="margin-top:32px">火を消し、関係を守り、サービスを続ける ― 後半の実践編</p>
+<p class="body" style="margin-top:48px">第10〜13回：炎上対応／顧客折衝・クレーム・もめごと／サービスマネジメント／まとめ・総合演習<br>＋ 実践ロールプレイ フェーズ7〜9（Claudeが顧客役）</p>
+<aside>この資料は全14回のうち最後の4回です。前半（第0〜9回）で学んだ「計画して進める型」に加えて、うまくいかないとき（炎上・クレーム・もめごと）と、作った後（運用・サービス）の型を学びます。座学で型を知り、ロールプレイで使う、の流れは前半と同じです。</aside>
+</section>
+<section lang="ja" id="lessons">
+<p class="eyebrow">THIS DECK</p>
+<h2>この資料で扱う回</h2>
+<table class="tbl">
+<tr><th>回</th><th>テーマ</th><th>この回のゴール</th><th>ロールプレイ</th></tr>
+<tr><td class="rowh">10</td><td><b>炎上対応</b></td><td>兆候に早く気づき、6つの手順で立て直せる</td><td>フェーズ7</td></tr>
+<tr><td class="rowh">11</td><td><b>顧客折衝・クレーム・もめごと</b></td><td>利害で交渉し、クレームを型どおりに受け止められる</td><td>フェーズ7</td></tr>
+<tr><td class="rowh">12</td><td><b>サービスマネジメント</b></td><td>リリース後も止めずに回す仕組みを設計できる</td><td>フェーズ8・9</td></tr>
+<tr><td class="rowh">13</td><td><b>まとめ・総合演習</b></td><td>全体を振り返り、自分の型と次の学びを決める</td><td>全フェーズ通し</td></tr>
+</table>
+<p class="note">各回は「共通の基本」→「手法別のポイント（<b>WF</b>＝ウォーターフォール／<b>アジャイル</b>／<b>AI駆動</b>）」→「発展」→「演習」→「ロールプレイ」の順に進みます。</p>
+<p class="note" style="margin-top:12px">第9回（リスク・課題・変更管理）までの内容を前提にしています。忘れたところは前の資料に戻って確認してください。</p>
+<aside>第10回と第11回はどちらもロールプレイのフェーズ7につながります。第10回で「プロジェクトの立て直し」、第11回で「人との向き合い方」を学んでから挑戦すると、両方の型を使えます。第12回はフェーズ8（リリース判定）とフェーズ9（運用移行・振り返り）、第13回は全フェーズの通しの振り返りです。</aside>
+</section>
+<section lang="ja" id="l10" class="dark" style="justify-content:center">
+<p class="lessonno">10</p>
+<p class="eyebrow">LESSON 10</p>
+<h1>炎上対応</h1>
+<p class="lead" style="margin-top:24px">火は消すより、早く見つけるほうがずっと安い</p>
+<aside>第10回のゴール：炎上の兆候を5つ言えること。立て直しの6つの手順を順番どおりに説明できること。悪い報告を「事実・影響・対策・お願い」の順で伝えられること。
+「炎上」は正式な用語ではありませんが、日本のIT業界では、遅延・品質問題・予算超過などで計画どおりに進められず、関係者が混乱している状態を広く指します。英語では troubled project（問題プロジェクト）などと呼ばれます。</aside>
+</section>
+<section lang="ja" id="signs">
+<p class="eyebrow">EARLY WARNING</p>
+<h2>炎上の兆候：5つのサイン</h2>
+<div class="grid5">
+<div class="card"><p class="tag cm">1</p><h3>報告が楽観的</h3><p class="body">「たぶん大丈夫」「来週取り戻せます」が続く。進捗90%のまま動かない</p></div>
+<div class="card"><p class="tag cm">2</p><h3>課題が閉じない</h3><p class="body">課題一覧の件数が増える一方で、期限切れが目立つ</p></div>
+<div class="card"><p class="tag cm">3</p><h3>残業が増える</h3><p class="body">特定の人に作業が集中し、夜間・休日の作業が当たり前になる</p></div>
+<div class="card"><p class="tag cm">4</p><h3>レビュー指摘が増える</h3><p class="body">品質の問題が、後工程に流れ込み始めている</p></div>
+<div class="card"><p class="tag ag">5</p><h3>顧客の回答が遅れる</h3><p class="body">決める人が決めていない。関係が冷え始めている</p></div>
+</div>
+<div class="quote" style="margin-top:40px">炎上は「突然」に見えて、たいていは前からサインが出ています。気持ちではなく<span class="hl">数字と事実</span>で見る習慣をつけましょう。</div>
+<aside>5つのサインは、どれか1つなら珍しくありません。2つ以上が同時に続いたら「炎上の入り口」と考えて、立て直しの手順に入る準備をします。
+【用語をもう一段】90%症候群：進捗率が「90%完了」のまま何週間も動かない現象。残り10%に難しい作業が残っている、または完了の定義が曖昧なことが原因です。対策は、完了か未完了かの2択（0/100ルール）や、成果物の数で進捗を数えることです。
+課題のエイジング：課題が登録されてから何日たったかを見ること。件数だけでなく「古い課題が何件あるか」を見ると、決める人が決めていない場所が分かります。
+第6回で学んだEVM（アーンドバリュー）のSPI（スケジュール効率）・CPI（コスト効率）が1を下回り続けるのも、数字で見える代表的な兆候です。</aside>
+</section>
+<section lang="ja" id="recover">
+<p class="eyebrow">RECOVERY STEPS</p>
+<h2>立て直しの6つの手順</h2>
+<div class="grid3" style="gap:40px 40px">
+<div class="phase"><p class="pnum">1</p><div><p class="ph3">事実把握</p><p class="body">進捗・残作業・品質・体制を数字で集める。事実と推測を分ける</p></div></div>
+<div class="phase"><p class="pnum now">2</p><div><p class="ph3">止血</p><p class="body">新しい作業の受付や変更を一時凍結し、被害が広がる作業を止める</p></div></div>
+<div class="phase"><p class="pnum">3</p><div><p class="ph3">原因と影響の整理</p><p class="body">何が原因で、期日・費用・品質・顧客にどう響くのかを整理する</p></div></div>
+<div class="phase"><p class="pnum">4</p><div><p class="ph3">再計画</p><p class="body">スコープ・期日・体制の選択肢を複数つくり、それぞれの影響を示す</p></div></div>
+<div class="phase"><p class="pnum">5</p><div><p class="ph3">合意</p><p class="body">顧客・上司と選択肢から決める。決めた内容は必ず記録に残す</p></div></div>
+<div class="phase"><p class="pnum">6</p><div><p class="ph3">報告と監視</p><p class="body">報告の頻度を上げ、決めた指標で回復しているかを確かめる</p></div></div>
+</div>
+<div class="quote" style="margin-top:48px">③を飛ばして④に進まないこと。原因が分からないまま<span class="hl">人や時間を足す</span>と、同じ火がまた出ます。</div>
+<aside>手順の順番が大事です。特に「止血」を先にするのは、燃えている間にも新しい変更や作業が入り続けると、事実把握そのものが追いつかないからです。止血の例：新規の仕様変更の受付を一時止める、品質が悪い部分の後工程への引き渡しを止める、など。
+再計画では、選択肢を1つしか持っていかないのが典型的な失敗です。「スコープを減らす案」「期日を延ばす案」「体制を強化する案（費用増）」のように複数並べ、それぞれのQCDへの影響と、PMとしての推奨案を示します。
+【用語をもう一段】リベースライン：合意した新しい計画を、新しいベースライン（比べる物差し）として正式に置き直すこと。これをしないと、以後の進捗が元の計画と比べられ続け、ずっと「遅延」と表示されてしまいます。</aside>
+</section>
+<section lang="ja" id="donts" class="alt">
+<p class="eyebrow">DON'TS</p>
+<h2>炎上中にやってはいけない3つのこと</h2>
+<div class="grid3">
+<div class="card"><p class="tag ag">NG 1</p><h3>隠す</h3><p class="body">「もう少しで取り戻せる」と報告を先延ばしにする。分かったときには選択肢が減り、信頼も失っている。</p></div>
+<div class="card"><p class="tag ag">NG 2</p><h3>根性で取り戻す</h3><p class="body">残業と休日出勤で計画を守ろうとする。疲れでミスが増え、品質の火が加わる。</p></div>
+<div class="card"><p class="tag ag">NG 3</p><h3>人を大量投入する</h3><p class="body">新しい人に教える時間と、連絡の量が増える。短い期間では、むしろ遅くなりやすい。</p></div>
+</div>
+<div class="quote" style="margin-top:40px">ブルックスの法則を一言で：人を足すと、<span class="hl">教える人と調整の会話</span>も増える。足すなら、早く・少なく・切り出しやすい作業に。</div>
+<aside>ブルックスの法則：ソフトウェア開発の古典的な本（フレッド・ブルックス『人月の神話』）で示された経験則です。遅れているプロジェクトに人を足すと、さらに遅れることがある、という考え方です。理由は2つあります。①新しい人が戦力になるまで、既存メンバーが教える時間を取られる。②連絡の経路が増える。人数をnとすると、1対1の連絡経路は n×(n−1)÷2 本。5人なら10本、10人なら45本になります。
+ただし「人を足すのは絶対ダメ」ではありません。テストの実施、データ移行の作業、ドキュメント整理のように、他と切り離しやすく説明しやすい作業なら、追加の人が早く効きます。また、追加するなら早いほど効果があります。
+「隠す」の背景には、怒られたくない、自分で何とかしたい、という気持ちがあります。PMとして、メンバーが悪い報告をすぐ上げられる雰囲気を作ることも炎上予防です。</aside>
+</section>
+<section lang="ja" id="badnews">
+<p class="eyebrow">BAD NEWS FIRST</p>
+<h2>悪い報告の伝え方：4つの順番</h2>
+<div class="grid2" style="grid-template-columns:5fr 7fr;gap:40px">
+<div class="card"><h3>この順番で話す</h3>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p class="body"><span class="tag cm" style="margin:0 12px 0 0">1</span><b>事実</b>：何が起きているか（数字で）</p>
+<p class="body"><span class="tag cm" style="margin:0 12px 0 0">2</span><b>影響</b>：期日・費用・品質への響き</p>
+<p class="body"><span class="tag cm" style="margin:0 12px 0 0">3</span><b>対策</b>：選択肢と推奨案</p>
+<p class="body"><span class="tag ag" style="margin:0 12px 0 0">4</span><b>お願い</b>：いつまでに何を決めてほしいか</p>
+</div></div>
+<div class="quote" style="font-size:28px">例：「ご報告です。帳票機能の結合テストで不具合が予定の倍出ており、このままでは受入開始が2週間遅れる見込みです。対策として2つの案をご用意しました。A案は優先度の低い1帳票を次の段階に回す案、B案は期日を延ばす案です。<span class="hl">金曜までに、どちらで進めるかご判断をお願いします。</span>」</div>
+</div>
+<p class="note">言い訳や経緯から始めない。悪い報告ほど<b>早く・直接</b>（対面か電話）伝え、そのあと文書で残します。</p>
+<aside>報告を受ける側（上司・顧客）が一番知りたいのは「自分は何をすればよいか」です。経緯の説明から入ると、聞く側は結論が分からないまま待たされ、不安と不満が増えます。
+「〜と思います」「たぶん」を減らし、数字と日付で話すのがコツです。分からないことは「〇日までに確認して報告します」と、分かる時期を約束します。
+例の帳票機能は説明用の架空の話です。
+【用語をもう一段】PREP法：Point（結論）→Reason（理由）→Example（具体例）→Point（結論）の順で話す型。悪い報告の4つの順番も、結論（影響とお願い）を早く出すという点で同じ考え方です。英語圏ではBLUF（Bottom Line Up Front：結論を先に）という言い方もあります。</aside>
+</section>
+<section lang="ja" id="escalate">
+<p class="eyebrow">TEAM &amp; ESCALATION</p>
+<h2>体制強化・エスカレーション・メンバーのケア</h2>
+<div class="grid3">
+<div class="card"><h3>体制強化</h3><p class="body">足すのは「人数」より「役割」。顧客調整、テスト専任、課題管理（PMO）など、<b>PMの手を空ける人</b>を先に入れる。</p></div>
+<div class="card"><h3>エスカレーション</h3><p class="body">費用・期日・契約など自分の権限を超える判断は、上げる基準と相手を事前に決め、早めに上げる。上げるのは負けではない。</p></div>
+<div class="card"><h3>メンバーのケア</h3><p class="body">休みを守る、人を責めない、1on1で声を聞く、小さな前進を見える化する。燃え尽きは<b>炎上の第二波</b>になる。</p></div>
+</div>
+<div class="quote" style="margin-top:40px">エスカレーションは「困りました」ではなく、<span class="hl">選択肢と推奨案</span>を持って上げる。判断する人の時間を節約するのもPMの仕事です。</div>
+<aside>炎上時のPMは、会議・報告・調整で一日が埋まりがちです。PMが現場の状況を見る時間がなくなると、判断がさらに遅れます。そこで、課題管理や会議の準備を手伝うPMO、顧客との細かい調整を担う人など、PMの負荷を下げる役割を優先して足します。
+【用語をもう一段】エスカレーション：自分の権限や能力を超える問題を、上位の責任者に上げて判断を仰ぐこと。「いつ・何を・誰に上げるか」のルール（エスカレーションパス）を、キックオフの時点で決めておくのが理想です。
+1on1：上司とメンバーが1対1で定期的に話す場。進捗確認ではなく、メンバーの困りごとや体調、気持ちを聞く時間にします。
+心理的安全性：チームの中で、失敗や反対意見を言っても罰せられないと感じられる状態。炎上中こそ、悪い情報が早く上がるために必要です。
+バーンアウト（燃え尽き症候群）：長期の過重な負荷で意欲や体力が尽きる状態。炎上が収まった後に退職や休職が続くことがあり、これを防ぐのもPMの責任です。</aside>
+</section>
+<section lang="ja" id="l10method">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：炎上のパターンと打ち手</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>後半のテストで一気に発覚</h3><p class="body" style="margin-bottom:12px">前工程の遅れや品質問題がテストで表に出て、残り期間で直し切れない。</p><ul class="ul"><li>工程ごとに品質の数字を見る</li><li>結合テストを一部前倒し</li><li>受入範囲を段階に分ける</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル</p><h3>ゴールがないまま続く</h3><p class="body" style="margin-bottom:12px">スプリントは回るのに完成しない。ベロシティが下がり続ける。</p><ul class="ul"><li>ゴールとリリース日を決め直す</li><li>バックログを大胆に絞る</li><li>振り返りで原因を出し切る</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>確かめていない大量コード</h3><p class="body" style="margin-bottom:12px">レビューが追いつかず、後から不具合や脆弱性が噴き出す。</p><ul class="ul"><li>生成量をレビューできる量に</li><li>自動テスト・静的解析を必須に</li><li>レビュー待ちの量を指標に</li></ul></div>
+</div>
+<aside>ウォーターフォール：テスト工程は全体の後半にあるため、問題が見つかったときには残り時間が少ないのが構造的な弱点です。設計レビューの指摘件数や、単体テストの不具合件数を工程ごとに見て、「品質が悪いまま次に進んでいないか」を確かめます。
+アジャイル：毎スプリント何かを作っているので、一見順調に見えます。しかし「いつ、何がそろえば完成か」が決まっていないと、終わりが来ません。ベロシティの低下は、技術的負債（後回しにした作り直し）がたまっているサインのこともあります。
+AI駆動：コードを書く速さが上がった分、レビューとテストが新しいボトルネックになります。「誰も中身を理解していないコード」が増えると、障害時に原因が追えません。
+【用語をもう一段】技術的負債：早く出すために後回しにした設計や作りの問題。放置すると、利息のように後の変更コストが増えます。静的解析：プログラムを動かさずにコードを調べ、バグの可能性や規約違反を見つける仕組み。脆弱性：攻撃者に悪用されうるセキュリティ上の弱点。</aside>
+</section>
+<section lang="ja" id="l10adv1" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：トリアージとリカバリープラン</h2>
+<div class="grid2">
+<div class="card"><h3>トリアージ</h3><p class="en">Triage</p><p class="body">課題や不具合を重大度と緊急度で仕分けし、全部ではなく<b>致命的なものから</b>手当てする。</p></div>
+<div class="card"><h3>リカバリープラン</h3><p class="en">Recovery Plan</p><p class="body">立て直し計画。現状・原因・選択肢・推奨案・新しいマイルストーン・監視する指標をまとめ、承認を取る。</p></div>
+</div>
+<table class="tbl" style="margin-top:32px">
+<tr><th>トリアージの例</th><th>基準</th><th>対応</th></tr>
+<tr><td class="rowh">A：致命的</td><td>業務が止まる、データが壊れる、セキュリティ事故</td><td>すぐ対応。リリース前に必ず直す</td></tr>
+<tr><td class="rowh">B：重大</td><td>回避策はあるが、利用者が困る</td><td>期限を決めて対応する</td></tr>
+<tr><td class="rowh">C：軽微</td><td>見た目、文言、まれな操作でのみ起きる</td><td>後回し、または次のリリースへ</td></tr>
+</table>
+<aside>トリアージ：もとは医療の言葉で、多数の負傷者がいるときに治療の優先順位を決めることです。炎上中は不具合や課題が一度に大量に出るので、全部に同じ力を注ぐと、致命的なものの対応が遅れます。仕分けの基準（A・B・Cの定義）は、顧客と事前に合意しておくのが大事です。基準がないと、顧客は全部Aだと言い、開発は全部Cだと言いがちです。
+リカバリープラン：社内の上位者や顧客の承認を取るための文書です。よくある構成：①現状（数字）②原因 ③選択肢と影響（QCD）④推奨案 ⑤新しいマイルストーン ⑥体制 ⑦回復を判断する指標と報告頻度 ⑧前提とリスク。「いつまでに、何が、どうなっていれば回復と言えるか」を数字で書くのがポイントです。
+【用語をもう一段】ワークアラウンド（回避策）：根本的には直っていないが、別の手順で業務を続けられるようにする方法。トリアージでBとCを分ける大事な判断材料になります。</aside>
+</section>
+<section lang="ja" id="l10adv2" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：振り返りと第三者の目</h2>
+<div class="grid2">
+<div class="card"><h3>ポストモーテム</h3><p class="en">Postmortem</p><p class="body">責めない振り返り。「誰が」ではなく「なぜ仕組みで防げなかったか」を、時系列・原因・学び・対策の順にまとめる。</p></div>
+<div class="card"><h3>根本原因分析</h3><p class="en">Root Cause Analysis</p><p class="body">「なぜ」を繰り返して原因を掘る。「注意不足」で止めず、手順や仕組みの穴までたどり着く。</p></div>
+<div class="card"><h3>プロジェクト監査</h3><p class="en">Project Audit</p><p class="body">PMOや品質部門など第三者が、計画・進捗・品質・リスクを点検する。早期発見と、立て直し計画の妥当性の確認に使う。</p></div>
+<div class="card"><h3>撤退・縮小の基準</h3><p class="en">Kill Criteria</p><p class="body">「ここまで悪化したら、範囲を縮めるか中止を検討する」という線を前もって決める。感情で続けないための安全装置。</p></div>
+</div>
+<aside>ポストモーテム：英語で「検死」の意味で、もともとはWebサービスの障害対応から広まった言葉です。個人を責める振り返りをすると、次から失敗が隠されるようになります。「その人がその判断をしたのは、その時点の情報と仕組みでは自然だった」という前提で、仕組みの改善点を探します。第12回でもう一度扱います。
+根本原因分析：例えば「テストが漏れた」→なぜ？「テスト観点表に載っていなかった」→なぜ？「仕様変更が観点表に反映されなかった」→なぜ？「変更管理の手順に観点表の更新が入っていなかった」。ここまで行くと、手順を直すという対策が出せます。日本では「なぜなぜ分析」という名前でもよく使われます。
+プロジェクト監査：会社によっては、一定規模以上の案件や、指標が悪化した案件に、PMO等が入って点検する仕組みがあります。当事者は渦中にいると見えないことが多いので、第三者の目は炎上の早期発見に有効です。
+撤退・縮小の基準：使ったお金や時間を惜しんで続けてしまうことを「サンクコスト（埋没費用）の誤り」と呼びます。前もって基準を決めておくと、冷静に判断できます。</aside>
+</section>
+<section lang="ja" id="l10work" class="alt">
+<p class="eyebrow">WORK 10</p>
+<h2>演習：遅れている案件の立て直し計画を作る</h2>
+<div class="workbox">
+<h3>シナリオ（架空）</h3>
+<p class="body">12週間の開発の6週目。予定では全体の50%が終わっているはずが、実際は35%。残り作業を見積り直したら、当初より2割増えた。メンバーは5名で、うち2名は残業が続いている。顧客は「期日は動かせない」と言っている。</p>
+</div>
+<div class="grid3" style="margin-top:32px">
+<div class="card"><p class="tag cm">課題1</p><p class="body">事実と推測を分けて書き出し、今のペースで何週遅れるかを計算する</p></div>
+<div class="card"><p class="tag cm">課題2</p><p class="body">スコープ・期日・体制の選択肢を3つ作り、QCDへの影響を書く</p></div>
+<div class="card"><p class="tag ag">課題3</p><p class="body">推奨案を選び、顧客への報告文を「事実・影響・対策・お願い」で書く</p></div>
+</div>
+<p class="note"><span class="hl">発展課題：</span>回復したと判断する指標と、撤退・縮小を検討する基準を加えて、リカバリープランの形にしてください。</p>
+<aside>【解答例の観点】
+課題1の計算：当初の作業量を100とすると、終わったのは35、残りは65。残りが2割増えたので65×1.2＝78。これまでのペースは6週で35、つまり週あたり約5.8。78を終えるには約13.4週かかり、残り6週に対して約7週の遅れになります。「頑張れば取り戻せる」差ではないことが、数字で分かります。
+課題2の選択肢の例：①スコープ縮小：残り6週でできるのは約35分。78のうち半分ほどを次の段階に回す（品質と期日を守り、範囲を減らす）。②期日延長：約7週延ばす（費用増、顧客の業務計画に影響）。③体制強化：人を足すが、立ち上がりに時間がかかるので効果は限定的（費用増）。現実には①と③の組み合わせ、または①と短い延長の組み合わせが多いです。
+課題3：推奨案は「顧客の業務にとって必須の機能」を先に出し、残りを段階リリースにする案が説得しやすいです。お願いには「いつまでに、何を決めてほしいか」を必ず入れます。
+発展課題：回復の指標の例は「週あたりの完了量が7以上を3週続ける」「A区分の不具合ゼロ」。撤退・縮小の基準の例は「2週後の再評価で遅れがさらに広がっていたら、第2段階の範囲を見直す」。</aside>
+</section>
+<section lang="ja" id="l10rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイ：フェーズ7「炎上・クレーム対応」</h2>
+<p class="lead">ここまでの型を、Claude演じる顧客（あおばスポーツ 大川課長）との場で試します。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ再開：フェーズ7</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">演習10の立て直し計画と、悪い報告の4つの順番のメモ</p></div>
+<div class="card"><h3>試すこと</h3><p class="body">事実の把握、止血、選択肢つきの再計画、早めのエスカレーション</p></div>
+<div class="card"><h3>講評の観点</h3><p class="body">隠さず早く伝えたか。根性ではなく選択肢で解決しようとしたか</p></div>
+</div>
+<aside>フェーズ7では、プロジェクトに予定外の出来事が起きます。何が起きるかは、始まってからのお楽しみです。第11回（顧客折衝・クレーム）を学んでから挑戦すると、人との向き合い方の型も使えます。第10回だけ終えた段階で挑戦しても構いません。
+「株式会社あおばスポーツ」と「大川課長」は、この講座のために作った架空の会社・人物です。</aside>
+</section>
+<section lang="ja" id="l11" class="dark" style="justify-content:center">
+<p class="lessonno">11</p>
+<p class="eyebrow">LESSON 11</p>
+<h1>顧客折衝・クレーム・もめごと</h1>
+<p class="lead" style="margin-top:24px">相手に勝つのではなく、一緒に決められる関係をつくる</p>
+<aside>第11回のゴール：顧客折衝の3つの基本を言えること。立場ではなく利害で交渉し、代案つきで「No」と言えること。クレームを5つの手順で受け止め、謝罪と責任の認定を区別できること。
+【用語】折衝（せっしょう）：利害の異なる相手と話し合い、条件や進め方を取り決めること。交渉とほぼ同じ意味で、日本の業務ではよく使われます。</aside>
+</section>
+<section lang="ja" id="nego">
+<p class="eyebrow">BASICS</p>
+<h2>顧客折衝の3つの基本</h2>
+<div class="grid3">
+<div class="card"><p class="tag cm">1</p><h3>期待値を管理する</h3><p class="body">約束は小さく、報告は早く。「できる」「できない」「まだ分からない」を分けて伝える。</p></div>
+<div class="card"><p class="tag cm">2</p><h3>言った言わないを防ぐ</h3><p class="body">打ち合わせの当日〜翌日に議事録と確認メール。決定事項・宿題・期限・担当を書く。</p></div>
+<div class="card"><p class="tag ag">3</p><h3>決める人に話す</h3><p class="body">窓口が決められないことは、決める人が出る場を作る。RACIのAは誰かを常に意識する。</p></div>
+</div>
+<div class="quote" style="margin-top:40px">顧客との揉めごとの多くは、能力不足ではなく<span class="hl">認識のずれ</span>から始まります。ずれは早いほど小さく、安く直せます。</div>
+<aside>期待値の管理：顧客は、PMが言った一番良い数字を覚えています。「早ければ3月に」と言えば、顧客の中では「3月」が約束になります。見込みを伝えるときは、幅と前提をセットにします（例：「前提Aが満たされれば3月、満たされなければ4月」）。
+議事録と確認メール：議事録は「誰が何を言ったか」の全部ではなく、「何が決まり、誰が何をいつまでにやるか」が中心です。「認識違いがあれば〇日までにご連絡ください」と一文入れると、返事がないことも合意の記録になります（ただし重要事項は明示的な承認を取ります）。
+決める人に話す：窓口の担当者が良い人でも、決める権限がなければ、話はまとまりません。第2回のRACIで「A（最終責任者）」を確認したのはこのためです。
+【用語をもう一段】ステアリングコミッティ：顧客と自社の役員・部長クラスが集まり、重要事項を判断する会議体。現場で決められないことを上げる先になります。</aside>
+</section>
+<section lang="ja" id="bargain" class="alt">
+<p class="eyebrow">NEGOTIATION</p>
+<h2>交渉の型：立場ではなく利害で話す</h2>
+<div class="grid3">
+<div class="card"><p class="tag cm">型 1</p><h3>利害を聞き出す</h3><p class="body">「3月に全機能」は<b>立場</b>。その裏の「新年度の業務に間に合わせたい」が<b>利害</b>。利害が分かれば、別の解き方が見つかる。</p></div>
+<div class="card"><p class="tag cm">型 2</p><h3>代わりの道を持つ</h3><p class="body">合意できなかったら自分はどうするか（BATNA）を事前に考える。代わりの道がないと、譲りすぎる。</p></div>
+<div class="card"><p class="tag ag">型 3</p><h3>トレードオフを示す</h3><p class="body">品質・費用・期日・スコープは引っ張り合う。「何かを得るなら、何かを手放す」を選択肢の形で示す。</p></div>
+</div>
+<table class="tbl" style="margin-top:32px">
+<tr><th>顧客の立場</th><th>聞き出した利害</th><th>出せる選択肢の例</th></tr>
+<tr><td>3月に全機能をリリースしたい</td><td>4月の新年度から現場で使い始めたい</td><td>新年度に必須の機能だけ3月、残りは5月</td></tr>
+</table>
+<aside>立場と利害：立場（ポジション）は相手が口にする要求、利害（インタレスト）はその要求の理由です。立場同士でぶつかると「3月」対「5月」の綱引きになりますが、利害に注目すると「新年度に必須の機能だけ先に出す」のような、両方が納得できる案が見つかります。利害を聞くには「なぜ3月なのですか」「3月に間に合わないと何が困りますか」と、背景を尋ねます。
+BATNA：Best Alternative To a Negotiated Agreement の略で、「交渉がまとまらなかったときの、最善の代わりの道」です。例えば受注側なら「この条件で受けられなければ、範囲を絞った別提案をする」「この案件は辞退する」など。代わりの道を持っていると、無理な条件を飲まずに済みます。
+トレードオフ：第0回のQCDの考え方です。品質（Q）は基本的に落とさない前提で、費用（C）・期日（D）・スコープのどれを動かすかを顧客に選んでもらいます。
+表の例は説明用の架空の話です。</aside>
+</section>
+<section lang="ja" id="sayno">
+<p class="eyebrow">SAYING NO</p>
+<h2>無理な要望への「No」の言い方</h2>
+<div class="grid4">
+<div class="card"><p class="tag cm">1</p><h3>受け止める</h3><p class="body">要望の背景を聞き、言い換えて確認する</p></div>
+<div class="card"><p class="tag cm">2</p><h3>理由は事実で</h3><p class="body">工数・期日・リスクを数字で示す</p></div>
+<div class="card"><p class="tag cm">3</p><h3>代案を2つ以上</h3><p class="body">「これなら可能」を複数用意する</p></div>
+<div class="card"><p class="tag ag">4</p><h3>選んでもらう</h3><p class="body">決めるのは顧客。期限も添える</p></div>
+</div>
+<table class="tbl" style="margin-top:32px">
+<tr><th>避けたい言い方</th><th>伝わる言い方</th></tr>
+<tr><td>「できません」</td><td>「今の期日のままでは難しいです。代わりに、この2つの案ならお応えできます」</td></tr>
+<tr><td>「仕様にないので無理です」</td><td>「合意した範囲の外になります。追加の場合の費用と期日をお出しします」</td></tr>
+<tr><td>「検討します」（そのまま放置）</td><td>「水曜までに、できる範囲と影響をまとめてご回答します」</td></tr>
+</table>
+<aside>「No」を言えないPMは、一時的には顧客に好かれますが、最後に期日や品質を守れず、もっと大きな失望を生みます。大事なのは「No」ではなく「Yes, if（この条件ならできます）」の形で返すことです。
+受け止める：いきなり断ると、相手は「話を聞いてもらえない」と感じます。まず「〇〇を△△までに、というご要望ですね。背景を伺ってもよいですか」と確認します。
+理由は事実で：「大変なので」ではなく「この機能は約15人日の追加で、今の体制だと期日が2週間延びます」のように話します。
+「検討します」は、日本の商習慣では断りの意味に受け取られることもあり、逆に顧客が「やってくれる」と期待することもあります。どちらの誤解も避けるため、回答の期限を必ず添えます。
+【用語をもう一段】スコープクリープ：小さな追加要望が少しずつ積み重なり、いつの間にか範囲が大きく膨らむこと。一つひとつは「これくらいなら」と受けてしまうのが原因です。第9回の変更管理の手続きを通すのが基本の防ぎ方です。</aside>
+</section>
+<section lang="ja" id="claim">
+<p class="eyebrow">COMPLAINT HANDLING</p>
+<h2>クレーム対応の5つの手順</h2>
+<div class="grid5">
+<div class="card"><p class="tag cm">1</p><h3>受け止める</h3><p class="body">話を遮らず最後まで聞く。不便をかけたことにお詫びする</p></div>
+<div class="card"><p class="tag cm">2</p><h3>事実確認</h3><p class="body">いつ・何が・どのくらい。推測で答えず、回答の時刻を約束する</p></div>
+<div class="card"><p class="tag ag">3</p><h3>謝罪の範囲を区別</h3><p class="body">迷惑へのお詫びと、責任の認定は別。原因が分かる前に責任を認めない</p></div>
+<div class="card"><p class="tag cm">4</p><h3>対策と期限</h3><p class="body">すぐできる暫定対応と、根本の対策。それぞれの期限</p></div>
+<div class="card"><p class="tag cm">5</p><h3>フォロー</h3><p class="body">対応後に連絡し、再発防止を報告。記録を残す</p></div>
+</div>
+<div class="quote" style="margin-top:40px">「ご不便をおかけし申し訳ありません」は言ってよい。<span class="hl">「全て当社の責任です」「全額補償します」</span>は、事実と契約を確かめ、社内で決めてから。</div>
+<aside>受け止める：クレームを言う人は、まず「分かってもらいたい」と思っています。途中で反論や説明をすると、内容が正しくても火に油を注ぎます。メモを取りながら最後まで聞き、要点を復唱します。
+事実確認：その場で分からないことを推測で答えると、後で訂正が必要になり、信頼を失います。「〇時までに確認してご連絡します」と、次の連絡の時刻を約束します。
+謝罪の範囲：日本語の「申し訳ありません」は、相手が困っていることへの共感や遺憾の意味でも使えます。一方で「当社の過失です」「損害を補償します」は、契約上の責任を認める発言として扱われる可能性があります。どこまで認めるかは、原因が確定し、上司や法務と確認してから決めます。
+フォロー：対応が終わったら終わりではなく、「その後問題は出ていませんか」と確認すると、クレームが信頼回復の機会になります。
+【用語をもう一段】一次回答と最終回答：一次回答は「受け付けたこと・調査中であること・次の連絡時刻」を伝える早い回答、最終回答は原因と対策を含む回答。分けて出すことで、早さと正確さを両立できます。</aside>
+</section>
+<section lang="ja" id="conflict" class="alt">
+<p class="eyebrow">CONFLICT</p>
+<h2>感情的な相手と、社内のもめごと</h2>
+<div class="grid2">
+<div class="card"><h3>感情的な相手</h3><p class="body">反論より先に感情を受け止める。論点を紙やホワイトボードに書き出し、<b>一緒に見る</b>。その場で約束せず、必要なら時間を置く・複数人で対応する。</p></div>
+<div class="card"><h3>開発と営業の対立</h3><p class="body">立場が違うのは当然と考える。共通の目的（顧客の成功と会社の利益）に戻り、事実とデータで話す。決められなければ上位者に判断を仰ぐ。</p></div>
+<div class="card"><h3>メンバー同士の対立</h3><p class="body">片方の話だけで判断しない。個別に聞いてから同席で話す。人ではなく<b>課題</b>を扱い、決めたルールを記録する。</p></div>
+<div class="card"><h3>エスカレーションの使い方</h3><p class="body">相手を負かすためではなく、決める人に決めてもらうため。上げる前に相手にも「上に判断を仰ぎます」と伝える。</p></div>
+</div>
+<aside>感情的な相手：怒っている人に「落ち着いてください」と言うと逆効果になりがちです。「お困りなのはよく分かります」と感情を受け止めてから、「論点を整理させてください」と書き出します。向かい合って言い合う形から、並んで同じ紙を見る形に変えるのがコツです。暴言や長時間の拘束など、度を越えた場合は一人で抱えず、上司や会社の方針に沿って対応します。
+開発と営業の対立：営業は「受注と顧客満足」、開発は「品質と実現性」に責任を持つので、意見がぶつかるのは自然です。どちらが正しいかではなく、「顧客にとって・会社にとってどれが良いか」を共通の物差しにします。
+メンバー同士：対立の原因が役割分担の曖昧さにあることも多いです。RACIを見直すと解決することがあります。
+エスカレーション：黙って上に上げると、相手は「頭越しにされた」と感じて関係が壊れます。「この点は私たちでは決められないので、双方の上長に判断をお願いしましょう」と、一緒に上げる形が理想です。
+【用語をもう一段】コンフリクト・マネジメント：対立をなくすのではなく、生産的な形で扱うこと。対立への対応の型として「協調（両方の利害を満たす）・妥協・回避・競争・譲歩」の5つに分ける考え方がよく知られています。</aside>
+</section>
+<section lang="ja" id="contract">
+<p class="eyebrow">CONTRACT TYPES</p>
+<h2>契約形態で変わる注意点</h2>
+<table class="tbl">
+<tr><th>観点</th><th>請負契約</th><th>準委任契約</th></tr>
+<tr><td class="rowh">約束するもの</td><td>仕事の完成（成果物を納める）</td><td>業務を行うこと（成果に応じて払う型もある）</td></tr>
+<tr><td class="rowh">仕様変更</td><td>追加費用・期日見直しの対象になりやすい。変更の手続きを厳しく</td><td>体制・時間の範囲で調整しやすい。ただし上限を合意しておく</td></tr>
+<tr><td class="rowh">不具合への責任</td><td>契約不適合責任が論点になりうる</td><td>完成の義務は原則ないが、注意を尽くす義務はある</td></tr>
+<tr><td class="rowh">顧客からの指示</td><td colspan="2">どちらも、顧客が作業者に直接指示を出すと「偽装請負」とみなされるおそれ</td></tr>
+</table>
+<p class="note"><span class="hl">注意：</span>ここに書いたのは一般的な整理です。実際の責任や対応は、必ず<b>契約書の条文</b>と自社の<b>法務部門</b>に確認してください。</p>
+<aside>なぜPMが契約を知る必要があるか：クレームやもめごとの場面で「どこまでが自社の責任か」「追加費用を請求できるか」は、契約形態と契約書の中身で大きく変わります。PMが知らないまま「対応します」と言うと、会社として不利な約束になることがあります。
+請負：成果物を完成させる義務を負います。納品後に、契約の内容に合わない不具合が見つかった場合の責任を「契約不適合責任」と呼びます（2020年施行の改正民法で、以前の「瑕疵担保責任」から考え方が整理されました）。期間や範囲は契約で決めるのが一般的です。
+準委任：業務を行うこと自体に対価が払われる契約で、完成の義務は原則ありません。ただし専門家として注意を尽くす義務（善管注意義務：善良な管理者の注意義務）があります。改正民法では、成果に対して報酬を払う「成果完成型」の準委任も整理されました。アジャイル開発ではこちらが使われることが多いです。
+偽装請負：契約は請負や準委任なのに、顧客が作業者に直接、細かい指示や勤怠管理をしてしまう状態。労働者派遣の法律に違反するおそれがあります。顧客からの要望は、受注側のリーダー経由で受けるのが原則です。
+繰り返しになりますが、個別の判断は必ず契約書と法務部門に確認してください。</aside>
+</section>
+<section lang="ja" id="l11method">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：折衝で気をつけること</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>文書が交渉の土台</h3><ul class="ul"><li>要件定義書と受入基準を先に合意</li><li>「合意した範囲」と「追加」の線を文書で引く</li><li>変更は手続きで受ける</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル</p><h3>優先順位で交渉する</h3><ul class="ul"><li>「何かを入れるなら何かを外す」</li><li>POと毎スプリント期待値を合わせる</li><li>完成の約束でなく、進め方を合意</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>「AIなら安く速く」への対応</h3><ul class="ul"><li>速くなる所・ならない所を説明</li><li>AI利用の範囲を合意し記録</li><li>生成物の品質責任は人が持つ</li></ul></div>
+</div>
+<aside>ウォーターフォール：もめたときに立ち返れるのは、合意した文書です。「言った・言わない」を避けるため、要件定義書と受入基準の承認を必ず取り、変更は第9回の変更管理の手続きで受けます。
+アジャイル：範囲が動くことが前提なので、「全部入れて」という要望には、バックログの優先順位で応えます。期間と人数（＝費用）を固定して、入る機能を調整する、という考え方を最初に合意しておくことが、もめないための一番の準備です。
+AI駆動：顧客が「AIを使うなら半額・半分の期間でできるはず」と期待していることがあります。第8回で見たとおり、速くなるのは主に作る部分で、要件の合意・レビュー・受入テストは速くなりにくいことを、根拠とともに説明します。また、AIの利用を顧客が知らなかった場合、後で不信感やクレームにつながるため、利用範囲は必ず事前に合意して記録します。
+【用語をもう一段】受入基準（Acceptance Criteria）：何を満たせば受け入れる（合格とする）かの条件。アジャイルではユーザーストーリーごとに、ウォーターフォールでは受入テスト計画として定めます。</aside>
+</section>
+<section lang="ja" id="l11adv" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：交渉とコミュニケーションの考え方</h2>
+<div class="grid2">
+<div class="card"><h3>原則立脚型交渉</h3><p class="en">Principled Negotiation</p><p class="body">「ハーバード流交渉術」として知られる考え方。人と問題を分け、立場でなく利害に注目し、複数の選択肢と客観的な基準で決める。</p></div>
+<div class="card"><h3>BATNA と ZOPA</h3><p class="en">BATNA / ZOPA</p><p class="body">BATNA：合意できないときの最善の代わりの道。ZOPA：双方が受け入れられる条件が重なる範囲。</p></div>
+<div class="card"><h3>アサーティブ</h3><p class="en">Assertive Communication</p><p class="body">自分も相手も尊重し、率直に伝える。攻撃的でも、言いなりでもない。「私は〜と考えます」と自分を主語にする。</p></div>
+<div class="card"><h3>期待値マネジメント</h3><p class="en">Expectation Management</p><p class="body">関係者ごとの期待を把握し、早めに・繰り返し調整する。サプライズを作らないことが目標。</p></div>
+</div>
+<aside>原則立脚型交渉：米国ハーバード大学の交渉研究のプロジェクトから広まった考え方で、日本では「ハーバード流交渉術」という名前の本で知られています。詳しく学びたい人は原典の書籍を読んでください。ポイントは、相手を打ち負かすのではなく、お互いの利害を満たす合意を、誰もが納得できる客観的な基準（市場価格、過去の実績、業界の標準など）で決めることです。
+BATNAとZOPA：例えば受注側が「最低でも800万円」、顧客側が「最大で1,000万円まで」と考えていれば、800〜1,000万円がZOPA（合意可能領域）です。自分のBATNAが強い（他の選択肢が良い）ほど、交渉で有利になります。数字は説明用の架空の例です。
+アサーティブ・コミュニケーション：「あなたはいつも遅い」（相手が主語で責める）ではなく、「回答が遅れると、私はテスト開始の日程を守れなくなるのが心配です」（自分が主語）のように伝えます。これをIメッセージと呼びます。
+期待値マネジメント：同じ「予定どおり」でも、部長は「全機能が期日どおり」、現場は「使い方の説明会がある」を期待しているかもしれません。第2回のステークホルダー・エンゲージメントの表と組み合わせて使います。</aside>
+</section>
+<section lang="ja" id="l11work" class="alt">
+<p class="eyebrow">WORK 11</p>
+<h2>演習：クレームメールに返信する</h2>
+<div class="mail">
+<p class="from">差出人：株式会社みどり物流（架空）情報システム課長 ／ 件名：至急 出荷管理画面について</p>
+<p style="margin:0">昨日リリースされた出荷管理画面で、出荷予定の一覧が表示されないと倉庫から苦情が来ています。朝から現場は紙で対応しており、大変困っています。どうなっているのですか。今日中に説明してください。</p>
+</div>
+<div class="workbox" style="margin-top:32px">
+<h3>このメールへの返信文を書いてください（原因はまだ分かっていない前提）</h3>
+<p class="body">クレーム対応の5つの手順に沿って、「受け止め → 確認の状況 → お詫びの範囲 → 対策と次の連絡時刻 → フォロー」を入れます。</p>
+</div>
+<p class="note"><span class="hl">発展課題：</span>同じ件で、社内の上司へのエスカレーションのメールも書いてください（選択肢と推奨案つき）。</p>
+<aside>【解答例】
+件名：Re: 至急 出荷管理画面について（第一報）
+〇〇様　ご連絡ありがとうございます。出荷予定の一覧が表示されず、倉庫の皆さまに紙での対応をお願いする状況となっており、多大なご不便をおかけして申し訳ございません。
+現在、当社で調査を始めております。現時点で分かっていることは、昨日のリリース以降に事象が起きていることです。原因はまだ特定できておりません。
+まずは業務を止めないことを最優先とし、本日15時までに「元の画面に戻す」などの暫定対応が可能かを判断してご連絡いたします。原因と恒久対策は、判明しだいご報告いたします。
+次回のご連絡は本日15時を予定しております。それまでに新しいことが分かりましたら、すぐにお知らせいたします。
+【観点】①最初に相手の困りごとを受け止めているか ②分かっていることと分かっていないことを分けているか ③「不便をかけたこと」へのお詫びにとどめ、原因が分かる前に責任や補償を約束していないか ④次の連絡の時刻を具体的に約束しているか ⑤業務を止めない暫定対応を優先しているか。
+【発展課題の観点】上司へのメールは、事実・影響・選択肢（例：切り戻し／修正版の緊急リリース）・推奨案・上司にお願いしたいこと（顧客への同行、判断など）の順に書きます。
+このメールの会社名・内容は演習用の架空のものです。</aside>
+</section>
+<section lang="ja" id="l11rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイ：フェーズ7で「人との向き合い方」を試す</h2>
+<p class="lead">第10回で立て直しの型、第11回で人との向き合い方の型がそろいました。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ再開：フェーズ7</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">クレーム対応の5つの手順と、「No」の言い方の4つの手順のメモ</p></div>
+<div class="card"><h3>試すこと</h3><p class="body">受け止めてから話す、利害を聞く、代案つきで断る、議事録で締める</p></div>
+<div class="card"><h3>講評の観点</h3><p class="body">謝罪と責任を区別できたか。立場でなく利害で合意できたか</p></div>
+</div>
+<aside>すでにフェーズ7を終えている場合は、「フェーズ7」と送ってもう一度挑戦するのもおすすめです。同じ場面でも、型を知ってから臨むと、相手の反応が変わることを体感できます。
+クレームやもめごとの場面では、顧客役のClaudeが感情的になることもあります。あくまで練習なので、思い切って型を試してください。途中で「講師に質問」と送れば、いつでも講師に戻って相談できます。</aside>
+</section>
+<section lang="ja" id="l12" class="dark" style="justify-content:center">
+<p class="lessonno">12</p>
+<p class="eyebrow">LESSON 12</p>
+<h1>サービスマネジメント</h1>
+<p class="lead" style="margin-top:24px">作って終わりではなく、使われ続けて初めて価値になる</p>
+<aside>第12回のゴール：プロジェクトとサービスの違いを説明できること。SLA・SLO・SLIを使い分けられること。障害対応の6つの流れに沿って動き、障害報告書を書けること。運用への引き継ぎで準備するものを言えること。
+【用語】ITサービスマネジメント（ITSM）：ITを「サービス」として利用者に届け、品質を保ち、改善し続けるための管理の考え方です。</aside>
+</section>
+<section lang="ja" id="svc">
+<p class="eyebrow">PROJECT VS SERVICE</p>
+<h2>プロジェクトとサービスの違い</h2>
+<table class="tbl">
+<tr><th>観点</th><th>プロジェクト</th><th>サービス</th></tr>
+<tr><td class="rowh">期間</td><td>始まりと終わりがある</td><td>続く（終わるのは廃止のとき）</td></tr>
+<tr><td class="rowh">ゴール</td><td>決めた成果物を期日までに作る</td><td>約束した品質で使える状態を保つ</td></tr>
+<tr><td class="rowh">成功の物差し</td><td>QCDの達成</td><td>稼働率・応答時間・問い合わせ対応・満足度</td></tr>
+<tr><td class="rowh">主な仕事</td><td>計画・推進・変更管理</td><td>監視・障害対応・問い合わせ・改善</td></tr>
+<tr><td class="rowh">チーム</td><td>期間限定で集まる</td><td>運用・保守のチームが続く</td></tr>
+</table>
+<div class="quote" style="margin-top:40px">利用者にとって価値が生まれるのは、リリースの<span class="hl">後</span>です。PMは「作り終わった後」まで設計する責任があります。</div>
+<aside>開発者はプロジェクトの側にいることが多いので、リリースがゴールに見えがちです。しかし顧客にとっては、リリースはスタートです。リリース後に止まる、遅い、問い合わせ先が分からない、となれば、プロジェクトがQCDを守っても顧客の評価は下がります。
+SIの受託開発では、開発プロジェクトと保守・運用契約が別になることが多く、「作るチーム」と「回すチーム」が分かれます。自社サービスやSaaSでは、同じチームが作りながら回すことが多くなります（後の「手法別」で扱います）。
+【用語をもう一段】運用と保守：運用はシステムを日々動かす仕事（監視、バックアップ、問い合わせ対応など）、保守はシステムを直したり改善したりする仕事（不具合修正、小さな改修、ソフトウェアの更新など）。現場では「運用保守」とまとめて呼ぶこともあります。</aside>
+</section>
+<section lang="ja" id="itil" class="alt">
+<p class="eyebrow">ITIL</p>
+<h2>ITILの考え方と主なプラクティス</h2>
+<p class="lead">ITILは、ITサービスマネジメントの<b>良い実践例を集めた体系</b>。最新の版では「価値を利用者と一緒につくる」ことを中心に整理されています。</p>
+<div class="grid5">
+<div class="card"><h3>インシデント管理</h3><p class="body">いま起きている障害から、できるだけ早く復旧させる</p></div>
+<div class="card"><h3>問題管理</h3><p class="body">障害の根本原因を突き止め、再発を防ぐ</p></div>
+<div class="card"><h3>変更実現</h3><p class="body">変更のリスクを評価し、安全に本番へ入れる</p></div>
+<div class="card"><h3>サービスレベル管理</h3><p class="body">品質の目標を合意し、測って報告する</p></div>
+<div class="card"><h3>サービスデスク</h3><p class="body">利用者の窓口。問い合わせや依頼を受ける</p></div>
+</div>
+<p class="note">一番大事なのは<span class="hl">インシデントと問題の区別</span>。「とにかく直す」と「二度と起こさない」は、別の仕事として管理します。</p>
+<aside>ITIL（アイティル）：もともとは英国政府が、ITサービスの管理方法をまとめたのが始まりです。2026年にITIL（バージョン5）が公表されましたが、ITIL 4も並行して使われています。ITIL 4では、手順の決まりよりも「価値」「原則」「プラクティス（実践の領域）」を中心に整理されています。プラクティスは他にも多数あり、ここでは基本の5つだけを紹介しています。くわしくは公式の書籍や資格の教材で確認してください。
+インシデントと問題：インシデントは「サービスが止まった・遅い」などの出来事そのもの。問題はその根本原因です。例えば「毎月末に予約画面が遅くなる」なら、毎回の遅延がインシデント、その原因（例：月末の集計処理と重なる）が問題です。インシデント管理では再起動などで早く復旧させ、問題管理で処理の時間をずらすなどの恒久対策を打ちます。
+変更実現（Change Enablement）：以前の版では「変更管理」と呼ばれていました。本番環境への変更は障害の大きな原因の一つなので、影響とリスクを評価し、承認と切り戻しの手順を用意してから実施します。
+【用語をもう一段】サービスリクエスト：障害ではない「依頼」（パスワードの再発行、アカウント追加など）。インシデントと分けて受け付けると、本当の障害の対応が埋もれません。</aside>
+</section>
+<section lang="ja" id="sla">
+<p class="eyebrow">SERVICE LEVELS</p>
+<h2>SLA・SLO・SLI の違い</h2>
+<div class="grid3">
+<div class="card cmc"><h3>SLI：測る指標</h3><p class="en">Service Level Indicator</p><p class="body">実際に測る値。例：予約APIのうち、1秒以内に応答できた割合</p></div>
+<div class="card agc"><h3>SLO：目標</h3><p class="en">Service Level Objective</p><p class="body">チームで目指す値。例：月間で99.9%以上</p></div>
+<div class="card wfc"><h3>SLA：顧客との約束</h3><p class="en">Service Level Agreement</p><p class="body">契約で約束する値。守れないと返金などの取り決め。例：月間稼働率99.5%</p></div>
+</div>
+<table class="tbl" style="margin-top:32px">
+<tr><th>月間稼働率（30日の月）</th><th class="ctr">99%</th><th class="ctr">99.5%</th><th class="ctr">99.9%</th><th class="ctr">99.99%</th></tr>
+<tr><td class="rowh">許される停止時間の目安</td><td class="ctr">約7.2時間</td><td class="ctr">約3.6時間</td><td class="ctr">約43分</td><td class="ctr">約4.3分</td></tr>
+</table>
+<aside>3つの関係：SLIで測り、SLOを目標にし、SLAで約束します。SLAはSLOより少し緩く設定するのが普通です。目標（SLO）をぎりぎり守れなかったときに、すぐ契約違反（SLA違反）にならないよう、余裕を持たせるためです。
+停止時間の計算：30日は720時間です。稼働率99%なら止まってよいのは1%で7.2時間、99.9%なら0.1%で0.72時間＝約43分です。「9」が1つ増えるたびに許される停止時間は10分の1になり、実現の費用は大きく上がります。顧客が「止まらないシステム」を求めたときは、この表を使って、費用と稼働率の釣り合いを話し合います。
+注意点：稼働率の計算に「計画停止（メンテナンス）を含めるか」「どこから測るか」は、SLAの中で明確に決めておかないと、もめる原因になります。
+【用語をもう一段】非機能要件のうち、可用性（止まらないこと）・性能（速さ）の目標は、要件定義の段階からSLOの形で決めておくと、運用につながりやすくなります。</aside>
+</section>
+<section lang="ja" id="incident">
+<p class="eyebrow">INCIDENT RESPONSE</p>
+<h2>障害対応の6つの流れ</h2>
+<div class="grid3" style="gap:40px 40px">
+<div class="phase"><p class="pnum">1</p><div><p class="ph3">検知</p><p class="body">監視の通知や利用者の問い合わせで気づく。誰がいつ気づいたかを記録</p></div></div>
+<div class="phase"><p class="pnum">2</p><div><p class="ph3">初動</p><p class="body">影響範囲と緊急度を判断し、対応の指揮をとる人を決める</p></div></div>
+<div class="phase"><p class="pnum now">3</p><div><p class="ph3">連絡</p><p class="body">決めた経路で第一報。分からないことは「調査中」とし、次の連絡時刻を約束</p></div></div>
+<div class="phase"><p class="pnum now">4</p><div><p class="ph3">暫定対処</p><p class="body">まず復旧。切り戻し・再起動・回避策で業務を再開させる</p></div></div>
+<div class="phase"><p class="pnum">5</p><div><p class="ph3">恒久対策</p><p class="body">根本原因を直し、同じ種類の問題がほかにないかも点検する</p></div></div>
+<div class="phase"><p class="pnum">6</p><div><p class="ph3">報告</p><p class="body">障害報告書で経緯・原因・対策を伝え、再発防止を最後まで追う</p></div></div>
+</div>
+<div class="quote" style="margin-top:48px">第一報は、完璧な情報より<span class="hl">早さ</span>。原因究明より<span class="hl">業務の再開</span>が先です。</div>
+<aside>初動：障害対応で一番混乱するのは「誰が仕切るのか」が決まっていないときです。全員が調査に飛びつき、顧客への連絡が誰からも出ない、ということがよく起きます。指揮役（インシデントコマンダー）、調査役、連絡役を分けるのが定石です。
+連絡：第一報の目安の時間（例：検知から30分以内など）や、連絡先の一覧は、運用設計の段階で決めておきます。第一報には「発生時刻・影響（何が使えないか）・現在の対応・次の連絡時刻」を入れます。
+暫定対処：直前にリリースや設定変更をしていたなら、まず元に戻す（切り戻し）のが最も早い復旧方法であることが多いです。原因の調査は、業務が戻ってから落ち着いて行います。ただし調査に必要なログなどの証拠は、復旧前に保存しておきます。
+【用語をもう一段】インシデントコマンダー：障害対応の指揮をとる役割。自分では手を動かさず、状況の把握・判断・役割分担に集中します。重大度（Severity、略してSev）：障害の深刻さのランク。Sev1が最も重大、のように定め、ランクごとに連絡先や対応時間を決めます。</aside>
+</section>
+<section lang="ja" id="report" class="alt">
+<p class="eyebrow">INCIDENT REPORT</p>
+<h2>障害報告書の書き方</h2>
+<div class="grid2" style="grid-template-columns:7fr 6fr;gap:40px">
+<div class="card"><h3>基本の8項目</h3>
+<div class="grid2" style="gap:0 24px">
+<ol class="ul"><li>概要（一文で）</li><li>発生・復旧の日時</li><li>影響範囲</li><li>経緯（時系列）</li></ol>
+<ol class="ul" start="5"><li>原因（直接・根本）</li><li>暫定対処</li><li>恒久対策と期限</li><li>再発防止策</li></ol>
+</div></div>
+<div class="card"><h3>書くときのコツ</h3><ul class="ul"><li>事実と推測を分ける</li><li>時刻は分単位で書く</li><li>個人を責めない書き方</li><li>「注意を徹底」で終わらせない</li><li>専門用語は顧客向けに言い換え</li></ul></div>
+</div>
+<div class="quote" style="margin-top:40px">「担当者に注意を徹底させます」は対策ではありません。<span class="hl">仕組みで防ぐ</span>（自動チェック、手順の見直し、二人での確認など）まで書きます。</div>
+<aside>概要：忙しい役員が最初の一文だけ読んでも分かるように、「いつ、何が、どのくらいの時間、誰に影響したか」を一文で書きます。
+影響範囲：利用者数、件数、止まった業務、金額への影響など、分かる範囲で数字にします。不明なものは「調査中（〇日までに報告）」と書きます。
+原因：直接原因（例：設定値の誤り）と根本原因（例：設定変更のレビュー手順がなかった）を分けます。根本原因まで書かないと、再発防止策が「注意する」になってしまいます。
+恒久対策と再発防止策：恒久対策はその障害を直すこと、再発防止策は同じ種類の障害が起きない仕組みを作ることです。それぞれに担当と期限を書き、完了まで追跡します。
+個人を責めない：報告書に担当者の個人名を出して責めると、次から報告が遅れたり隠されたりします。役割名（作業担当者など）で書き、仕組みの問題として扱います。</aside>
+</section>
+<section lang="ja" id="ops">
+<p class="eyebrow">OPERATIONS DESIGN</p>
+<h2>運用設計と引き継ぎで準備する4つのもの</h2>
+<div class="grid4">
+<div class="card"><h3>運用手順書</h3><p class="body">日次・月次の作業、障害時の手順、問い合わせ対応の手順</p></div>
+<div class="card"><h3>監視</h3><p class="body">何を、どの値を超えたら、誰に知らせるか</p></div>
+<div class="card"><h3>体制</h3><p class="body">担当者と連絡先、夜間・休日の対応、エスカレーションの経路</p></div>
+<div class="card"><h3>保守契約</h3><p class="body">対応する時間帯と範囲、費用、SLA</p></div>
+</div>
+<div class="quote" style="margin-top:40px">運用設計は「最後にやる作業」ではありません。<span class="hl">要件定義の段階から</span>非機能要件として決め始め、引き継ぎの期間も計画に入れます。</div>
+<aside>運用手順書：運用チームが開発者に聞かなくても作業できる状態がゴールです。手順書を作ったら、実際に運用担当者に手順どおりに作業してもらい、迷うところを直します（運用テスト）。
+監視：「CPU使用率が高い」などの機械の状態だけでなく、「予約が完了できているか」のような利用者から見た状態（外形監視）も監視するのがポイントです。通知が多すぎると誰も見なくなる（アラート疲れ）ので、本当に人が動くべきものだけを通知します。
+体制：夜間や休日に障害が起きたとき、誰に連絡が行き、誰が判断するのかを決めます。顧客側の連絡先も必要です。
+保守契約：開発プロジェクトの契約とは別に結ぶことが多いです。「平日9〜18時の対応」「障害の調査は含むが改修は別料金」など、範囲を明確にしておかないと、リリース後にもめる原因になります。
+【用語をもう一段】ランブック（Runbook）：障害や定型作業ごとの具体的な対応手順書。ハイパーケア：リリース直後の一定期間、開発チームも厚めに張り付いて、問題にすぐ対応する期間のことです。</aside>
+</section>
+<section lang="ja" id="l12method">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：運用とのつなぎ方</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>リリース後に引き継ぐ</h3><ul class="ul"><li>運用テストと引き継ぎ期間を計画に入れる</li><li>旧システムとの並行稼働を検討</li><li>直後はハイパーケアで手厚く</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル・DevOps</p><h3>作った人も運用する</h3><ul class="ul"><li>小さく頻繁に出し、すぐ戻せるように</li><li>SREで運用をエンジニアリング</li><li>エラーバジェットで速さと安定を調整</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>AIで監視と切り分け</h3><ul class="ul"><li>ログの要約、通知の一次切り分け</li><li>手順書や報告書の下書き</li><li>本番の操作は人が承認する</li></ul></div>
+</div>
+<aside>ウォーターフォール：開発チームと運用チームが分かれるため、引き継ぎの質がサービスの品質を左右します。引き継ぎ資料を渡すだけでなく、運用チームに実際に手順を試してもらう期間を計画に入れます。
+アジャイル・DevOps：DevOpsは開発（Development）と運用（Operations）を一体で考える文化と仕組みです。「作った人が運用する（You build it, you run it）」という考え方で、障害の痛みが開発にも伝わり、運用しやすい作りになっていきます。CI/CD（変更を自動でテストし、自動で本番に出す仕組み）で小さく頻繁に出すと、一回のリリースの失敗が小さくなります。
+SRE（Site Reliability Engineering）：Googleが提唱した、ソフトウェアエンジニアリングの手法で運用の信頼性を高める考え方です。手作業の運用（トイル）を自動化で減らすことも重視します。
+AI駆動：AIは大量のログやアラートを読んで要点をまとめるのが得意です。一方で、もっともらしい誤った原因を示すこともあります（ハルシネーション）。AIの判断はあくまで候補として扱い、本番環境の操作は人が確認・承認します。また、ログに個人情報が含まれる場合、どこまでAIに渡してよいかを事前に決めておきます。</aside>
+</section>
+<section lang="ja" id="l12adv" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：信頼性を数字で扱う</h2>
+<div class="grid2">
+<div class="card"><h3>MTBF と MTTR</h3><p class="en">Mean Time Between Failures / To Recovery</p><p class="body">MTBF：故障から次の故障までの平均時間（長いほど良い）。MTTR：復旧までの平均時間（短いほど良い）。</p></div>
+<div class="card"><h3>エラーバジェット</h3><p class="en">Error Budget</p><p class="body">SLOが許す失敗の量。99.9%なら月に約43分。使い切ったら、新機能より安定化を優先する。</p></div>
+<div class="card"><h3>ポストモーテム</h3><p class="en">Postmortem</p><p class="body">大きな障害の後の、責めない振り返り。時系列・原因・学び・アクションを文書にして共有する。</p></div>
+<div class="card"><h3>ナレッジ管理</h3><p class="en">Knowledge Management</p><p class="body">既知の不具合・回避策・よくある質問を記録し、誰でも探せるようにする。同じ調査を繰り返さない。</p></div>
+</div>
+<aside>MTBFとMTTR：可用性（稼働率）は MTBF ÷（MTBF＋MTTR）で表せます。つまり稼働率を上げるには、壊れにくくする（MTBFを延ばす）か、早く直す（MTTRを縮める）かの2つの道があります。現代のサービス運用では、障害をゼロにするのは難しいので、MTTRを縮める（早く気づき、早く戻す）ことが重視されています。
+エラーバジェット：SLOが99.9%なら、残りの0.1%は「失敗してもよい予算」です。予算が残っていれば新機能のリリースを積極的に進め、使い切りそうなら変更を控えて安定化に力を注ぎます。開発チーム（速く出したい）と運用チーム（止めたくない）の対立を、数字で調整する仕組みです。
+ポストモーテム：第10回の「責めない振り返り」と同じ考え方です。サービスの障害では、検知・初動・連絡・復旧の各段階で何分かかったかを時系列で並べると、MTTRを縮める改善点が見つかります。
+ナレッジ管理：ITILでは、原因は分かっているがまだ直していない不具合を「既知のエラー」として記録し、回避策とともにサービスデスクに共有します。問い合わせ対応が早くなります。</aside>
+</section>
+<section lang="ja" id="l12work" class="alt">
+<p class="eyebrow">WORK 12</p>
+<h2>演習：障害報告書を書く</h2>
+<div class="workbox">
+<h3>架空の障害（あるネット通販サイト）</h3>
+<p class="body">19:00 決済サービスの接続先の設定を変更 → 直後から注文の確定ができなくなる → 19:20 利用者からの問い合わせで気づく → 19:35 顧客へ第一報 → 20:10 設定を元に戻す → 20:20 復旧を確認。失敗した注文の件数は調査中。</p>
+</div>
+<div class="grid3" style="margin-top:32px">
+<div class="card"><p class="tag cm">課題1</p><p class="body">基本の8項目で、顧客向けの障害報告書を書く</p></div>
+<div class="card"><p class="tag cm">課題2</p><p class="body">直接原因と根本原因を分け、仕組みでの再発防止策を書く</p></div>
+<div class="card"><p class="tag ag">課題3</p><p class="body">「検知が20分遅れた」理由と、監視の改善案を書く</p></div>
+</div>
+<p class="note"><span class="hl">発展課題：</span>MTTRを縮める改善案を、検知・初動・復旧の段階ごとに1つずつ挙げてください。</p>
+<aside>【解答例の観点】
+概要の例：「〇月〇日19:00〜20:20の約80分間、設定変更の誤りにより、ネット通販サイトで注文の確定ができない状態となりました。」
+影響範囲：注文できなかった時間帯（80分）と、失敗した注文の件数（調査中、〇日までに報告）。決済の二重引き落としなど、二次的な影響がないかの確認も書きます。
+原因：直接原因は「決済サービスの接続先の設定誤り」。根本原因の例は「設定変更に、別の人による確認と、変更後の動作確認の手順がなかった」「注文の失敗を検知する監視がなかった」。
+再発防止策の例：設定変更は二人で確認する／変更後に注文のテストを必ず行う手順を追加する／設定値の自動チェックを入れる。
+課題3：監視が「サーバーが動いているか」だけで、「注文が成功しているか」を見ていなかったため、利用者の問い合わせまで気づけなかった、と考えられます。注文成功率の監視（外形監視）を入れ、一定以下になったら通知する案が有効です。
+発展課題の例：検知＝注文成功率の監視。初動＝設定変更の直後は担当者が数十分見守るルール。復旧＝変更前の設定をすぐ戻せる切り戻し手順を事前に用意。
+このシナリオは演習用の架空のものです。</aside>
+</section>
+<section lang="ja" id="l12rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイ：フェーズ8「リリース判定」・9「運用移行」</h2>
+<p class="lead">作ったものを世に出し、運用に引き渡すまでをPMとして進めます。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ再開：フェーズ8</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">リリースの判定基準、運用設計の4つのもの、SLAの考え方のメモ</p></div>
+<div class="card"><h3>試すこと</h3><p class="body">基準で出す・出さないを決める、運用体制と保守範囲を合意する</p></div>
+<div class="card"><h3>講評の観点</h3><p class="body">雰囲気で判定しなかったか。リリース後まで設計できたか</p></div>
+</div>
+<aside>フェーズ8では、残っている不具合やリスクを踏まえて「リリースしてよいか」を顧客と判定します。第6回・第9回の内容と、第10回のトリアージ（A・B・Cの区分）が役立ちます。フェーズ9では、運用への引き継ぎと、プロジェクト全体の振り返りを行います。フェーズ9まで終えたら、第13回の総合演習に進んでください。</aside>
+</section>
+<section lang="ja" id="l13" class="dark" style="justify-content:center">
+<p class="lessonno">13</p>
+<p class="eyebrow">LESSON 13</p>
+<h1>まとめ・総合演習</h1>
+<p class="lead" style="margin-top:24px">学んだ型を、明日からの習慣に変える</p>
+<aside>第13回のゴール：全14回の要点を一言ずつ言えること。PMとしての毎日・毎週・フェーズごとの習慣を決めること。第0回の自己チェックをもう一度行い、自分の変化と次の課題を言葉にすること。</aside>
+</section>
+<section lang="ja" id="recap">
+<p class="eyebrow">RECAP</p>
+<h2>全14回を一言で振り返る</h2>
+<table class="tbl">
+<tr><th>回</th><th>一言まとめ</th><th>回</th><th>一言まとめ</th></tr>
+<tr><td class="rowh">0</td><td>「作る人」から「作れる状態をつくる人」へ</td><td class="rowh">7</td><td>短い周期で届け、振り返って直す</td></tr>
+<tr><td class="rowh">1</td><td>案件に合わせて、固い所と柔らかい所を決める</td><td class="rowh">8</td><td>作る速さより、確かめる仕組みを厚く</td></tr>
+<tr><td class="rowh">2</td><td>目的・スコープ・決める人を最初に固める</td><td class="rowh">9</td><td>起きる前に備え、変更は手続きで受ける</td></tr>
+<tr><td class="rowh">3</td><td>作る以外の作業まで、漏れなく出す</td><td class="rowh">10</td><td>隠さず早く。止血してから再計画</td></tr>
+<tr><td class="rowh">4</td><td>見積りは、根拠と前提をセットで示す</td><td class="rowh">11</td><td>立場でなく利害で。記録を残して合意</td></tr>
+<tr><td class="rowh">5</td><td>依存関係とバッファで、現実的な計画に</td><td class="rowh">12</td><td>価値はリリース後に生まれる</td></tr>
+<tr><td class="rowh">6</td><td>予定と実績の差を、数字で早く見る</td><td class="rowh">13</td><td>型を習慣に変える</td></tr>
+</table>
+<aside>各回の一言は、講義の内容を思い出すための「見出し」です。忘れていた回があれば、その回の資料に戻って読み直してください。
+おすすめの使い方：この表を見ながら、各回について「自分の現場で一番使えそうなこと」を1つずつ書き出してみてください。14個そろうと、自分専用のマネジメントの手引きになります。</aside>
+</section>
+<section lang="ja" id="habits" class="alt">
+<p class="eyebrow">HABITS</p>
+<h2>PMとして身につけたい習慣</h2>
+<div class="grid3">
+<div class="card"><p class="tag cm">毎日</p><h3>小さく確かめる</h3><ul class="ul"><li>朝に「今日決めること」を3つ書く</li><li>朝会でチームの状況をつかむ</li><li>課題一覧を更新する</li><li>決まったことはその日に記録</li></ul></div>
+<div class="card"><p class="tag ag">毎週</p><h3>数字で見て伝える</h3><ul class="ul"><li>進捗を数字で確認して報告</li><li>リスク一覧を見直す</li><li>顧客と期待値を合わせる</li><li>メンバーと1on1</li></ul></div>
+<div class="card"><p class="tag wf">フェーズごと</p><h3>立ち止まって直す</h3><ul class="ul"><li>計画とベースラインを見直す</li><li>振り返りで続ける・やめる・試す</li><li>関係者の関与度を見直す</li><li>学びをチェックリストに足す</li></ul></div>
+</div>
+<aside>マネジメントは、一度の大きな判断よりも、小さな確認の積み重ねで決まります。最初から全部はできないので、各列から1つずつ選び、1か月続けてみるのがおすすめです。
+【用語をもう一段】KPT（ケプト）：振り返りの型の一つで、Keep（続けること）・Problem（問題）・Try（試すこと）の3つに分けて出します。「続ける・やめる・試す」に分ける型（Start / Stop / Continue）もあります。どちらも、責める場ではなく次の行動を決める場にするのがポイントです。</aside>
+</section>
+<section lang="ja" id="selfcheck">
+<p class="eyebrow">SELF CHECK</p>
+<h2>自己チェック：第0回の10項目をもう一度</h2>
+<div class="workbox">
+<h3>1（できない）〜5（自信あり）で採点し、第0回の点と並べてください</h3>
+<div class="grid2" style="gap:8px 48px">
+<ol class="ul">
+<li>プロジェクトの目的を一文で説明できる</li>
+<li>やらないこと（スコープ外）を顧客と合意できる</li>
+<li>作業を漏れなく洗い出せる</li>
+<li>根拠を示して見積りを説明できる</li>
+<li>遅れの兆候に早めに気づける</li>
+</ol>
+<ol class="ul" start="6">
+<li>悪いニュースをすぐ上司・顧客に伝えられる</li>
+<li>顧客の無理な要望に代案を出せる</li>
+<li>メンバーに仕事を任せ切れる</li>
+<li>会議を時間内に結論まで導ける</li>
+<li>決まったことを記録し、共有できる</li>
+</ol>
+</div>
+</div>
+<p class="note">上がった項目は「何がきっかけで上がったか」を、上がらなかった項目は「次に何を練習するか」を、1行ずつ書いてください。</p>
+<aside>点数が上がったかどうかより、「なぜ上がったか・なぜ上がらなかったか」を言葉にすることが大切です。結果をチャットで共有してもらえれば、伸びていない項目に合わせて、ロールプレイの場面を追加で用意できます。
+例：「6. 悪いニュースを伝える」が上がったなら、きっかけは第10回の4つの順番かもしれません。「8. 任せ切る」が上がらなかったなら、次は実際の業務で小さな作業を1つ任せ、結果を待つ練習をします。</aside>
+</section>
+<section lang="ja" id="next">
+<p class="eyebrow">NEXT STEPS</p>
+<h2>次に学ぶこと</h2>
+<div class="grid4" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+<div class="card wfc"><h3>PMP</h3><p class="body">PMIによる国際的なプロジェクトマネジメントの資格</p></div>
+<div class="card wfc"><h3>プロジェクト<br>マネージャ試験</h3><p class="body">IPAが実施する国家試験。論述式の問題もある</p></div>
+<div class="card cmc"><h3>ITIL 4 ファンデーション</h3><p class="body">ITサービスマネジメントの入門資格</p></div>
+<div class="card agc"><h3>スクラム関連の<br>認定</h3><p class="body">スクラムマスターやプロダクトオーナー向けの認定</p></div>
+</div>
+<div class="quote" style="margin-top:40px">資格は地図、現場は道。小さな案件を<span class="hl">任せてもらう</span>、先輩PMの会議に<span class="hl">同席する</span>、振り返りを<span class="hl">書き続ける</span>。これが一番の近道です。</div>
+<p class="note">受験の条件・費用・試験の内容は変わることがあります。必ず各団体の公式サイトで最新の情報を確認してください。</p>
+<aside>PMP（Project Management Professional）：米国のPMIが認定する資格で、PMBOKガイドの考え方が土台です。受験には実務経験や研修の受講などの条件があります。
+プロジェクトマネージャ試験：情報処理技術者試験の一区分で、高度試験の一つです。日本の現場に即した事例をもとに、論述で自分の経験を書く問題があるのが特徴です。
+ITIL 4 ファンデーション：ITILの基本的な用語と考え方を問う入門の資格です（2026年にバージョン5の資格も始まっているため、どちらを受けるか公式サイトで確認してください）。第12回の内容をもっと体系的に学びたい人に向いています。
+スクラム関連の認定：複数の団体がそれぞれの認定を出しています（研修の受講が必要なもの、試験だけのものなど）。どれを選ぶかは、職場で求められているものや学びたい役割で決めます。
+どの資格も、内容や条件は改定されることがあるため、ここでは名前の紹介にとどめています。</aside>
+</section>
+<section lang="ja" id="final" class="alt">
+<p class="eyebrow">FINAL WORK</p>
+<h2>総合演習：ロールプレイを通しで振り返る</h2>
+<div class="grid3">
+<div class="workbox"><p class="tag cm">STEP 1</p><h3>講評を読み返す</h3><p class="body">フェーズ1〜9の講評から、良かった点と改善点を1行ずつ書き出す</p></div>
+<div class="workbox"><p class="tag cm">STEP 2</p><h3>もう一度挑戦する</h3><p class="body">一番難しかったフェーズを選び、「フェーズ〇」と送って再挑戦する</p></div>
+<div class="workbox"><p class="tag ag">STEP 3</p><h3>自分の型をまとめる</h3><p class="body">報告・クレーム・障害対応などの型を、A4一枚の手引きにまとめる</p></div>
+</div>
+<p class="quote" style="font-size:36px;font-weight:700;margin-top:40px">講師に質問：全フェーズの総合振り返りをお願いします</p>
+<p class="note"><span class="hl">発展課題：</span>同じ案件を別の手法（ウォーターフォール ⇔ アジャイル）で進めていたら、どのフェーズで何が変わったかを書き比べてください。</p>
+<aside>総合演習のねらいは、9つのフェーズを「点」ではなく「線」で見ることです。例えば、フェーズ7で苦労した原因が、フェーズ2でスコープを曖昧にしたことにあった、というように、前のフェーズの判断が後のフェーズに響くことに気づけると、PMとしての見通しが一段上がります。
+A4一枚の手引きには、例えば「悪い報告の4つの順番」「クレーム対応の5つの手順」「障害対応の6つの流れ」「自分が陥りやすい失敗と、その対策」などを入れます。実際の現場で迷ったときに見返せる、自分専用のカードにしてください。
+【発展課題の観点】アジャイルで進めていたら、フェーズ6（仕様変更）は「変更管理の手続き」ではなく「バックログの並べ替え」で受けることになり、フェーズ8（リリース判定）は一度きりの判定ではなく、段階的なリリースになっていたかもしれません。</aside>
+</section>
+<section lang="ja" id="closing" class="dark" style="justify-content:center">
+<p class="eyebrow">CLOSING</p>
+<h1>完璧なPMはいない</h1>
+<p class="big" style="margin-top:40px">いるのは、早く気づき、正直に伝え、<br><span class="hl">一緒に決められる</span>PMです。</p>
+<p class="lead" style="margin-top:40px">この講座は、実践して足りないところを足していくための土台です。<br>ロールプレイと現場で、たくさん試してください。</p>
+<aside>全14回、お疲れさまでした。マネジメントは、知識を覚えたら終わりではなく、場数で身につくものです。ロールプレイは何度でも繰り返せるので、苦手な場面ほど繰り返し練習してください。
+一通り終えたら、自己チェックで点が低かった項目や、ロールプレイで詰まった場面を挙げてもらえれば、それに合わせた追加の講義や演習を用意できます。</aside>
+</section></div></div>
+<div id="notes"></div>
+<div id="bar"><a href="../index.html">トップ</a><button id="prev">◀ 前へ</button><span id="cnt"></span><button id="next">次へ ▶</button><button id="tn">解説ノート表示</button></div>
+<script>
+const secs=[...document.querySelectorAll('#wrap section')];let i=0;
+const h=parseInt(location.hash.slice(1))-1;if(h>=0&&h<secs.length)i=h;
+function fit(){const st=document.getElementById('stage'),nb=document.body.classList.contains('shownotes');
+ const bh=innerHeight-48-(nb?Math.min(innerHeight*.3,document.getElementById('notes').offsetHeight):0);
+ const s=Math.min(innerWidth/1920,bh/1080);const w=document.getElementById('wrap');
+ w.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((bh-1080*s)/2)+'px) scale('+s+')';st.style.bottom=(innerHeight-bh)+'px';}
+function show(n){i=Math.max(0,Math.min(secs.length-1,n));secs.forEach((s,k)=>s.classList.toggle('cur',k==i));
+ document.getElementById('cnt').textContent=(i+1)+' / '+secs.length;
+ const a=secs[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent.trim():'(ノートなし)';
+ history.replaceState(null,'','#'+(i+1));fit();}
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('next').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('tn').onclick=e=>{e.stopPropagation();document.body.classList.toggle('shownotes');e.target.textContent=document.body.classList.contains('shownotes')?'解説ノート非表示':'解説ノート表示';fit()};
+document.getElementById('stage').onclick=e=>{const r=innerWidth;show(e.clientX<r*.25?i-1:i+1)};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key=='Home')show(0);else if(e.key=='End')show(secs.length-1);else if(e.key=='n')document.getElementById('tn').click()});
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1))-1;if(h!=i)show(h)});
+document.fonts&&document.fonts.ready.then(fit);show(i);
+</script></body></html>

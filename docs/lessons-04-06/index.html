@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>マネジメント基礎講座 第4〜6回</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>section{padding:128px;background:#F7F5F0;color:#1B2A41;font-family:'Noto Sans JP',Arial,sans-serif;display:flex;flex-direction:column;}
+section.alt{background:#E8EDF3;}
+section.dark{background:#1B2A41;color:#F7F5F0;}
+.eyebrow{font-size:26px;font-weight:700;color:#B4561A;letter-spacing:0.08em;margin:0 0 12px;}
+.dark .eyebrow{color:#F2A65A;}
+h1{font-size:96px;font-weight:900;line-height:1.25;margin:0;}
+h2{font-size:56px;font-weight:700;line-height:1.3;margin:0 0 40px;}
+.lead{font-size:32px;line-height:1.6;color:#3E4C5E;margin:0 0 32px;}
+.dark .lead{color:#C9D6E3;}
+.body{font-size:26px;line-height:1.6;color:#3E4C5E;margin:0;}
+.dark .body{color:#C9D6E3;}
+.ul{font-size:26px;line-height:1.6;color:#3E4C5E;margin:0;padding-left:1.2em;}
+.dark .ul{color:#C9D6E3;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px;}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;}
+.card{background:#FDFCFA;border-radius:16px;padding:32px 36px;box-shadow:0 2px 0 #D5DCE4;}
+
+
+.dark .card{background:#26395A;box-shadow:none;}
+.card h3{font-size:32px;font-weight:700;line-height:1.35;margin:0 0 12px;color:#1B2A41;}
+.dark .card h3{color:#F7F5F0;}
+.card.wfc{border-top:10px solid #2E5C8A;}
+.card.agc{border-top:10px solid #B4561A;}
+.card.aic{border-top:10px solid #5E4A92;}
+.tag{display:inline-block;font-size:24px;font-weight:700;padding:4px 18px;border-radius:999px;color:#F7F5F0;margin:0 0 14px;}
+.wf{background:#2E5C8A;}.ag{background:#B4561A;}.ai{background:#5E4A92;}.cm{background:#3E4C5E;}
+.tbl{width:100%;border-collapse:collapse;font-size:24px;}
+.tbl th{background:#1B2A41;color:#F7F5F0;padding:14px 18px;text-align:left;font-weight:700;}
+.tbl td{padding:12px 18px;border-bottom:1px solid #C9D3DE;color:#2A3A4E;vertical-align:top;line-height:1.5;background:#FDFCFA;}
+.tbl .rowh{font-weight:700;color:#1B2A41;background:#EEF1F5;white-space:nowrap;}
+.workbox{background:#FFF1E3;border-left:12px solid #B4561A;border-radius:12px;padding:36px 44px;}
+.workbox h3{font-size:32px;font-weight:700;margin:0 0 12px;color:#1B2A41;}
+.lessonno{font-size:220px;font-weight:900;color:#F2A65A;line-height:1;margin:0 0 24px;}
+.big{font-size:44px;font-weight:700;line-height:1.45;margin:0;}
+.hl{color:#B4561A;font-weight:700;}
+.dark .hl{color:#F2A65A;}
+.note{font-size:24px;color:#55657A;margin:24px 0 0;line-height:1.5;}
+.dark .note{color:#AFC0D2;}
+.wbsroot{align-self:center;background:#1B2A41;color:#F7F5F0;font-size:30px;font-weight:700;padding:16px 40px;border-radius:12px;margin:0 0 28px;}
+.wbscol{display:flex;flex-direction:column;gap:10px;}
+.wbshead{background:#2E5C8A;color:#F7F5F0;font-size:24px;font-weight:700;padding:12px 10px;border-radius:10px;text-align:center;margin:0;}
+.wbsitem{background:#FDFCFA;border:2px solid #C9D3DE;font-size:24px;color:#2A3A4E;padding:10px 12px;border-radius:8px;margin:0;line-height:1.4;}
+.quad{border-radius:16px;padding:28px 32px;}
+.q1{background:#1B2A41;color:#F7F5F0;}.q2{background:#D7E1EC;}.q3{background:#FDFCFA;border:2px solid #C9D3DE;}.q4{background:#FDFCFA;border:2px dashed #C9D3DE;}
+.quad h3{font-size:30px;margin:0 0 8px;font-weight:700;}
+.q1 .body{color:#C9D6E3;}
+.phase{display:flex;gap:20px;align-items:flex-start;}
+.pnum{flex:none;width:64px;height:64px;border-radius:50%;background:#1B2A41;color:#F7F5F0;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0;}
+.pnum.now{background:#B4561A;}
+.quote{background:#26395A;border-radius:16px;padding:36px 44px;font-size:32px;line-height:1.6;color:#F7F5F0;margin:0;}
+section{word-break:auto-phrase;line-break:strict;}
+.quote .hl{color:#F2A65A;}
+.grid5 .card{padding:28px 24px;}
+.grid5 .card h3{font-size:28px;}
+.tight h3{font-size:26px;}
+.card .en{font-size:24px;font-weight:500;color:#55657A;margin:-4px 0 10px;letter-spacing:0.02em;}
+.tbl .ctr{text-align:center;font-weight:700;}
+.tbl .now{background:#FFF1E3;color:#B4561A;}
+.tbl .goal{background:#DCE6F0;color:#2E5C8A;}
+.card.cmc{border-top:10px solid #3E4C5E;}
+.diagram{position:relative;}
+.lbl{position:absolute;margin:0;font-size:24px;line-height:1.3;white-space:nowrap;color:#3E4C5E;}
+.lbl.b{font-weight:700;color:#1B2A41;}
+.lbl.o{font-weight:700;color:#B4561A;}
+.lbl.w{font-weight:700;color:#2E5C8A;}
+.formula{background:#1B2A41;color:#F7F5F0;border-radius:16px;padding:24px 40px;font-size:36px;font-weight:700;line-height:1.5;margin:0;}
+.formula .hl{color:#F2A65A;}
+.node{position:absolute;width:280px;box-sizing:border-box;background:#FDFCFA;border:3px solid #9AABBF;border-radius:14px;padding:12px 16px;}
+.node.crit{border-color:#B4561A;background:#FFF1E3;}
+.node h3{font-size:28px;font-weight:700;margin:0;color:#1B2A41;line-height:1.3;}
+.node .body{font-size:24px;}
+.gantt{display:grid;grid-template-columns:230px repeat(12,1fr);row-gap:12px;align-items:center;}
+.gantt .gl{font-size:24px;color:#1B2A41;margin:0;font-weight:500;}
+.gantt .gh{font-size:24px;color:#55657A;margin:0;text-align:center;}
+.gbar{height:34px;border-radius:8px;background:#2E5C8A;}
+.gbar.c{background:#B4561A;}
+.gms{font-size:24px;font-weight:700;color:#B4561A;margin:0;text-align:center;}
+.report{background:#FDFCFA;border:2px solid #C9D3DE;border-radius:16px;padding:28px 36px;}
+.sig{display:inline-block;font-size:24px;font-weight:700;padding:2px 16px;border-radius:8px;margin:0 8px 0 0;}
+.sig.g{background:#D9EBDD;color:#24603A;}.sig.y{background:#F8E7B5;color:#7A5300;}.sig.r{background:#F6D5CF;color:#9B2C1E;}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:10px 20px;font-size:26px;line-height:1.5;color:#3E4C5E;}
+.kv .k{font-weight:700;color:#1B2A41;margin:0;}
+.kv .v{margin:0;}
+
+section{box-sizing:border-box;width:1920px;height:1080px;overflow:hidden;position:relative}
+html,body{margin:0;height:100%;background:#111;font-family:'Noto Sans JP',sans-serif}
+#stage{position:absolute;left:0;top:0;right:0;bottom:48px;overflow:hidden}
+#stage.notes{bottom:auto}
+#wrap{position:absolute;left:0;top:0;transform-origin:0 0;width:1920px;height:1080px}
+#wrap section{display:none}#wrap section.cur{display:flex}
+#wrap aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:48px;background:#1B2A41;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:15px;z-index:5}
+#bar button,#bar a{background:#2e4263;color:#fff;border:0;border-radius:6px;padding:8px 16px;font:inherit;cursor:pointer;text-decoration:none}
+#bar button:hover,#bar a:hover{background:#B4561A}
+#notes{display:none;position:fixed;left:0;right:0;bottom:48px;max-height:30vh;overflow:auto;background:#F7F5F0;color:#1B2A41;padding:12px 24px;font-size:16px;line-height:1.7;border-top:3px solid #B4561A;z-index:4}
+body.shownotes #notes{display:block}
+</style></head><body>
+<div id="stage"><div id="wrap"><section lang="ja" id="cover" class="dark" style="justify-content:center">
+<p class="eyebrow">PROJECT &amp; SERVICE MANAGEMENT BASICS</p>
+<h1>マネジメント基礎講座</h1>
+<p class="lead" style="margin-top:32px">第4〜6回：見積り／計画・スケジュール／各工程の推進・進捗管理</p>
+<p class="body" style="margin-top:48px">「どれくらいかかるか」を根拠をもって示し、合意した計画どおりに前へ進める<br>＋ 実践ロールプレイ フェーズ4・5（Claudeが顧客役）</p>
+<aside>第0〜3回で決めた「目的・スコープ・作業の洗い出し」を土台に、今回は「数字にする（見積り）」「並べる（計画）」「動かす（推進・進捗管理）」の3回を扱います。どの回も、共通の基本 → 手法別のポイント（ウォーターフォール／アジャイル／AI駆動）→ 発展 → 演習 → ロールプレイへの案内、の順に進みます。</aside>
+</section>
+<section lang="ja" id="map">
+<p class="eyebrow">COURSE MAP</p>
+<h2>講座の全体像（全14回）</h2>
+<table class="tbl">
+<tr><th>回</th><th>テーマ</th><th>回</th><th>テーマ</th></tr>
+<tr><td class="rowh">0</td><td>オリエンテーション</td><td class="rowh">7</td><td>アジャイル専門回</td></tr>
+<tr><td class="rowh">1</td><td>開発手法の全体像</td><td class="rowh">8</td><td>AI駆動開発専門回</td></tr>
+<tr><td class="rowh">2</td><td>立ち上げ</td><td class="rowh">9</td><td>リスク・課題・変更管理</td></tr>
+<tr><td class="rowh">3</td><td>タスクの洗い出し</td><td class="rowh">10</td><td>炎上対応</td></tr>
+<tr><td class="rowh now">4</td><td class="now"><b>見積り</b>（今回）</td><td class="rowh">11</td><td>顧客折衝・クレーム・もめごと</td></tr>
+<tr><td class="rowh now">5</td><td class="now"><b>計画・スケジュール</b>（今回）</td><td class="rowh">12</td><td>サービスマネジメント</td></tr>
+<tr><td class="rowh now">6</td><td class="now"><b>各工程の推進・進捗管理</b>（今回）</td><td class="rowh">13</td><td>まとめ・総合演習</td></tr>
+</table>
+<p class="note">今回の3回を終えると、ロールプレイの<b>フェーズ4「見積り・計画の提示」</b>と<b>フェーズ5「推進・定例報告」</b>に挑戦できます。</p>
+<aside>第0〜3回は別の資料にあります。第3回で作ったWBSとユーザーストーリーは、今回の見積り・計画の演習でそのまま使うので、手元に用意しておきましょう。</aside>
+</section>
+<section lang="ja" id="l4" class="dark" style="justify-content:center">
+<p class="lessonno">04</p>
+<p class="eyebrow">LESSON 4</p>
+<h1>見積り</h1>
+<p class="lead" style="margin-top:24px">見積りは「当てる」ものではなく、「根拠と前提をそろえて判断してもらう」もの</p>
+<aside>第4回のゴール：見積りの目的を説明できること。類推・パラメトリック・ボトムアップ・三点見積りを使い分け、前提条件とバッファを明記した見積りを作れること。値引きを求められたときに、スコープ・品質・期間との交換で交渉できること。</aside>
+</section>
+<section lang="ja" id="estpurpose">
+<p class="eyebrow">WHY ESTIMATE</p>
+<h2>見積りは「約束」ではなく「判断材料」</h2>
+<div class="grid3">
+<div class="card"><p class="tag cm">見積り</p><h3>根拠から出した推定</h3><p class="body">過去の実績や作業の積み上げから出す。必ず<b>幅</b>がある。</p></div>
+<div class="card"><p class="tag ag">目標</p><h3>ビジネス上ほしい値</h3><p class="body">「4月に出したい」など、ビジネス側の希望。見積りとは別物。</p></div>
+<div class="card"><p class="tag wf">約束</p><h3>すり合わせて合意した値</h3><p class="body">見積りと目標の差を、範囲・期間・体制の調整で埋めて決める。</p></div>
+</div>
+<div class="quote" style="margin-top:40px">見積書には金額だけでなく、<span class="hl">対象範囲・前提条件・精度（幅）・有効期限</span>を必ず書く。<br>前提が変われば見積りも変わる、と最初に合意しておくのが身を守るコツです。</div>
+<aside>現場で一番多い失敗は、「目標」を言われてそれを「見積り」として出してしまうことです。顧客に「4月までにできますよね？」と聞かれて「はい」と答えた瞬間、根拠のない約束が生まれます。まず見積りを根拠つきで出し、目標との差をどう埋めるかを一緒に考える、という順番を守りましょう。
+【用語】前提条件：見積りの土台にした「こうであるはず」という条件。例：「会員データはCSVで提供される」「画面は20本以内」。精度（幅）：「80〜120人日」のように範囲で示すこと。有効期限：「本見積りは発行から3か月有効」など。時間が経つと体制や単価が変わるためです。
+【もう一段】見積りの段階を「概算見積り（構想段階、幅が大きい）」と「詳細見積り（要件定義後、幅が小さい）」に分け、契約もそれに合わせて「要件定義までを準委任、設計以降を請負」と分ける多段階契約がよく使われます。準委任は作業の遂行に対して、請負は完成物に対してお金を払う契約です。</aside>
+</section>
+<section lang="ja" id="estcone" class="alt">
+<p class="eyebrow">CONE OF UNCERTAINTY</p>
+<h2>見積りの精度は、工程が進むほど上がる</h2>
+<div class="diagram" style="width:1664px;height:520px">
+<svg viewBox="0 0 1664 440" width="1664" height="440" style="position:absolute;left:0;top:0" aria-label="不確実性コーン：左の構想段階では見積りの幅が大きく、工程が進むにつれて右に向かって幅が小さくなる図">
+<path d="M80,20 C500,150 1000,200 1580,222 L1580,238 C1000,260 500,310 80,440 Z" fill="#D7E1EC"/>
+<path d="M80,20 C500,150 1000,200 1580,222" fill="none" stroke="#2E5C8A" stroke-width="5"/>
+<path d="M80,440 C500,310 1000,260 1580,238" fill="none" stroke="#2E5C8A" stroke-width="5"/>
+<line x1="40" y1="230" x2="1630" y2="230" stroke="#B4561A" stroke-width="3" stroke-dasharray="12 10"/>
+<g stroke="#9AABBF" stroke-width="2" stroke-dasharray="4 8"><line x1="380" y1="10" x2="380" y2="440"/><line x1="680" y1="10" x2="680" y2="440"/><line x1="980" y1="10" x2="980" y2="440"/><line x1="1280" y1="10" x2="1280" y2="440"/></g>
+</svg>
+<p class="lbl b" style="left:80px;top:460px;transform:translateX(-50%)">構想</p>
+<p class="lbl b" style="left:380px;top:460px;transform:translateX(-50%)">要件定義</p>
+<p class="lbl b" style="left:680px;top:460px;transform:translateX(-50%)">基本設計</p>
+<p class="lbl b" style="left:980px;top:460px;transform:translateX(-50%)">詳細設計</p>
+<p class="lbl b" style="left:1280px;top:460px;transform:translateX(-50%)">開発</p>
+<p class="lbl b" style="left:1580px;top:460px;transform:translateX(-50%)">テスト</p>
+<p class="lbl o" style="left:1300px;top:140px">点線＝実際にかかる量</p>
+<p class="lbl w" style="left:120px;top:110px">見積りの幅が大きい</p>
+<p class="lbl w" style="left:1300px;top:270px">幅が小さくなる</p>
+</div>
+<p class="note">だから見積りは<b>1回で終わらせず</b>、工程の区切りごとに出し直す。顧客にも「今の精度」を一緒に伝えます。</p>
+<aside>この図は「不確実性コーン（Cone of Uncertainty）」と呼ばれ、ソフトウェア見積りの分野でB.ベームやS.マコネルらが紹介したことで広く知られています。構想段階では、実際の値の数分の1から数倍まで外れうるとされます。図の幅はイメージで、正確な比率を表すものではありません。
+大事なのは「コーンは自然には細くならない」ことです。要件を決め、設計を固め、リスクをつぶすという仕事をして初めて幅が狭まります。決めるべきことを決めないまま進むと、開発に入っても見積りの幅は大きいままです。
+現場での使い方：構想段階で金額を求められたら「現時点は概算で、要件定義後に精度を上げて再見積りします」と、幅と再見積りのタイミングをセットで伝えます。</aside>
+</section>
+<section lang="ja" id="estmethods">
+<p class="eyebrow">TECHNIQUES</p>
+<h2>4つの見積り技法を使い分ける</h2>
+<table class="tbl">
+<tr><th>技法</th><th>やり方</th><th>向く場面</th><th>注意点</th></tr>
+<tr><td class="rowh">類推見積り</td><td>似た過去案件の実績から推定</td><td>構想段階・早く出したいとき</td><td>「似ている」の根拠を書く</td></tr>
+<tr><td class="rowh">パラメトリック</td><td>画面数×1本あたり工数 など式で計算</td><td>規模の指標が数えられるとき</td><td>係数は自社の実績で作る</td></tr>
+<tr><td class="rowh">ボトムアップ</td><td>WBSの作業ごとに積み上げる</td><td>要件定義後・詳細見積り</td><td>時間がかかる・管理作業が漏れやすい</td></tr>
+<tr><td class="rowh">三点見積り</td><td>楽観・最可能・悲観の3つから計算</td><td>不確実な作業が多いとき</td><td>悲観値を甘くしない</td></tr>
+</table>
+<p class="formula" style="margin-top:36px">三点見積り（PERT）＝（楽観 ＋ 4×最可能 ＋ 悲観）÷ 6<br><span class="hl">例：会員データ移行</span>　楽観5日・最可能8日・悲観17日 →（5＋32＋17）÷6 ＝ <span class="hl">9日</span></p>
+<p class="note">実務では<b>2つ以上の技法</b>で出して突き合わせます。差が大きければ、作業の漏れや思い込みを疑うサインです。</p>
+<aside>実務では1つの技法だけで出すことは少なく、「ボトムアップで積み上げ、類推やパラメトリックで大きく外れていないか確かめる」のように2つ以上を突き合わせます。差が大きければ、どこかに漏れや思い込みがあるサインです。
+【用語】楽観値：うまくいったときの値。最可能値：一番ありそうな値。悲観値：よくある問題が起きたときの値（天変地異までは含めない）。PERT（パート）：Program Evaluation and Review Technique の略で、作業の所要時間のばらつきを扱う計画手法です。最可能値に4倍の重みをつけて平均するのが特徴です。
+例の読み方：単純に最可能値の8日で見積もると、悲観側に長く伸びるリスク（データが汚い、変換ルールが決まらない等）が反映されません。三点見積りでは9日になり、この1日の差が「不確実さの分」です。
+【もう一段】ボトムアップで積み上げると、作業者は自分の作業だけを見積もるため、会議・レビュー・手戻り・管理作業が漏れがちです。これらはWBSの「管理」の作業として別に積むか、一定の割合で上乗せします。割合は自社の実績から決めます。</aside>
+</section>
+<section lang="ja" id="estbuffer" class="alt">
+<p class="eyebrow">BUFFER &amp; NEGOTIATION</p>
+<h2>バッファは隠さず管理し、値引きは「交換」で応じる</h2>
+<div class="grid2">
+<div class="card"><h3>バッファの持ち方</h3><ul class="ul"><li>作業ごとに水増しせず、<b>まとめて1か所</b>に置く</li><li>「リスク対応分」として根拠と金額を示す</li><li>使ったら記録し、残量を定例で報告する</li><li>個人の見積りに勝手に上乗せしない</li></ul></div>
+<div class="card"><h3>値引きを求められたら</h3><ul class="ul"><li><b>範囲</b>：一部の機能を次期に回す</li><li><b>期間</b>：リリースを分ける・延ばす</li><li><b>品質</b>：対象外にするテストを明示する</li><li><b>役割</b>：顧客側でできる作業を引き受けてもらう</li></ul></div>
+</div>
+<div class="quote" style="margin-top:36px">「金額だけ下げる」は、後で誰かが無償で働く約束になります。<br>「<span class="hl">この金額に合わせるなら、どの機能を次に回すか一緒に決めませんか</span>」と返す。</div>
+<p class="note">バッファの残りは「あと何日分あるか」を定例で見せると、顧客も早めに判断できます。</p>
+<aside>作業ごとに少しずつ水増ししたバッファは、「時間があるなら丁寧にやろう」と使い切られてしまいがちです（パーキンソンの法則：仕事は与えられた時間を使い切るまで膨らむ、という経験則）。まとめて1か所に置き、使うときは理由を記録するほうが管理しやすくなります。この考え方は第5回の発展で紹介する「クリティカルチェーン」にもつながります。
+値引き交渉の基本は、「範囲・期間・品質・費用はつながっていて、どれかを動かすと他が動く」ことを相手と共有することです。これをプロジェクトマネジメントでは「制約の三角形（スコープ・スケジュール・コスト、真ん中に品質）」と呼びます。
+注意：「品質を下げる」は言い方を誤ると相手を不安にさせます。「全端末での確認ではなく、利用の多い端末に絞ってテストする」のように、何をしないかを具体的に示して合意を取りましょう。
+【もう一段】見積りに含まれる予備費は、既知のリスクに備える「コンティンジェンシー予備」と、予想外の事態に備えて経営側が持つ「マネジメント予備」に分けて考えることがあります。PMが自分の判断で使えるのは前者です。</aside>
+</section>
+<section lang="ja" id="l4method">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：見積りのポイント</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>工数と金額で出す</h3><ul class="ul"><li>WBSを積み上げて人日に</li><li>FP法などの規模で検算</li><li>工程別の比率で偏りを確認</li><li>工程の区切りで再見積り</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル</p><h3>相対的な大きさで出す</h3><ul class="ul"><li><b>ストーリーポイント</b>で比べる</li><li>チーム全員で<b>プランニングポーカー</b></li><li><b>ベロシティ</b>から期間を予測</li><li>費用は「人数×期間」で枠を決める</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>短縮される所を分ける</h3><ul class="ul"><li>速くなる：定型コード・テストの叩き台・文書の下書き</li><li>変わらない：合意・設計判断・結合・移行</li><li><b>レビューと検証</b>の工数は厚く</li><li>ツールに慣れる<b>学習コスト</b>も積む</li></ul></div>
+</div>
+<p class="note">AIで速くなる見込みは、最初から全部を見積りに織り込まず、<b>実績が出てから</b>反映するのが安全です。</p>
+<aside>【ウォーターフォール】工程別の比率（要件定義・設計・開発・テストなどの割合）は、自社の過去案件と比べて極端に偏っていないかを見るのに使います。例えばテストの割合が極端に小さければ、見積りに漏れがある可能性が高いです。
+【アジャイル】ストーリーポイント：作業の大きさを「時間」ではなく「基準のストーリーと比べて何倍か」で表す数字。1・2・3・5・8・13…のようなフィボナッチ数列に近い値がよく使われ、大きいものほど不確かさが大きいことを表します。プランニングポーカー：全員が同時にカードを出し、数字がずれた人同士が理由を話し合う見積りの進め方。ベロシティ：1スプリントで完了したポイントの合計。「残り200ポイント÷ベロシティ20＝あと10スプリント」のように期間を予測します。他チームと比べたり、評価に使ったりしないのが鉄則です。
+【AI駆動】AIで実装が速くなっても、「何を作るかを決める」「正しく動くかを確かめる」時間は短くなりません。むしろ生成量が増える分、レビューと検証の工数が増えることがあります。最初の1〜2スプリントやパイロット機能で実績を測り、その数字で残りを見積り直すのが現実的です。</aside>
+</section>
+<section lang="ja" id="l4adv1" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：見積りを「説明できる数字」にする用語</h2>
+<div class="grid2">
+<div class="card wfc"><h3>ファンクションポイント法</h3><p class="en">Function Point / FP</p><p class="body">データと入出力の数と複雑さから、機能の<b>規模</b>を数える。言語や作り方に左右されにくい。</p></div>
+<div class="card wfc"><h3>標準偏差（三点見積り）</h3><p class="en">σ ＝（悲観 − 楽観）÷ 6</p><p class="body">ばらつきの目安。移行の例なら（17−5）÷6＝<b>2日</b>。「9日±2日」と幅で示せる。</p></div>
+<div class="card agc"><h3>#NoEstimates</h3><p class="en">No Estimates</p><p class="body">細かく見積もらず、ストーリーを同じくらいの大きさに分けて<b>件数</b>で予測する考え方。</p></div>
+<div class="card"><h3>アンカリング</h3><p class="en">Anchoring</p><p class="body">最初に聞いた数字に引っ張られる心理。「上はいくらで考えてる？」を先に言わない・聞かない。</p></div>
+</div>
+<aside>ファンクションポイント法（FP法）：機能を「データ（内部で持つデータ・外部から参照するデータ）」と「処理（入力・出力・照会）」に分けて数え、それぞれの複雑さで重みをつけて合計し、規模を出します。規模が分かれば、自社の実績（1FPあたり何人日か）から工数に換算できます。国際的な計測ルール（IFPUG法など）があり、公共系の調達などで使われることもあります。数えるのに手間がかかるため、データの数だけから概算する簡易法もあります。
+標準偏差：作業ごとのσを出すと、プロジェクト全体のばらつきは「各σを2乗して足し、平方根をとる」ことで計算できます。全作業の悲観値を単純に足すと、すべてが同時に最悪になる前提になり、大きすぎる見積りになります。
+#NoEstimates：「見積りをやめろ」という意味ではなく、「見積り作業にかける時間を減らし、実績のスループット（一定期間に完了した件数）で予測しよう」という問題提起です。ストーリーを小さく均一に分けられるチームで成り立ちます。紹介程度に知っておけば十分です。
+アンカリング：顧客が「だいたい500万くらいですよね？」と言うと、チームの見積りもその数字に寄っていきます。チームで見積もるときは、PMが先に数字を言わないこと、各自が独立に出してから比べることが大切です。</aside>
+</section>
+<section lang="ja" id="l4work" class="alt">
+<p class="eyebrow">WORK 4</p>
+<h2>演習：あおばスポーツ案件を三点見積りする</h2>
+<div class="workbox"><h3>次の4つの作業を、楽観・最可能・悲観の人日で見積もってください</h3><p class="body">開発4名＋テスター1名の想定。数字だけでなく、<b>悲観値の理由</b>と<b>前提条件</b>を必ず1行ずつ添えます。</p></div>
+<table class="tbl" style="margin-top:32px">
+<tr><th>作業</th><th>楽観</th><th>最可能</th><th>悲観</th><th>PERT値</th><th>悲観の理由・前提</th></tr>
+<tr><td class="rowh">会員向けレッスン予約機能</td><td>？</td><td>？</td><td>？</td><td>？</td><td>？</td></tr>
+<tr><td class="rowh">店舗スタッフ向け管理画面</td><td>？</td><td>？</td><td>？</td><td>？</td><td>？</td></tr>
+<tr><td class="rowh">会員データ移行（約2万人）</td><td>？</td><td>？</td><td>？</td><td>？</td><td>？</td></tr>
+<tr><td class="rowh">総合テスト（12店舗分の運用確認）</td><td>？</td><td>？</td><td>？</td><td>？</td><td>？</td></tr>
+</table>
+<p class="note"><span class="hl">発展課題：</span>各作業のσを出し、合計を「○○人日±○人日」で表してください。AIで短縮できる部分も分けて書きます。</p>
+<aside>数字の正解はありません。見るべきは「根拠と前提が説明できるか」です。
+【解答例（あくまで一例）】予約機能：楽観20・最可能30・悲観52 → 32人日（悲観の理由：キャンセル待ちや定員の扱いが後から増える）。管理画面：15・20・37 → 22人日（前提：画面は10本以内）。移行：6・10・26 → 12人日（悲観の理由：紙で管理している会員情報があり、データが汚い可能性）。総合テスト：15・20・31 → 21人日（前提：顧客側の確認担当が店舗ごとに1名いる）。合計 87人日。
+観点：①悲観値が「最可能＋少し」になっていないか（悲観は右に長く伸びやすい）。②管理作業（会議・報告）やレビュー・手戻りを別に積んでいるか。③前提条件が顧客に確認できる形で書かれているか。
+【発展課題の観点】σは予約機能 (52−20)÷6≒5.3、管理画面≒3.7、移行≒3.3、総合テスト≒2.7。合計のσは平方和の平方根で約7.6、つまり「87±8人日」程度です。AIで短縮できるのは主に画面・APIの実装やテストコードの叩き台で、移行ルールの合意や店舗での運用確認はほぼ短縮されない、と分けて書けていれば十分です。</aside>
+</section>
+<section lang="ja" id="l4rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイへ：フェーズ4「見積り・計画の提示」</h2>
+<p class="lead">見積りと計画を、顧客の大川課長に説明して合意を目指します。第5回まで学んでから、次のように送るのがおすすめです。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ開始：フェーズ4</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">演習4の三点見積り、前提条件の一覧、演習5のスケジュール案</p></div>
+<div class="card"><h3>見られるポイント</h3><p class="body">数字の根拠と幅を説明できるか。前提条件を合意できたか</p></div>
+<div class="card"><h3>想定される場面</h3><p class="body">「もう少し安く・早くならない？」と言われたときの返し方</p></div>
+</div>
+<aside>顧客は見積りの数字そのものより、「なぜその数字なのか」「何をすれば下がるのか」を知りたがっています。数字を守ることより、判断材料を出して一緒に決める姿勢を見せましょう。値引きを求められたら、このスライドの前に学んだ「範囲・期間・品質・役割との交換」を思い出してください。</aside>
+</section>
+<section lang="ja" id="l5" class="dark" style="justify-content:center">
+<p class="lessonno">05</p>
+<p class="eyebrow">LESSON 5</p>
+<h1>計画・スケジュール</h1>
+<p class="lead" style="margin-top:24px">計画は作っただけでは意味がない。関係者と合意して、初めて「使える計画」になる</p>
+<aside>第5回のゴール：マイルストーン・依存関係・クリティカルパスを使ってスケジュールを組めること。体制図とコミュニケーション計画を作れること。ウォーターフォールとアジャイルの計画の違いを説明でき、両者を組み合わせたハイブリッド計画を描けること。</aside>
+</section>
+<section lang="ja" id="plancore">
+<p class="eyebrow">PLANNING ESSENTIALS</p>
+<h2>計画で決める5つのこと</h2>
+<div class="grid5">
+<div class="card"><p class="tag cm">1</p><h3>マイルストーン</h3><p class="body">「要件確定」「リリース判定」など、節目となる日と状態</p></div>
+<div class="card"><p class="tag ag">2</p><h3>依存関係</h3><p class="body">どの作業が終わらないと、どの作業を始められないか</p></div>
+<div class="card"><p class="tag cm">3</p><h3>要員の割り当て</h3><p class="body">誰がいつ何をするか。人に負荷が偏らないよう<b>平準化</b></p></div>
+<div class="card"><p class="tag cm">4</p><h3>体制図</h3><p class="body">顧客・自社・協力会社の役割と、決める人・連絡の窓口</p></div>
+<div class="card"><p class="tag cm">5</p><h3>コミュニ<wbr>ケーション計画</h3><p class="body">どの会議・報告を、誰に、どの頻度で行うか</p></div>
+</div>
+<div class="quote" style="margin-top:40px">計画書は「自分用の段取り表」ではなく「関係者との<span class="hl">約束ごと</span>」。<br>顧客側の作業（確認・承認・データ提供）の期日も、必ず計画に入れて合意します。</div>
+<aside>マイルストーン：作業ではなく「時点」です。期間ゼロで、「その時点でどういう状態になっているか（例：要件定義書が顧客に承認されている）」を決めます。
+依存関係：多いのは「Aが終わったらBを始める（終了→開始）」ですが、「Aが始まったらBも始められる（開始→開始）」などの種類もあります。顧客の回答待ちや、外部の会社の作業待ちといった「外部依存」は遅れやすいので特に注意します。
+リソース平準化：特定の人に作業が集中する期間をならすことです。例えば同じ週にベテラン1人に3つの作業が重なっていたら、余裕のある作業を後ろにずらしたり、別の人に割り当てたりします。
+コミュニケーション計画：定例会（週1回、顧客課長と自社PM）、月次報告（月1回、顧客部長向け）、チャットでの日々の連絡、課題の起票ルール、などを表にして合意します。「緊急時に誰に、何で連絡するか」も決めておくと、第10回の炎上対応で効いてきます。
+顧客側の作業を計画に入れるのは、遅れの原因が顧客側にあったときに、事実として示せるようにするためでもあります。</aside>
+</section>
+<section lang="ja" id="cpath" class="alt">
+<p class="eyebrow">CRITICAL PATH</p>
+<h2>例：クリティカルパスを見つける</h2>
+<div class="diagram" style="width:1664px;height:430px">
+<svg viewBox="0 0 1664 430" width="1664" height="430" style="position:absolute;left:0;top:0" aria-label="作業の依存関係図。要件定義から画面設計・外部連携設計・移行準備に分かれ、画面設計と外部連携設計は開発に、開発と移行準備は総合テストにつながる。要件定義、外部連携設計、開発、総合テストを結ぶ経路が強調されている">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#7D8EA3"/></marker><marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#B4561A"/></marker></defs>
+<g fill="none" stroke="#7D8EA3" stroke-width="3"><line x1="280" y1="215" x2="426" y2="70" marker-end="url(#ah)"/><line x1="280" y1="215" x2="426" y2="370" marker-end="url(#ah)"/><line x1="710" y1="70" x2="856" y2="135" marker-end="url(#ah)"/><line x1="710" y1="370" x2="1286" y2="230" marker-end="url(#ah)"/></g>
+<g fill="none" stroke="#B4561A" stroke-width="7"><line x1="280" y1="215" x2="424" y2="215" marker-end="url(#ahc)"/><line x1="710" y1="215" x2="854" y2="160" marker-end="url(#ahc)"/><line x1="1140" y1="150" x2="1284" y2="205" marker-end="url(#ahc)"/></g>
+</svg>
+<div class="node crit" style="left:0;top:160px"><h3>A 要件定義</h3><p class="body">10日</p></div>
+<div class="node" style="left:430px;top:15px"><h3>B 画面設計</h3><p class="body">8日</p></div>
+<div class="node crit" style="left:430px;top:160px"><h3>C 外部連携設計</h3><p class="body">12日</p></div>
+<div class="node" style="left:430px;top:315px"><h3>E 移行準備</h3><p class="body">15日</p></div>
+<div class="node crit" style="left:860px;top:95px"><h3>D 開発</h3><p class="body">20日</p></div>
+<div class="node crit" style="left:1290px;top:160px"><h3>F 総合テスト</h3><p class="body">10日</p></div>
+</div>
+<table class="tbl" style="margin-top:28px">
+<tr><th>経路</th><th>日数</th><th>意味</th></tr>
+<tr class="now"><td class="rowh now">A→C→D→F</td><td class="now"><b>52日</b></td><td class="now"><b>最長＝クリティカルパス</b>。1日遅れると全体が1日遅れる</td></tr>
+<tr><td class="rowh">A→B→D→F</td><td>48日</td><td>Bには4日の余裕（フロート）がある</td></tr>
+</table>
+<aside>クリティカルパス：開始から終了までの経路のうち、最も長い経路です。この経路上の作業には余裕がないため、1日遅れるとプロジェクト全体が1日遅れます。PMが毎週真っ先に見るべき場所です。
+計算のしかた：各経路の日数を足すだけです。A→C→D→F＝10＋12＋20＋10＝52日、A→B→D→F＝10＋8＋20＋10＝48日、A→E→F＝10＋15＋10＝35日。最長の52日が全体の期間になります。
+フロート（余裕）：Bは4日遅れても全体に影響しません。Eは、Fが始まる42日目までに終わればよいので、52−35＝17日の余裕があります。ただし余裕は「使ってよい時間」ではなく「何かあったときの吸収分」です。余裕のある作業から人を借りて、クリティカルパスの作業を助けるのが定石です。
+実務の注意：クリティカルパスは途中で変わります。例えば移行準備（E）が20日遅れたら、A→E→Fが最長になります。週次で見直しましょう。また、この例では人の割り当てを考えていません。同じ人がCとDを担当するなど、人の制約を入れると実際の最長経路は変わります（発展で扱うクリティカルチェーンの考え方）。</aside>
+</section>
+<section lang="ja" id="gantt">
+<p class="eyebrow">GANTT CHART</p>
+<h2>ガントチャートの作り方</h2>
+<div style="display:grid;grid-template-columns:520px 1fr;gap:48px">
+<div class="card"><h3>作る手順</h3><ol class="ul"><li>WBSの作業を並べる</li><li>見積りから期間を置く</li><li>依存関係で順番をつなぐ</li><li>担当を入れて<b>平準化</b></li><li>マイルストーンを置く</li><li>顧客と合意し<b>ベースライン</b>に</li></ol></div>
+<div class="gantt">
+<p class="gl"></p><p class="gh">1</p><p class="gh">2</p><p class="gh">3</p><p class="gh">4</p><p class="gh">5</p><p class="gh">6</p><p class="gh">7</p><p class="gh">8</p><p class="gh">9</p><p class="gh">10</p><p class="gh">11</p><p class="gh">12</p>
+<p class="gl">要件定義</p><div class="gbar c" style="grid-column:2/4"></div>
+<p class="gl" style="grid-row:3">◆ 要件確定</p><p class="gms" style="grid-column:4/5;grid-row:3">◆</p>
+<p class="gl" style="grid-row:4">設計</p><div class="gbar c" style="grid-column:4/7;grid-row:4"></div>
+<p class="gl" style="grid-row:5">開発</p><div class="gbar c" style="grid-column:6/11;grid-row:5"></div>
+<p class="gl" style="grid-row:6">移行準備</p><div class="gbar" style="grid-column:5/9;grid-row:6"></div>
+<p class="gl" style="grid-row:7">総合テスト</p><div class="gbar c" style="grid-column:11/13;grid-row:7"></div>
+<p class="gl" style="grid-row:8">◆ リリース判定</p><p class="gms" style="grid-column:13/14;grid-row:8">◆</p>
+<p class="gl" style="grid-row:9">顧客の確認作業</p><div class="gbar" style="grid-column:3/4;grid-row:9;background:#8C9BAD"></div>
+</div>
+</div>
+<p class="note">横軸は週。<span class="hl">オレンジ＝クリティカルパス上の作業</span>、青＝余裕のある作業、灰＝顧客側の作業、◆＝マイルストーン。設計と開発は一部重ねて進めます。</p>
+<aside>ガントチャート：横軸に時間、縦軸に作業を並べ、作業の期間を横棒で表した工程表です。全体を一目で見渡せる反面、依存関係が見えにくいので、作るときは前のスライドのような依存関係の整理を先に行います。
+手順のコツ：①WBSの作業パッケージの単位で並べる（細かすぎると更新できない）。②期間は「工数÷人数」ではなく、その人が実際に使える時間で考える（会議や他案件の時間を引く）。③顧客側の作業（確認・承認・データ提供）も行として入れる。④祝日・年末年始・顧客の繁忙期を確認する。
+ベースライン：合意した計画を保存し、以後は実績と比べる物差しにします（第3回の発展で紹介）。変更するときは変更管理を通します。
+ツール：表計算ソフトでも作れます。プロジェクト管理ツールを使う場合も、顧客には印刷・PDFで渡せる形を用意すると喜ばれます。</aside>
+</section>
+<section lang="ja" id="l5method" class="alt">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：計画のポイント</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>全体を最初に組む</h3><ul class="ul"><li>マスタースケジュール（全体工程表）</li><li>工程ごとの詳細スケジュール</li><li>工程の区切りで計画を見直す</li><li>変更は変更管理を通す</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル</p><h3>3段階で詳しくする</h3><ul class="ul"><li><b>ロードマップ</b>：半年〜1年の方向性</li><li><b>リリース計画</b>：いつ何を出すか</li><li><b>スプリント計画</b>：次の1〜4週の作業</li><li>毎スプリント見直す</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>検証の時間を確保する</h3><ul class="ul"><li>試作（プロトタイプ）を早めに置く</li><li>レビュー担当の負荷を平準化</li><li>AIツール導入・権限申請の期間</li><li>速度は実績を見て計画に反映</li></ul></div>
+</div>
+<p class="note">どの手法でも、<b>顧客が参加する予定</b>（確認会・スプリントレビュー・受入）は早めに日程を押さえます。</p>
+<aside>【ウォーターフォール】マスタースケジュール：プロジェクト全体の工程とマイルストーンを1枚にまとめた表。顧客の部長クラスに見せるのはこのレベルです。詳細スケジュールは工程ごとに作り、チームが日々の管理に使います。
+【アジャイル】プロダクトロードマップ：プロダクトがどの方向に進むかを、四半期などの大きな単位で示したもの。日付を約束するものではありません。リリース計画：「6月に予約機能の最小版、9月にキャンセル待ち」のように、リリースの単位と時期を決めたもの。ベロシティから「この時期までにどこまでできそうか」を予測します。スプリント計画：次のスプリントで何をどう作るかを決める会議（第6回で詳しく扱います）。
+【AI駆動】AIで実装が速くなると、ボトルネックがレビューや検証、顧客の確認に移ります。ベテランがレビューに張り付きになる計画になっていないか、平準化の観点で確認しましょう。会社の規程でAIツールの利用申請や設定に時間がかかることもあるので、立ち上げ直後の作業として計画に入れておきます。
+プロトタイプ：画面や動きを早めに見せるための試作品。AIを使うと短時間で作れるので、要件定義の段階で顧客に見せて認識をそろえるのに有効です。</aside>
+</section>
+<section lang="ja" id="hybridplan">
+<p class="eyebrow">HYBRID PLANNING</p>
+<h2>ハイブリッド計画：固い所と柔らかい所を分ける</h2>
+<table class="tbl">
+<tr><th>領域</th><th>進め方</th><th>あおばスポーツ案件での例</th></tr>
+<tr><td class="rowh">要件の大枠・契約</td><td><span class="tag wf" style="margin:0">WF</span>　最初に合意して固定</td><td>対象範囲・予算・最終リリース日</td></tr>
+<tr><td class="rowh">画面・機能の中身</td><td><span class="tag ag" style="margin:0">アジャイル</span>　スプリントで作って見せる</td><td>予約画面の使い勝手、キャンセル待ちの細かい動き</td></tr>
+<tr><td class="rowh">外部連携・移行</td><td><span class="tag wf" style="margin:0">WF</span>　手順と期日を固めて進める</td><td>会員データ移行、既存システムとの切替日</td></tr>
+<tr><td class="rowh">実装・テスト</td><td><span class="tag ai" style="margin:0">AI駆動</span>　生成と自動テストで速く回す</td><td>画面・APIの実装、テストコードの叩き台</td></tr>
+</table>
+<div class="quote" style="margin-top:36px">全体は<span class="hl">マイルストーン</span>で縛り、その間をスプリントで進める。<br>顧客には「どこが決まっていて、どこを一緒に決めていくか」を最初に説明します。</div>
+<aside>日本の受託開発では、契約や予算の都合で「全体はウォーターフォール、開発の中身はアジャイル」というハイブリッドがよく採られます。うまくいくかどうかは、「固定するもの」と「変えてよいもの」の線引きを顧客と合意できるかで決まります。
+失敗パターン：①アジャイルと言いながら、範囲も期日も金額も全部固定（変えられるものがない）。②スプリントで作り直しを繰り返し、マイルストーンが守れない。②を防ぐため、各スプリントのレビューで「マイルストーンまでに何が残っているか」を必ず確認します。
+契約の補足：アジャイル部分は、成果物の完成ではなく作業に対して支払う準委任契約で結ぶことが多いです。どちらの契約にするかは、会社の法務・営業と相談して決めます。</aside>
+</section>
+<section lang="ja" id="l5adv1" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：遅れを取り戻すための計画の用語</h2>
+<div class="grid2">
+<div class="card wfc"><h3>フロート（余裕）</h3><p class="en">Float / Slack</p><p class="body">全体を遅らせずに遅らせられる日数。クリティカルパス上はゼロ。</p></div>
+<div class="card wfc"><h3>クリティカルチェーン</h3><p class="en">Critical Chain</p><p class="body">人の制約も入れた最長経路。各作業の余裕を集め、最後に<b>プロジェクトバッファ</b>として置く。</p></div>
+<div class="card agc"><h3>ファストトラッキング</h3><p class="en">Fast Tracking</p><p class="body">順番にやる予定の作業を<b>重ねて</b>進める。速くなるが、手戻りのリスクが増える。</p></div>
+<div class="card agc"><h3>クラッシング</h3><p class="en">Crashing</p><p class="body">人やお金を<b>追加</b>して期間を縮める。費用が増え、効くのはクリティカルパス上だけ。</p></div>
+</div>
+<aside>フロート：正確には、全体の終了日に影響しない余裕を「トータルフロート」、次の作業の開始に影響しない余裕を「フリーフロート」と呼び分けます。まずは「クリティカルパス上はゼロ、それ以外にはある」と覚えれば十分です。
+クリティカルチェーン：E.ゴールドラットが提唱した手法（CCPM）です。各作業の見積りから「念のため」の余裕を抜いて短めに置き、抜いた分をまとめて最後に置きます。バッファの消費量を見て、危険度を判断します。第4回の「バッファは作業ごとに水増ししない」と同じ考え方です。
+ファストトラッキング：例えば「設計が全部終わってから開発」ではなく、「設計が終わった画面から開発を始める」。前のガントチャートの設計と開発の重なりがこれです。設計の変更が開発の手戻りになるリスクがあります。
+クラッシング：「遅れているプロジェクトに人を追加すると、さらに遅れる」というブルックスの法則が有名です。新しい人への説明や調整に既存メンバーの時間が取られるためです。追加するなら、早めに、説明しなくても進められる独立した作業に入れるのが定石です。
+遅れを取り戻す手段の順番の目安：①範囲を減らす・後ろに回す（顧客と合意）→ ②ファストトラッキング → ③クラッシング。残業で取り戻すのは短期間に限り、続けると品質が落ちて逆効果になります。</aside>
+</section>
+<section lang="ja" id="l5work" class="alt">
+<p class="eyebrow">WORK 5</p>
+<h2>演習：あおばスポーツ案件のスケジュールを引く</h2>
+<div class="grid2">
+<div class="workbox"><p class="tag wf">全体計画</p><h3>マイルストーンとクリティカルパス</h3><p class="body">演習4の見積りと第3回のWBSから、依存関係を整理し、マイルストーンを5つ置いて、クリティカルパスを示してください。</p></div>
+<div class="workbox"><p class="tag ag">体制と会議</p><h3>体制図とコミュニケーション計画</h3><p class="body">開発4名＋テスター1名の担当を決め、定例会・報告・顧客の確認会を「誰と・いつ・何を」の表にしてください。</p></div>
+</div>
+<p class="note">表計算ソフトで週単位のガントチャートにし、チャットに貼り付けてください。ロールプレイ「フェーズ4」で顧客に提示します。</p>
+<p class="note" style="margin-top:12px"><span class="hl">発展課題：</span>顧客から「2週間早めたい」と言われた想定で、範囲調整・ファストトラッキング・クラッシングの3案を比べてください。</p>
+<aside>観点：①顧客側の作業（要件の確認、会員データの提供、受入テスト）が計画に入っているか。②テスターの作業が後半に集中しすぎていないか（平準化）。③移行のリハーサルが入っているか。④年末年始や顧客の繁忙期（フィットネスクラブなら入会が増える時期など）を考慮しているか。⑤バッファを置いた場所と量を説明できるか。
+マイルストーンの例：要件確定／基本設計承認／開発完了／総合テスト完了／リリース判定。アジャイル寄りにする場合は「最小版リリース（MVP）」をマイルストーンに入れてもよいです。MVP（Minimum Viable Product）は、価値を確かめられる最小限の機能をもった製品のことです。
+【発展課題の観点】範囲調整は費用が増えず手戻りも少ないが、顧客の合意が必要。ファストトラッキングは費用が増えにくいが手戻りのリスク。クラッシングは費用増とブルックスの法則に注意。それぞれの影響（費用・品質・リスク）を表にして、顧客に選んでもらう形になっていれば合格です。</aside>
+</section>
+<section lang="ja" id="l5rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイへ：フェーズ4「見積り・計画の提示」</h2>
+<p class="lead">第4回の見積りと今回の計画をそろえて、顧客の大川課長に提示し、合意を取りましょう。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ開始：フェーズ4</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">三点見積り（演習4）、ガントチャート・体制図・会議の表（演習5）</p></div>
+<div class="card"><h3>ゴール</h3><p class="body">見積り・スケジュール・前提条件・顧客側の作業について合意する</p></div>
+<div class="card"><h3>大事な心がまえ</h3><p class="body">「できます」と即答しない。持ち帰って検討するのも立派な対応</p></div>
+</div>
+<aside>顧客の要望と計画が合わないときは、その場で無理に合わせず、「範囲・期間・費用・品質のどれを動かすか」の選択肢を示して、決めてもらいましょう。合意した内容は議事録にして送るところまでが1セットです。フェーズの終わりに講師から講評があります。</aside>
+</section>
+<section lang="ja" id="l6" class="dark" style="justify-content:center">
+<p class="lessonno">06</p>
+<p class="eyebrow">LESSON 6</p>
+<h1>各工程の推進・進捗管理</h1>
+<p class="lead" style="margin-top:24px">「終わった」の基準をそろえ、悪い知らせほど早く届く仕組みをつくる</p>
+<aside>第6回のゴール：工程ごとの開始条件・完了条件を言えること。レビューと定例会議を運営でき、事実と見解を分けた週次報告を書けること。スクラムのイベントとバーンダウンチャート、EVMの基本指標を読めること。</aside>
+</section>
+<section lang="ja" id="gates">
+<p class="eyebrow">PHASE GATES</p>
+<h2>工程ごとの開始条件・完了条件</h2>
+<table class="tbl">
+<tr><th>工程</th><th>始める条件</th><th>終わる条件</th><th>PMの確認ポイント</th></tr>
+<tr><td class="rowh">要件定義</td><td>目的・範囲・体制の合意</td><td>要件定義書の顧客承認</td><td>未決事項が一覧で残っていないか</td></tr>
+<tr><td class="rowh">設計</td><td>要件の承認、未決事項の期限</td><td>設計書のレビュー完了</td><td>要件と設計の対応が取れているか</td></tr>
+<tr><td class="rowh">開発</td><td>設計の承認、開発環境の準備</td><td>単体テストとコードレビュー完了</td><td>完了数で進捗を見ているか</td></tr>
+<tr><td class="rowh">結合・総合テスト</td><td>テスト計画・データ・環境の準備</td><td>予定の消化と重大バグゼロ</td><td>バグが収束しているか</td></tr>
+<tr><td class="rowh">受入・リリース</td><td>総合テスト完了の報告</td><td>顧客の受入承認とリリース判定</td><td>移行と戻し手順の確認</td></tr>
+</table>
+<p class="note">完了条件を満たさずに次へ進むときは、<b>残った課題・リスク・期限を明記</b>し、顧客と合意したうえで進めます。</p>
+<aside>開始条件・完了条件：英語ではエントリー基準・イグジット基準（Entry / Exit Criteria）と呼びます。工程の区切りで「次に進んでよいか」を判断する会議を、フェーズゲートやデザインレビュー、工程完了判定会などと呼びます。
+なぜ必要か：完了条件が曖昧だと、「要件定義は終わったことにして設計に入ったが、実は未決事項だらけ」という状態になり、後の工程で手戻りが一気に噴き出します。炎上案件の多くは、この「見切り発車」が原因です。
+条件付きで進む判断は現場でよくあります。その場合は「何が残っているか」「いつまでに誰が片付けるか」「片付かなかったらどうなるか」を記録して合意します。黙って進むのが一番危険です。
+戻し手順：リリース後に問題が起きたとき、元の状態に戻す手順（切り戻し、ロールバック）。リリース判定では必ず確認します（ロールプレイ フェーズ8でも扱います）。</aside>
+</section>
+<section lang="ja" id="review" class="alt">
+<p class="eyebrow">REVIEWS</p>
+<h2>レビューは「準備・実施・追跡」の3段で回す</h2>
+<div class="grid3">
+<div class="card"><p class="tag cm">準備</p><h3>目的と観点を決める</h3><ul class="ul"><li>何を確かめる会か</li><li>観点のチェックリスト</li><li>資料は前日までに配る</li><li>決める人を必ず呼ぶ</li></ul></div>
+<div class="card"><p class="tag ag">実施</p><h3>物を見て、人を責めない</h3><ul class="ul"><li>時間を区切る（60分目安）</li><li>指摘はその場で記録</li><li>直し方の議論は別の場で</li><li>重要度をつける</li></ul></div>
+<div class="card"><p class="tag wf">追跡</p><h3>直るまで見届ける</h3><ul class="ul"><li>指摘ごとに担当と期限</li><li>修正を再確認して閉じる</li><li>指摘の傾向を集計</li><li>多い指摘は次に生かす</li></ul></div>
+</div>
+<p class="note">レビューで見つけた問題は、テストや本番で見つかるより<b>ずっと安く</b>直せます。だからこそ、指摘の多さは責める材料ではなく成果です。</p>
+<aside>レビューの種類：ウォークスルー（作成者が説明しながら一緒に確認する）、インスペクション（役割と観点を決めた公式のレビュー。司会・記録係・レビュアーを分ける）、ピアレビュー（同僚同士の確認）、コードレビュー（プルリクエストでの確認など）があります。重要な成果物ほど公式なやり方を選びます。
+「人を責めない」：指摘が作成者の評価につながると、作成者はレビューを避け、問題を隠すようになります。「この設計はこういう場合に困る」のように成果物について話すのが基本です。
+直し方の議論を別にする理由：レビューの場で解決策を議論し始めると時間が足りなくなり、残りの資料が見られません。「問題の指摘」と「解決策の検討」を分けます。
+指摘の傾向：例えば「エラー時の処理の考慮漏れ」が多ければ、設計書のテンプレートにその項目を足す、チェックリストに加える、といった再発防止につなげます。これがチームの品質を上げる一番の近道です。</aside>
+</section>
+<section lang="ja" id="meeting">
+<p class="eyebrow">STATUS MEETING</p>
+<h2>定例会議は「決める場」として運営する</h2>
+<div class="grid2">
+<div class="card"><h3>アジェンダの型（60分）</h3><ol class="ul"><li>前回の宿題の確認（5分）</li><li>進捗：全体の信号色と要点（10分）</li><li>課題・リスク：悪い話から（20分）</li><li>決めてほしいこと（15分）</li><li>宿題と次回の確認（10分）</li></ol></div>
+<div class="card"><h3>議事録に必ず残すこと</h3><ul class="ul"><li><b>決定事項</b>：何が決まったか</li><li><b>宿題</b>：誰が・何を・いつまでに</li><li><b>保留</b>：決まらなかったことと次の期限</li><li><b>共有事項</b>：報告しただけのこと</li></ul><p class="body" style="margin-top:16px">会議の後、<b>当日中</b>に送って確認をもらう。</p></div>
+</div>
+<div class="quote" style="margin-top:36px">「報告を聞くだけの会議」にしない。報告は資料で事前に済ませ、<br>会議の時間は<span class="hl">決めること</span>と<span class="hl">困っていることの相談</span>に使います。</div>
+<aside>アジェンダ：会議の議題と時間配分。事前に参加者へ送り、「この会議で何を決めるか」を共有します。決める人が欠席するなら、会議を延期するか、決める項目を外します。
+宿題（アクションアイテム）は「担当・内容・期限」の3点がそろって初めて意味があります。「検討します」だけで期限がない宿題は、ほぼ実行されません。次の定例の最初に必ず確認します。
+議事録を当日中に送る理由：記憶が新しいうちに認識のずれを見つけるためです。「言った・言わない」のもめごとを防ぐ一番の手段で、第11回の顧客折衝でも重要になります。
+課題とリスクの違い：課題（Issue）はすでに起きている問題、リスク（Risk）はまだ起きていないが起きるかもしれない問題です。第9回で詳しく扱います。</aside>
+</section>
+<section lang="ja" id="report" class="alt">
+<p class="eyebrow">WEEKLY REPORT</p>
+<h2>週次報告の書き方</h2>
+<div style="display:grid;grid-template-columns:560px 1fr;gap:40px">
+<div class="card"><h3>4つの原則</h3><ul class="ul"><li><b>結論から</b>：全体の信号色と要約3行</li><li><b>悪い話を先に</b>：遅れ・問題を最初に</li><li><b>事実と見解を分ける</b>：数字と自分の判断を混ぜない</li><li><b>お願いは具体的に</b>：誰に・何を・いつまで</li></ul></div>
+<div class="report">
+<p class="body" style="margin-bottom:14px"><span class="sig y">黄：注意</span><b>第8週　全体：1週間遅れの恐れ、来週中に回復策を判断</b></p>
+<div class="kv">
+<p class="k">事実</p><p class="v">外部連携の仕様回答が予定より3日遅れ。クリティカルパス上の作業。</p>
+<p class="k">見解</p><p class="v">今週中に回答があれば、バッファ内で吸収できる見込み。</p>
+<p class="k">対応</p><p class="v">回答待ちの間、画面側の実装を先行（担当：佐藤）。</p>
+<p class="k">お願い</p><p class="v">仕様回答を12/20（金）までに（大川課長）。</p>
+</div>
+</div>
+</div>
+<p class="note">信号色の目安：<b>緑</b>＝計画どおり／<b>黄</b>＝遅れや問題があるが自力で回復できる／<b>赤</b>＝顧客の判断や支援がないと回復できない。</p>
+<aside>例の人名・日付はすべて架空です。
+信号色（RAG：Red / Amber / Green）：全体の状態を一目で伝える方法です。大事なのは基準を事前に合意しておくこと。基準がないと、PMは赤を出したくないので黄が続き、ある日突然赤になる「スイカ（外は緑、中は赤）」状態になります。
+悪い話を先に：受け手は最初の数行しか読まないことが多いからです。良い話を先に書いて悪い話を最後に小さく書くと、「聞いていない」と言われます。悪い話を早く出したPMは、むしろ信頼されます。
+事実と見解を分ける：「3日遅れ」は事実、「吸収できる見込み」は見解です。混ぜると、読み手が自分で判断できなくなります。見解には根拠も添えます。
+お願い：顧客にやってもらいたいことは、担当者名と期限を書いて、定例でも口頭で念押しします。期限を過ぎたら、その影響（何日遅れるか）を次の報告に事実として書きます。</aside>
+</section>
+<section lang="ja" id="l6method">
+<p class="eyebrow">BY APPROACH</p>
+<h2>手法別：推進と進捗管理のポイント</h2>
+<div class="grid3">
+<div class="card wfc"><p class="tag wf">ウォーターフォール</p><h3>完了数で測る</h3><ul class="ul"><li>進捗は「作業者の感覚の%」でなく<b>完了した数</b></li><li>予定と実績の差を週次で</li><li>工程完了判定で区切る</li><li>遅れは<b>クリティカルパス</b>から確認</li></ul></div>
+<div class="card agc"><p class="tag ag">アジャイル</p><h3>リズムで回す</h3><ul class="ul"><li>スクラムの4つのイベント</li><li>バーンダウンで残りを見る</li><li>完了の定義（DoD）で判定</li><li>障害を取り除くのがPMの役目</li></ul></div>
+<div class="card aic"><p class="tag ai">AI駆動</p><h3>生成物の流れを管理</h3><ul class="ul"><li>生成 → 自動チェック → 人のレビュー → 統合</li><li>静的解析・自動テストを必ず通す</li><li>レビュー待ちの<b>滞留数</b>を見る</li><li>手戻り率・指摘数を追う</li></ul></div>
+</div>
+<p class="note">どの手法でも、進捗は「<b>終わったか・終わっていないか</b>」の2択で数えると、ごまかしが効かなくなります。</p>
+<aside>【ウォーターフォール】「90%症候群」：作業者に進捗を聞くと「90%終わっています」と答え、そこから何週間も終わらない現象です。残りの10%に難しい部分が残っていることが多いためです。作業を小さく分け、「完了したかどうか」で数えるのが対策です。
+【アジャイル】スクラムでは、PMという役割は定義されていません。プロダクトオーナー（何を作るかを決める）、スクラムマスター（チームの進め方を支える）、開発者の3つです。日本の受託開発でアジャイルを採るときは、PMがスクラムマスターや顧客との調整役を兼ねることが多いです。チームの作業を妨げている問題（障害、インペディメント）を取り除くのが大きな仕事です。
+【AI駆動】AIで生成したコードは量が増えるため、「レビュー待ちが溜まる」「確認が甘くなる」が典型的な問題です。静的解析（コードを動かさずにルール違反や危ない書き方を見つける）や自動テストを先に通してから人がレビューする流れにし、レビュー待ちの件数を毎日見ます。品質指標としては、レビュー指摘数、テストのカバレッジ（テストで実行されたコードの割合）、手戻り率（一度完了したものを直した割合）などを使います。カバレッジは高いほど安心ですが、AIが作ったテストは「通るだけで中身を確かめていない」こともあるので、テストの中身もレビューします。</aside>
+</section>
+<section lang="ja" id="scrum" class="alt">
+<p class="eyebrow">SCRUM EVENTS</p>
+<h2>スクラムの4つのイベントとバーンダウン</h2>
+<div style="display:grid;grid-template-columns:720px 1fr;gap:48px">
+<table class="tbl">
+<tr><th>イベント</th><th>目的</th></tr>
+<tr><td class="rowh">スプリント<br>プランニング</td><td>今回のゴールと、やる項目・やり方を決める</td></tr>
+<tr><td class="rowh">デイリー<br>スクラム</td><td>毎日15分。ゴールに向けた進み具合と障害を共有</td></tr>
+<tr><td class="rowh">スプリント<br>レビュー</td><td>できたものを顧客に見せ、次に何をするか話す</td></tr>
+<tr><td class="rowh">レトロス<wbr>ペクティブ</td><td>進め方を振り返り、次に改善することを1〜2個決める</td></tr>
+</table>
+<div class="diagram" style="width:848px;height:520px">
+<svg viewBox="0 0 848 470" width="848" height="470" style="position:absolute;left:0;top:0" aria-label="バーンダウンチャート。理想線は40ポイントから10日目に0へ直線で下がる。実績は7日目で残り20ポイントと、理想線より上にあり遅れている">
+<line x1="80" y1="20" x2="80" y2="420" stroke="#55657A" stroke-width="3"/><line x1="80" y1="420" x2="830" y2="420" stroke="#55657A" stroke-width="3"/>
+<line x1="80" y1="40" x2="820" y2="420" stroke="#2E5C8A" stroke-width="4" stroke-dasharray="14 10"/>
+<polyline points="80,40 154,40 228,68.5 302,87.5 376,87.5 450,135 524,173 598,230" fill="none" stroke="#B4561A" stroke-width="6"/>
+<circle cx="598" cy="230" r="10" fill="#B4561A"/>
+</svg>
+<p class="lbl" style="left:20px;top:24px">40</p>
+<p class="lbl" style="left:36px;top:404px">0</p>
+<p class="lbl" style="left:70px;top:432px">1日目</p>
+<p class="lbl" style="left:760px;top:432px">10日目</p>
+<p class="lbl w" style="left:300px;top:300px">理想線（点線）</p>
+<p class="lbl o" style="left:620px;top:212px">実績：7日目で残り20</p>
+<p class="lbl b" style="left:96px;top:470px">縦軸：残りのストーリーポイント</p>
+</div>
+</div>
+<aside>スクラムガイド（スクラムの公式な定義文書）では、スプリントそのものを含めて5つのイベントとしていますが、ここでは会議として行う4つを紹介しています。
+スプリントプランニング：プロダクトオーナーが優先順位の高い項目を説明し、開発者が「今回のスプリントでどこまでできるか」を決めます。ベロシティを目安にし、詰め込みすぎないことが大切です。
+デイリースクラム：「昨日やったこと・今日やること・困っていること」を話す形が有名ですが、目的は「スプリントのゴールに届きそうか」を確認することです。問題の詳しい議論は、終わった後に関係者だけで行います。PMが進捗を問い詰める場にしてはいけません。
+スプリントレビュー：顧客に動くものを見せて意見をもらう場で、デモだけの会ではありません。バックログの順番を見直すきっかけにします。
+レトロスペクティブ：KPT（Keep：続けること／Problem：問題／Try：次に試すこと）などの型で振り返ります。改善を1〜2個に絞り、次のスプリントで必ず実行するのがコツです。
+バーンダウンチャートの読み方：実績が理想線より上にあれば遅れ、下にあれば前倒しです。例では7日目に残り20ポイントで、理想（約12ポイント）より遅れています。残り3日で20ポイントは厳しいので、デイリーで「ゴールに届かせるために、何をやめるか」をプロダクトオーナーと相談します。途中で平らな期間（2日目、5日目）があるのは、項目が「完了」にならず残っていたことを示します。</aside>
+</section>
+<section lang="ja" id="l6adv1" class="alt">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：EVMで「遅れ」と「使いすぎ」を数字にする</h2>
+<div class="grid3">
+<div class="card wfc"><h3>PV 100人日</h3><p class="en">Planned Value／計画価値</p><p class="body">今日までに終わる<b>予定だった</b>作業の量</p></div>
+<div class="card wfc"><h3>EV 80人日</h3><p class="en">Earned Value／出来高</p><p class="body">実際に<b>終わった</b>作業の、計画上の量</p></div>
+<div class="card wfc"><h3>AC 90人日</h3><p class="en">Actual Cost／実コスト</p><p class="body">実際に<b>使った</b>工数</p></div>
+</div>
+<p class="formula" style="margin-top:36px">SPI ＝ EV ÷ PV ＝ 80÷100 ＝ <span class="hl">0.8</span>　→ 予定の8割しか進んでいない（遅れ）<br>CPI ＝ EV ÷ AC ＝ 80÷90 ≒ <span class="hl">0.89</span>　→ 1人日で0.89人日分の成果（使いすぎ）</p>
+<p class="note">1.0より小さければ「遅れ」「使いすぎ」。全体400人日の案件なら、このままだと完了時に 400÷0.89 ≒ <b>450人日</b>かかる見込みです。</p>
+<aside>EVM（Earned Value Management、出来高管理）：予定・出来高・実コストの3つを同じ単位（人日や金額）で比べ、スケジュールとコストの状態を数字で表す手法です。公共系や大規模案件の報告で求められることがあります。
+例の読み方：計画では今日までに100人日分の作業が終わっているはずでした（PV）。実際に終わった作業は、計画上80人日分です（EV）。その80人日分を終わらせるのに、実際には90人日を使いました（AC）。
+SPI（スケジュール効率指数）：0.8なので、計画の8割のペースでしか進んでいません。SV（スケジュール差異）＝EV−PV＝−20人日とも表します。
+CPI（コスト効率指数）：0.89なので、使った工数に対して成果が少ない状態です。CV（コスト差異）＝EV−AC＝−10人日。
+完了時の見込み：EAC（完了時総コスト見積り）＝BAC（完了時の予算＝全体の計画量）÷CPI。400÷0.89≒450人日で、約50人日の超過が見込まれます。これは「今の効率がこのまま続けば」という前提の予測です。
+注意点：EVが正しく測れないと意味がありません。EVは「完了した作業パッケージの見積り工数」で数えるのが確実で、作業中のものを「50%」と数えるなら、事前にルールを決めておきます（例：着手で0%、完了で100%）。第3回の作業パッケージとベースラインが、ここでつながります。</aside>
+</section>
+<section lang="ja" id="l6adv2">
+<p class="eyebrow">ADVANCED</p>
+<h2>発展：バグ収束曲線で「出し切ったか」を見る</h2>
+<div style="display:grid;grid-template-columns:1000px 1fr;gap:48px">
+<div class="diagram" style="width:1000px;height:560px">
+<svg viewBox="0 0 1000 500" width="1000" height="500" style="position:absolute;left:0;top:0" aria-label="バグ収束曲線。累積発見数はS字に増えて後半は伸びが鈍り、累積修正数はそれを少し遅れて追いかけ、最後に近づいている">
+<line x1="70" y1="20" x2="70" y2="450" stroke="#55657A" stroke-width="3"/><line x1="70" y1="450" x2="980" y2="450" stroke="#55657A" stroke-width="3"/>
+<path d="M70,450 C300,410 420,110 980,70" fill="none" stroke="#B4561A" stroke-width="6"/>
+<path d="M70,450 C400,440 560,180 980,92" fill="none" stroke="#2E5C8A" stroke-width="6" stroke-dasharray="16 10"/>
+</svg>
+<p class="lbl o" style="left:150px;top:150px">累積発見数（実線）</p>
+<p class="lbl w" style="left:640px;top:360px">累積修正数（点線）</p>
+<p class="lbl b" style="left:740px;top:20px">伸びが鈍る＝収束</p>
+<p class="lbl" style="left:820px;top:462px">テスト日数 →</p>
+<p class="lbl" style="left:84px;top:470px">縦軸：バグの件数（累積）</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="card"><h3>良い形</h3><p class="body">発見の伸びが鈍り、修正が追いついて差（未解決）が小さい</p></div>
+<div class="card"><h3>危ない形</h3><p class="body">発見が伸び続ける／テストが進まず平らなだけ／修正が追いつかない</p></div>
+</div>
+</div>
+<aside>バグ収束曲線（信頼度成長曲線とも呼ばれます）：テスト期間中に見つかったバグの累積数をグラフにしたものです。最初はたくさん見つかり、品質が上がるにつれて新しいバグが見つかりにくくなるため、S字のような形になります。図は形のイメージで、実際のデータではありません。
+注意：曲線が平らになっても、「テストを消化していないから見つからないだけ」の場合があります。必ずテストの消化件数（何件中何件実施したか）と一緒に見ます。
+未解決の数：発見数と修正数の差です。リリース判定では「重大度の高い未解決がゼロか」「残った軽微なバグに回避策があるか」を確認します。
+他の品質指標：バグ密度（規模あたりのバグ件数。例：1000行あたり何件）、テスト密度（規模あたりのテスト件数）、レビュー指摘密度など。自社の過去案件の値と比べて、極端に少なければ「テストやレビューが甘いのでは」、多ければ「作りに問題があるのでは」と考えます。基準値は会社や案件の種類で大きく違うので、他社の数字をそのまま使わないようにします。</aside>
+</section>
+<section lang="ja" id="l6work" class="alt">
+<p class="eyebrow">WORK 6</p>
+<h2>演習：週次報告書を書く</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div class="card"><h3>第8週の状況（すべて架空）</h3><ul class="ul"><li>画面実装：全10本中7本完了（予定は9本）</li><li>外部連携の仕様回答が顧客から3日遅れ</li><li>AI生成のテストコード40件がレビュー待ち</li><li>テスターが来週1日休む予定</li><li>バッファ：10日中、残り7日</li></ul></div>
+<div class="workbox"><h3>この状況で、顧客向けの週次報告を書いてください</h3><p class="body">全体の信号色と要約3行 → 悪い話から → 事実と見解を分けて → 対応策 → 顧客へのお願い（担当・期限つき）の順に。</p></div>
+</div>
+<p class="note">メモ帳などで書いてチャットに貼り付けてください。ロールプレイ「フェーズ5」の最初の定例で、この報告書を使います。</p>
+<p class="note" style="margin-top:12px"><span class="hl">発展課題：</span>画面1本を5人日として、画面実装のSPIを計算し、報告書の「事実」に加えてください。</p>
+<aside>観点：①信号色の判断に根拠があるか（自力で回復できるなら黄、顧客の判断が必要なら赤）。②一番悪い話（クリティカルパス上の外部連携の遅れ）が先頭にあるか。③「遅れています」だけでなく、何日・何本と数字で書けているか。④レビュー待ちの滞留を「チーム内の課題」として対応策（レビュー担当の追加、自動チェックの強化など）と一緒に書けているか。⑤顧客へのお願いに担当者と期限があるか。
+解答例の要約3行：「全体は黄。外部連携の仕様回答が3日遅れており、今週中に回答がない場合は1週間の遅れにつながる恐れ。画面実装は2本遅れているが、来週中に回復見込み。」
+【発展課題の観点】PV＝9本×5＝45人日、EV＝7本×5＝35人日、SPI＝35÷45≒0.78。「画面実装は予定の約8割の進み」と事実として書き、回復策とセットで示せれば十分です。</aside>
+</section>
+<section lang="ja" id="l6rp" class="dark">
+<p class="eyebrow">ROLE PLAY</p>
+<h2>ロールプレイへ：フェーズ5「推進・定例報告」</h2>
+<p class="lead">開発が始まりました。定例会で進捗を報告し、決めるべきことを顧客と決めていきます。</p>
+<p class="quote" style="font-size:40px;font-weight:700">ロールプレイ開始：フェーズ5</p>
+<div class="grid3" style="margin-top:48px">
+<div class="card"><h3>準備するもの</h3><p class="body">週次報告書（演習6）、定例のアジェンダ、フェーズ4で合意した計画</p></div>
+<div class="card"><h3>見られるポイント</h3><p class="body">悪い話を先に伝えられるか。決定事項と宿題を残せるか</p></div>
+<div class="card"><h3>注意</h3><p class="body">途中で予定外の出来事や、新しい登場人物が現れるかもしれません</p></div>
+</div>
+<aside>第7回（アジャイル専門回）と第8回（AI駆動開発専門回）も、このフェーズに関係します。先に進めたい場合は今回の内容だけで挑戦して構いません。定例が終わったら、議事録（決定事項・宿題・保留）を書いて顧客役に送るところまでやってみましょう。</aside>
+</section></div></div>
+<div id="notes"></div>
+<div id="bar"><a href="../index.html">トップ</a><button id="prev">◀ 前へ</button><span id="cnt"></span><button id="next">次へ ▶</button><button id="tn">解説ノート表示</button></div>
+<script>
+const secs=[...document.querySelectorAll('#wrap section')];let i=0;
+const h=parseInt(location.hash.slice(1))-1;if(h>=0&&h<secs.length)i=h;
+function fit(){const st=document.getElementById('stage'),nb=document.body.classList.contains('shownotes');
+ const bh=innerHeight-48-(nb?Math.min(innerHeight*.3,document.getElementById('notes').offsetHeight):0);
+ const s=Math.min(innerWidth/1920,bh/1080);const w=document.getElementById('wrap');
+ w.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((bh-1080*s)/2)+'px) scale('+s+')';st.style.bottom=(innerHeight-bh)+'px';}
+function show(n){i=Math.max(0,Math.min(secs.length-1,n));secs.forEach((s,k)=>s.classList.toggle('cur',k==i));
+ document.getElementById('cnt').textContent=(i+1)+' / '+secs.length;
+ const a=secs[i].querySelector('aside');document.getElementById('notes').textContent=a?a.textContent.trim():'(ノートなし)';
+ history.replaceState(null,'','#'+(i+1));fit();}
+document.getElementById('prev').onclick=e=>{e.stopPropagation();show(i-1)};
+document.getElementById('next').onclick=e=>{e.stopPropagation();show(i+1)};
+document.getElementById('tn').onclick=e=>{e.stopPropagation();document.body.classList.toggle('shownotes');e.target.textContent=document.body.classList.contains('shownotes')?'解説ノート非表示':'解説ノート表示';fit()};
+document.getElementById('stage').onclick=e=>{const r=innerWidth;show(e.clientX<r*.25?i-1:i+1)};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key=='Home')show(0);else if(e.key=='End')show(secs.length-1);else if(e.key=='n')document.getElementById('tn').click()});
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1))-1;if(h!=i)show(h)});
+document.fonts&&document.fonts.ready.then(fit);show(i);
+</script></body></html>

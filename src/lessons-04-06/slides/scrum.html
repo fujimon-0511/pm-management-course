@@ -1,0 +1,34 @@
+<section lang="ja" id="scrum" class="alt">
+<p class="eyebrow">SCRUM EVENTS</p>
+<h2>スクラムの4つのイベントとバーンダウン</h2>
+<div style="display:grid;grid-template-columns:720px 1fr;gap:48px">
+<table class="tbl">
+<tr><th>イベント</th><th>目的</th></tr>
+<tr><td class="rowh">スプリント<br>プランニング</td><td>今回のゴールと、やる項目・やり方を決める</td></tr>
+<tr><td class="rowh">デイリー<br>スクラム</td><td>毎日15分。ゴールに向けた進み具合と障害を共有</td></tr>
+<tr><td class="rowh">スプリント<br>レビュー</td><td>できたものを顧客に見せ、次に何をするか話す</td></tr>
+<tr><td class="rowh">レトロス<wbr>ペクティブ</td><td>進め方を振り返り、次に改善することを1〜2個決める</td></tr>
+</table>
+<div class="diagram" style="width:848px;height:520px">
+<svg viewBox="0 0 848 470" width="848" height="470" style="position:absolute;left:0;top:0" aria-label="バーンダウンチャート。理想線は40ポイントから10日目に0へ直線で下がる。実績は7日目で残り20ポイントと、理想線より上にあり遅れている">
+<line x1="80" y1="20" x2="80" y2="420" stroke="#55657A" stroke-width="3"/><line x1="80" y1="420" x2="830" y2="420" stroke="#55657A" stroke-width="3"/>
+<line x1="80" y1="40" x2="820" y2="420" stroke="#2E5C8A" stroke-width="4" stroke-dasharray="14 10"/>
+<polyline points="80,40 154,40 228,68.5 302,87.5 376,87.5 450,135 524,173 598,230" fill="none" stroke="#B4561A" stroke-width="6"/>
+<circle cx="598" cy="230" r="10" fill="#B4561A"/>
+</svg>
+<p class="lbl" style="left:20px;top:24px">40</p>
+<p class="lbl" style="left:36px;top:404px">0</p>
+<p class="lbl" style="left:70px;top:432px">1日目</p>
+<p class="lbl" style="left:760px;top:432px">10日目</p>
+<p class="lbl w" style="left:300px;top:300px">理想線（点線）</p>
+<p class="lbl o" style="left:620px;top:212px">実績：7日目で残り20</p>
+<p class="lbl b" style="left:96px;top:470px">縦軸：残りのストーリーポイント</p>
+</div>
+</div>
+<aside>スクラムガイド（スクラムの公式な定義文書）では、スプリントそのものを含めて5つのイベントとしていますが、ここでは会議として行う4つを紹介しています。
+スプリントプランニング：プロダクトオーナーが優先順位の高い項目を説明し、開発者が「今回のスプリントでどこまでできるか」を決めます。ベロシティを目安にし、詰め込みすぎないことが大切です。
+デイリースクラム：「昨日やったこと・今日やること・困っていること」を話す形が有名ですが、目的は「スプリントのゴールに届きそうか」を確認することです。問題の詳しい議論は、終わった後に関係者だけで行います。PMが進捗を問い詰める場にしてはいけません。
+スプリントレビュー：顧客に動くものを見せて意見をもらう場で、デモだけの会ではありません。バックログの順番を見直すきっかけにします。
+レトロスペクティブ：KPT（Keep：続けること／Problem：問題／Try：次に試すこと）などの型で振り返ります。改善を1〜2個に絞り、次のスプリントで必ず実行するのがコツです。
+バーンダウンチャートの読み方：実績が理想線より上にあれば遅れ、下にあれば前倒しです。例では7日目に残り20ポイントで、理想（約12ポイント）より遅れています。残り3日で20ポイントは厳しいので、デイリーで「ゴールに届かせるために、何をやめるか」をプロダクトオーナーと相談します。途中で平らな期間（2日目、5日目）があるのは、項目が「完了」にならず残っていたことを示します。</aside>
+</section>

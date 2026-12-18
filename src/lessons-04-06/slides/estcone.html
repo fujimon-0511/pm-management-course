@@ -1,0 +1,26 @@
+<section lang="ja" id="estcone" class="alt">
+<p class="eyebrow">CONE OF UNCERTAINTY</p>
+<h2>見積りの精度は、工程が進むほど上がる</h2>
+<div class="diagram" style="width:1664px;height:520px">
+<svg viewBox="0 0 1664 440" width="1664" height="440" style="position:absolute;left:0;top:0" aria-label="不確実性コーン：左の構想段階では見積りの幅が大きく、工程が進むにつれて右に向かって幅が小さくなる図">
+<path d="M80,20 C500,150 1000,200 1580,222 L1580,238 C1000,260 500,310 80,440 Z" fill="#D7E1EC"/>
+<path d="M80,20 C500,150 1000,200 1580,222" fill="none" stroke="#2E5C8A" stroke-width="5"/>
+<path d="M80,440 C500,310 1000,260 1580,238" fill="none" stroke="#2E5C8A" stroke-width="5"/>
+<line x1="40" y1="230" x2="1630" y2="230" stroke="#B4561A" stroke-width="3" stroke-dasharray="12 10"/>
+<g stroke="#9AABBF" stroke-width="2" stroke-dasharray="4 8"><line x1="380" y1="10" x2="380" y2="440"/><line x1="680" y1="10" x2="680" y2="440"/><line x1="980" y1="10" x2="980" y2="440"/><line x1="1280" y1="10" x2="1280" y2="440"/></g>
+</svg>
+<p class="lbl b" style="left:80px;top:460px;transform:translateX(-50%)">構想</p>
+<p class="lbl b" style="left:380px;top:460px;transform:translateX(-50%)">要件定義</p>
+<p class="lbl b" style="left:680px;top:460px;transform:translateX(-50%)">基本設計</p>
+<p class="lbl b" style="left:980px;top:460px;transform:translateX(-50%)">詳細設計</p>
+<p class="lbl b" style="left:1280px;top:460px;transform:translateX(-50%)">開発</p>
+<p class="lbl b" style="left:1580px;top:460px;transform:translateX(-50%)">テスト</p>
+<p class="lbl o" style="left:1300px;top:140px">点線＝実際にかかる量</p>
+<p class="lbl w" style="left:120px;top:110px">見積りの幅が大きい</p>
+<p class="lbl w" style="left:1300px;top:270px">幅が小さくなる</p>
+</div>
+<p class="note">だから見積りは<b>1回で終わらせず</b>、工程の区切りごとに出し直す。顧客にも「今の精度」を一緒に伝えます。</p>
+<aside>この図は「不確実性コーン（Cone of Uncertainty）」と呼ばれ、ソフトウェア見積りの分野でB.ベームやS.マコネルらが紹介したことで広く知られています。構想段階では、実際の値の数分の1から数倍まで外れうるとされます。図の幅はイメージで、正確な比率を表すものではありません。
+大事なのは「コーンは自然には細くならない」ことです。要件を決め、設計を固め、リスクをつぶすという仕事をして初めて幅が狭まります。決めるべきことを決めないまま進むと、開発に入っても見積りの幅は大きいままです。
+現場での使い方：構想段階で金額を求められたら「現時点は概算で、要件定義後に精度を上げて再見積りします」と、幅と再見積りのタイミングをセットで伝えます。</aside>
+</section>

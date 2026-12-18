@@ -1,0 +1,17 @@
+<section lang="ja" id="incident">
+<p class="eyebrow">INCIDENT RESPONSE</p>
+<h2>障害対応の6つの流れ</h2>
+<div class="grid3" style="gap:40px 40px">
+<div class="phase"><p class="pnum">1</p><div><p class="ph3">検知</p><p class="body">監視の通知や利用者の問い合わせで気づく。誰がいつ気づいたかを記録</p></div></div>
+<div class="phase"><p class="pnum">2</p><div><p class="ph3">初動</p><p class="body">影響範囲と緊急度を判断し、対応の指揮をとる人を決める</p></div></div>
+<div class="phase"><p class="pnum now">3</p><div><p class="ph3">連絡</p><p class="body">決めた経路で第一報。分からないことは「調査中」とし、次の連絡時刻を約束</p></div></div>
+<div class="phase"><p class="pnum now">4</p><div><p class="ph3">暫定対処</p><p class="body">まず復旧。切り戻し・再起動・回避策で業務を再開させる</p></div></div>
+<div class="phase"><p class="pnum">5</p><div><p class="ph3">恒久対策</p><p class="body">根本原因を直し、同じ種類の問題がほかにないかも点検する</p></div></div>
+<div class="phase"><p class="pnum">6</p><div><p class="ph3">報告</p><p class="body">障害報告書で経緯・原因・対策を伝え、再発防止を最後まで追う</p></div></div>
+</div>
+<div class="quote" style="margin-top:48px">第一報は、完璧な情報より<span class="hl">早さ</span>。原因究明より<span class="hl">業務の再開</span>が先です。</div>
+<aside>初動：障害対応で一番混乱するのは「誰が仕切るのか」が決まっていないときです。全員が調査に飛びつき、顧客への連絡が誰からも出ない、ということがよく起きます。指揮役（インシデントコマンダー）、調査役、連絡役を分けるのが定石です。
+連絡：第一報の目安の時間（例：検知から30分以内など）や、連絡先の一覧は、運用設計の段階で決めておきます。第一報には「発生時刻・影響（何が使えないか）・現在の対応・次の連絡時刻」を入れます。
+暫定対処：直前にリリースや設定変更をしていたなら、まず元に戻す（切り戻し）のが最も早い復旧方法であることが多いです。原因の調査は、業務が戻ってから落ち着いて行います。ただし調査に必要なログなどの証拠は、復旧前に保存しておきます。
+【用語をもう一段】インシデントコマンダー：障害対応の指揮をとる役割。自分では手を動かさず、状況の把握・判断・役割分担に集中します。重大度（Severity、略してSev）：障害の深刻さのランク。Sev1が最も重大、のように定め、ランクごとに連絡先や対応時間を決めます。</aside>
+</section>
