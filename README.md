@@ -17,7 +17,7 @@
 
 ## 見かた
 
-- ブラウザで見る（GitHub Pages）：`https://<ユーザー名>.github.io/<リポジトリ名>/`
+- ブラウザで見る（GitHub Pages）：https://fujimon-0511.github.io/pm-management-course/
   - 矢印キー・クリック・画面下のボタンでページ送り。「解説ノート表示」で発表者向けの解説も読めます。
 - PDFで見る：`docs/pdf/` フォルダ内の4ファイル。
 - スライドの元データ：`src/` フォルダ（HTML と CSS）。
